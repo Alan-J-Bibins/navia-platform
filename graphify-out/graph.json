@@ -1,0 +1,1951 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "postcss.config.mjs",
+      "file_type": "code",
+      "source_file": "postcss.config.mjs",
+      "source_location": "L1",
+      "id": "postcss_config_mjs",
+      "community": 11,
+      "norm_label": "postcss.config.mjs"
+    },
+    {
+      "label": "config",
+      "file_type": "code",
+      "source_file": "postcss.config.mjs",
+      "source_location": "L1",
+      "id": "navia_frontend_postcss_config_config",
+      "community": 11,
+      "norm_label": "config"
+    },
+    {
+      "label": "next.config.ts",
+      "file_type": "code",
+      "source_file": "next.config.ts",
+      "source_location": "L1",
+      "id": "next_config_ts",
+      "community": 10,
+      "norm_label": "next.config.ts"
+    },
+    {
+      "label": "nextConfig",
+      "file_type": "code",
+      "source_file": "next.config.ts",
+      "source_location": "L3",
+      "id": "navia_frontend_next_config_nextconfig",
+      "community": 10,
+      "norm_label": "nextconfig"
+    },
+    {
+      "label": "eslint.config.mjs",
+      "file_type": "code",
+      "source_file": "eslint.config.mjs",
+      "source_location": "L1",
+      "id": "eslint_config_mjs",
+      "community": 9,
+      "norm_label": "eslint.config.mjs"
+    },
+    {
+      "label": "eslintConfig",
+      "file_type": "code",
+      "source_file": "eslint.config.mjs",
+      "source_location": "L8",
+      "id": "navia_frontend_eslint_config_eslintconfig",
+      "community": 9,
+      "norm_label": "eslintconfig"
+    },
+    {
+      "label": "tsconfig.json",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L1",
+      "id": "tsconfig_json",
+      "community": 0,
+      "norm_label": "tsconfig.json"
+    },
+    {
+      "label": "compilerOptions",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "id": "navia_frontend_tsconfig_compileroptions",
+      "community": 0,
+      "norm_label": "compileroptions"
+    },
+    {
+      "label": "target",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L3",
+      "id": "navia_frontend_tsconfig_compileroptions_target",
+      "community": 0,
+      "norm_label": "target"
+    },
+    {
+      "label": "lib",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L4",
+      "id": "navia_frontend_tsconfig_compileroptions_lib",
+      "community": 0,
+      "norm_label": "lib"
+    },
+    {
+      "label": "allowJs",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L5",
+      "id": "navia_frontend_tsconfig_compileroptions_allowjs",
+      "community": 0,
+      "norm_label": "allowjs"
+    },
+    {
+      "label": "skipLibCheck",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L6",
+      "id": "navia_frontend_tsconfig_compileroptions_skiplibcheck",
+      "community": 0,
+      "norm_label": "skiplibcheck"
+    },
+    {
+      "label": "strict",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L7",
+      "id": "navia_frontend_tsconfig_compileroptions_strict",
+      "community": 0,
+      "norm_label": "strict"
+    },
+    {
+      "label": "noEmit",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L8",
+      "id": "navia_frontend_tsconfig_compileroptions_noemit",
+      "community": 0,
+      "norm_label": "noemit"
+    },
+    {
+      "label": "esModuleInterop",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L9",
+      "id": "navia_frontend_tsconfig_compileroptions_esmoduleinterop",
+      "community": 0,
+      "norm_label": "esmoduleinterop"
+    },
+    {
+      "label": "module",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L10",
+      "id": "navia_frontend_tsconfig_compileroptions_module",
+      "community": 0,
+      "norm_label": "module"
+    },
+    {
+      "label": "moduleResolution",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L11",
+      "id": "navia_frontend_tsconfig_compileroptions_moduleresolution",
+      "community": 0,
+      "norm_label": "moduleresolution"
+    },
+    {
+      "label": "resolveJsonModule",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L12",
+      "id": "navia_frontend_tsconfig_compileroptions_resolvejsonmodule",
+      "community": 0,
+      "norm_label": "resolvejsonmodule"
+    },
+    {
+      "label": "isolatedModules",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L13",
+      "id": "navia_frontend_tsconfig_compileroptions_isolatedmodules",
+      "community": 0,
+      "norm_label": "isolatedmodules"
+    },
+    {
+      "label": "jsx",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L14",
+      "id": "navia_frontend_tsconfig_compileroptions_jsx",
+      "community": 0,
+      "norm_label": "jsx"
+    },
+    {
+      "label": "incremental",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L15",
+      "id": "navia_frontend_tsconfig_compileroptions_incremental",
+      "community": 0,
+      "norm_label": "incremental"
+    },
+    {
+      "label": "plugins",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L16",
+      "id": "navia_frontend_tsconfig_compileroptions_plugins",
+      "community": 0,
+      "norm_label": "plugins"
+    },
+    {
+      "label": "paths",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L21",
+      "id": "navia_frontend_tsconfig_compileroptions_paths",
+      "community": 0,
+      "norm_label": "paths"
+    },
+    {
+      "label": "@/*",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L22",
+      "id": "navia_frontend_tsconfig_paths",
+      "community": 0,
+      "norm_label": "@/*"
+    },
+    {
+      "label": "include",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L25",
+      "id": "navia_frontend_tsconfig_include",
+      "community": 0,
+      "norm_label": "include"
+    },
+    {
+      "label": "exclude",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L33",
+      "id": "navia_frontend_tsconfig_exclude",
+      "community": 0,
+      "norm_label": "exclude"
+    },
+    {
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L1",
+      "id": "package_json",
+      "community": 5,
+      "norm_label": "package.json"
+    },
+    {
+      "label": "name",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "id": "navia_frontend_package_name",
+      "community": 5,
+      "norm_label": "name"
+    },
+    {
+      "label": "version",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "id": "navia_frontend_package_version",
+      "community": 5,
+      "norm_label": "version"
+    },
+    {
+      "label": "private",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "id": "navia_frontend_package_private",
+      "community": 5,
+      "norm_label": "private"
+    },
+    {
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "id": "navia_frontend_package_scripts",
+      "community": 5,
+      "norm_label": "scripts"
+    },
+    {
+      "label": "dev",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "id": "navia_frontend_package_scripts_dev",
+      "community": 5,
+      "norm_label": "dev"
+    },
+    {
+      "label": "build",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L7",
+      "id": "navia_frontend_package_scripts_build",
+      "community": 5,
+      "norm_label": "build"
+    },
+    {
+      "label": "start",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "id": "navia_frontend_package_scripts_start",
+      "community": 5,
+      "norm_label": "start"
+    },
+    {
+      "label": "lint",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "id": "navia_frontend_package_scripts_lint",
+      "community": 5,
+      "norm_label": "lint"
+    },
+    {
+      "label": "storybook",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "id": "navia_frontend_package_scripts_storybook",
+      "community": 5,
+      "norm_label": "storybook"
+    },
+    {
+      "label": "build-storybook",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "id": "navia_frontend_package_scripts_build_storybook",
+      "community": 5,
+      "norm_label": "build-storybook"
+    },
+    {
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "id": "navia_frontend_package_dependencies",
+      "community": 3,
+      "norm_label": "dependencies"
+    },
+    {
+      "label": "@tanstack/react-form",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "id": "navia_frontend_package_dependencies_tanstack_react_form",
+      "community": 3,
+      "norm_label": "@tanstack/react-form"
+    },
+    {
+      "label": "@tanstack/react-query",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "id": "navia_frontend_package_dependencies_tanstack_react_query",
+      "community": 3,
+      "norm_label": "@tanstack/react-query"
+    },
+    {
+      "label": "lucide-react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "id": "navia_frontend_package_dependencies_lucide_react",
+      "community": 3,
+      "norm_label": "lucide-react"
+    },
+    {
+      "label": "next",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "id": "navia_frontend_package_dependencies_next",
+      "community": 3,
+      "norm_label": "next"
+    },
+    {
+      "label": "react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "id": "navia_frontend_package_dependencies_react",
+      "community": 3,
+      "norm_label": "react"
+    },
+    {
+      "label": "react-dom",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "id": "navia_frontend_package_dependencies_react_dom",
+      "community": 3,
+      "norm_label": "react-dom"
+    },
+    {
+      "label": "sonner",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "id": "navia_frontend_package_dependencies_sonner",
+      "community": 3,
+      "norm_label": "sonner"
+    },
+    {
+      "label": "tailwindcss-motion",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "id": "navia_frontend_package_dependencies_tailwindcss_motion",
+      "community": 3,
+      "norm_label": "tailwindcss-motion"
+    },
+    {
+      "label": "zod",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "id": "navia_frontend_package_dependencies_zod",
+      "community": 3,
+      "norm_label": "zod"
+    },
+    {
+      "label": "zustand",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "id": "navia_frontend_package_dependencies_zustand",
+      "community": 3,
+      "norm_label": "zustand"
+    },
+    {
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "id": "navia_frontend_package_devdependencies",
+      "community": 2,
+      "norm_label": "devdependencies"
+    },
+    {
+      "label": "@storybook/nextjs-vite",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "id": "navia_frontend_package_devdependencies_storybook_nextjs_vite",
+      "community": 2,
+      "norm_label": "@storybook/nextjs-vite"
+    },
+    {
+      "label": "@tailwindcss/postcss",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L27",
+      "id": "navia_frontend_package_devdependencies_tailwindcss_postcss",
+      "community": 2,
+      "norm_label": "@tailwindcss/postcss"
+    },
+    {
+      "label": "@tanstack/react-query-devtools",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "id": "navia_frontend_package_devdependencies_tanstack_react_query_devtools",
+      "community": 2,
+      "norm_label": "@tanstack/react-query-devtools"
+    },
+    {
+      "label": "@types/node",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L29",
+      "id": "navia_frontend_package_devdependencies_types_node",
+      "community": 2,
+      "norm_label": "@types/node"
+    },
+    {
+      "label": "@types/react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L30",
+      "id": "navia_frontend_package_devdependencies_types_react",
+      "community": 2,
+      "norm_label": "@types/react"
+    },
+    {
+      "label": "@types/react-dom",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L31",
+      "id": "navia_frontend_package_devdependencies_types_react_dom",
+      "community": 2,
+      "norm_label": "@types/react-dom"
+    },
+    {
+      "label": "eslint",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L32",
+      "id": "navia_frontend_package_devdependencies_eslint",
+      "community": 2,
+      "norm_label": "eslint"
+    },
+    {
+      "label": "eslint-config-next",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L33",
+      "id": "navia_frontend_package_devdependencies_eslint_config_next",
+      "community": 2,
+      "norm_label": "eslint-config-next"
+    },
+    {
+      "label": "eslint-plugin-storybook",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L34",
+      "id": "navia_frontend_package_devdependencies_eslint_plugin_storybook",
+      "community": 2,
+      "norm_label": "eslint-plugin-storybook"
+    },
+    {
+      "label": "storybook",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L35",
+      "id": "navia_frontend_package_devdependencies_storybook",
+      "community": 2,
+      "norm_label": "storybook"
+    },
+    {
+      "label": "tailwindcss",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L36",
+      "id": "navia_frontend_package_devdependencies_tailwindcss",
+      "community": 2,
+      "norm_label": "tailwindcss"
+    },
+    {
+      "label": "typescript",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L37",
+      "id": "navia_frontend_package_devdependencies_typescript",
+      "community": 2,
+      "norm_label": "typescript"
+    },
+    {
+      "label": "vite",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L38",
+      "id": "navia_frontend_package_devdependencies_vite",
+      "community": 2,
+      "norm_label": "vite"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L1",
+      "id": "app_page_tsx",
+      "community": 15,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "ApiStoryPage",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L9",
+      "id": "app_page_apistorypage",
+      "community": 15,
+      "norm_label": "apistorypage"
+    },
+    {
+      "label": "ApiStorySchema",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L13",
+      "id": "app_page_apistoryschema",
+      "community": 15,
+      "norm_label": "apistoryschema"
+    },
+    {
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L19",
+      "id": "app_page_page",
+      "community": 15,
+      "norm_label": "page()"
+    },
+    {
+      "label": "providers.tsx",
+      "file_type": "code",
+      "source_file": "app/providers.tsx",
+      "source_location": "L1",
+      "id": "app_providers_tsx",
+      "community": 6,
+      "norm_label": "providers.tsx"
+    },
+    {
+      "label": "Providers()",
+      "file_type": "code",
+      "source_file": "app/providers.tsx",
+      "source_location": "L7",
+      "id": "app_providers_providers",
+      "community": 6,
+      "norm_label": "providers()"
+    },
+    {
+      "label": "layout.tsx",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L1",
+      "id": "app_layout_tsx",
+      "community": 6,
+      "norm_label": "layout.tsx"
+    },
+    {
+      "label": "manrope",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L7",
+      "id": "app_layout_manrope",
+      "community": 6,
+      "norm_label": "manrope"
+    },
+    {
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L11",
+      "id": "app_layout_metadata",
+      "community": 6,
+      "norm_label": "metadata"
+    },
+    {
+      "label": "RootLayout()",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L15",
+      "id": "app_layout_rootlayout",
+      "community": 6,
+      "norm_label": "rootlayout()"
+    },
+    {
+      "label": "preview.tsx",
+      "file_type": "code",
+      "source_file": ".storybook/preview.tsx",
+      "source_location": "L1",
+      "id": "storybook_preview_tsx",
+      "community": 13,
+      "norm_label": "preview.tsx"
+    },
+    {
+      "label": "preview",
+      "file_type": "code",
+      "source_file": ".storybook/preview.tsx",
+      "source_location": "L4",
+      "id": "storybook_preview_preview",
+      "community": 13,
+      "norm_label": "preview"
+    },
+    {
+      "label": "main.ts",
+      "file_type": "code",
+      "source_file": ".storybook/main.ts",
+      "source_location": "L1",
+      "id": "storybook_main_ts",
+      "community": 12,
+      "norm_label": "main.ts"
+    },
+    {
+      "label": "config",
+      "file_type": "code",
+      "source_file": ".storybook/main.ts",
+      "source_location": "L3",
+      "id": "storybook_main_config",
+      "community": 12,
+      "norm_label": "config"
+    },
+    {
+      "label": "SocialStoryStateStore.tsx",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L1",
+      "id": "stores_socialstorystatestore_tsx",
+      "community": 15,
+      "norm_label": "socialstorystatestore.tsx"
+    },
+    {
+      "label": "SentenceType",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L3",
+      "id": "stores_socialstorystatestore_sentencetype",
+      "community": 15,
+      "norm_label": "sentencetype"
+    },
+    {
+      "label": "SentenceItem",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L5",
+      "id": "stores_socialstorystatestore_sentenceitem",
+      "community": 15,
+      "norm_label": "sentenceitem"
+    },
+    {
+      "label": "StoryPage",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L10",
+      "id": "stores_socialstorystatestore_storypage",
+      "community": 15,
+      "norm_label": "storypage"
+    },
+    {
+      "label": "StorySchema",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L16",
+      "id": "stores_socialstorystatestore_storyschema",
+      "community": 15,
+      "norm_label": "storyschema"
+    },
+    {
+      "label": "PageVisualPrompt",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L22",
+      "id": "stores_socialstorystatestore_pagevisualprompt",
+      "community": 15,
+      "norm_label": "pagevisualprompt"
+    },
+    {
+      "label": "SocialStoryGenerationState",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L27",
+      "id": "stores_socialstorystatestore_socialstorygenerationstate",
+      "community": 15,
+      "norm_label": "socialstorygenerationstate"
+    },
+    {
+      "label": "useSocialStoryGenerationState",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L44",
+      "id": "stores_socialstorystatestore_usesocialstorygenerationstate",
+      "community": 15,
+      "norm_label": "usesocialstorygenerationstate"
+    },
+    {
+      "label": "Button.stories.tsx",
+      "file_type": "code",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L1",
+      "id": "stories_button_stories_tsx",
+      "community": 14,
+      "norm_label": "button.stories.tsx"
+    },
+    {
+      "label": "meta",
+      "file_type": "code",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L3",
+      "id": "stories_button_stories_meta",
+      "community": 14,
+      "norm_label": "meta"
+    },
+    {
+      "label": "Story",
+      "file_type": "code",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L8",
+      "id": "stories_button_stories_story",
+      "community": 14,
+      "norm_label": "story"
+    },
+    {
+      "label": "Default",
+      "file_type": "code",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L9",
+      "id": "stories_button_stories_default",
+      "community": 14,
+      "norm_label": "default"
+    },
+    {
+      "label": "Disabled",
+      "file_type": "code",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L17",
+      "id": "stories_button_stories_disabled",
+      "community": 14,
+      "norm_label": "disabled"
+    },
+    {
+      "label": "Secondary",
+      "file_type": "code",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L26",
+      "id": "stories_button_stories_secondary",
+      "community": 14,
+      "norm_label": "secondary"
+    },
+    {
+      "label": "Input.stories.tsx",
+      "file_type": "code",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L1",
+      "id": "stories_input_stories_tsx",
+      "community": 4,
+      "norm_label": "input.stories.tsx"
+    },
+    {
+      "label": "meta",
+      "file_type": "code",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L3",
+      "id": "stories_input_stories_meta",
+      "community": 4,
+      "norm_label": "meta"
+    },
+    {
+      "label": "Story",
+      "file_type": "code",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L8",
+      "id": "stories_input_stories_story",
+      "community": 4,
+      "norm_label": "story"
+    },
+    {
+      "label": "Default",
+      "file_type": "code",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L9",
+      "id": "stories_input_stories_default",
+      "community": 4,
+      "norm_label": "default"
+    },
+    {
+      "label": "Disabled",
+      "file_type": "code",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L18",
+      "id": "stories_input_stories_disabled",
+      "community": 4,
+      "norm_label": "disabled"
+    },
+    {
+      "label": "WithValue",
+      "file_type": "code",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L28",
+      "id": "stories_input_stories_withvalue",
+      "community": 4,
+      "norm_label": "withvalue"
+    },
+    {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "id": "readme_md",
+      "community": 7,
+      "norm_label": "readme.md"
+    },
+    {
+      "label": "Getting Started",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L3",
+      "id": "navia_frontend_readme_getting_started",
+      "community": 7,
+      "norm_label": "getting started"
+    },
+    {
+      "label": "Learn More",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L23",
+      "id": "navia_frontend_readme_learn_more",
+      "community": 7,
+      "norm_label": "learn more"
+    },
+    {
+      "label": "Deploy on Vercel",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L32",
+      "id": "navia_frontend_readme_deploy_on_vercel",
+      "community": 7,
+      "norm_label": "deploy on vercel"
+    },
+    {
+      "label": "StoryVisualSchema",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L27",
+      "community": 15,
+      "norm_label": "storyvisualschema",
+      "id": "stores_socialstorystatestore_storyvisualschema"
+    },
+    {
+      "label": "StoryScoreResponse",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L22",
+      "community": 15,
+      "norm_label": "storyscoreresponse",
+      "id": "stores_socialstorystatestore_storyscoreresponse"
+    },
+    {
+      "label": "SocialStorySchema",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L16",
+      "community": 15,
+      "norm_label": "socialstoryschema",
+      "id": "stores_socialstorystatestore_socialstoryschema"
+    },
+    {
+      "label": "SocialStoryScoreResponse",
+      "file_type": "code",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L22",
+      "community": 15,
+      "norm_label": "socialstoryscoreresponse",
+      "id": "stores_socialstorystatestore_socialstoryscoreresponse"
+    },
+    {
+      "label": "handleSocialStoryStream()",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L3",
+      "community": 15,
+      "norm_label": "handlesocialstorystream()",
+      "id": "app_page_handlesocialstorystream"
+    },
+    {
+      "label": "WithValue",
+      "file_type": "code",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L26",
+      "community": 14,
+      "norm_label": "withvalue",
+      "id": "stories_button_stories_withvalue"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "postcss.config.mjs",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "postcss_config_mjs",
+      "target": "navia_frontend_postcss_config_config"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "next.config.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "next_config_ts",
+      "target": "navia_frontend_next_config_nextconfig"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "eslint.config.mjs",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "eslint_config_mjs",
+      "target": "navia_frontend_eslint_config_eslintconfig"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tsconfig_json",
+      "target": "navia_frontend_tsconfig_compileroptions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tsconfig_json",
+      "target": "navia_frontend_tsconfig_exclude"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tsconfig_json",
+      "target": "navia_frontend_tsconfig_include"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_allowjs"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_esmoduleinterop"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_incremental"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_isolatedmodules"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_jsx"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_lib"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_module"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_moduleresolution"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_noemit"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_paths"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_plugins"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_resolvejsonmodule"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_skiplibcheck"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_strict"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions",
+      "target": "navia_frontend_tsconfig_compileroptions_target"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_tsconfig_compileroptions_paths",
+      "target": "navia_frontend_tsconfig_paths"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "navia_frontend_package_dependencies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "navia_frontend_package_devdependencies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "navia_frontend_package_name"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "navia_frontend_package_private"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "navia_frontend_package_scripts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "package_json",
+      "target": "navia_frontend_package_version"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_scripts",
+      "target": "navia_frontend_package_scripts_build"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_scripts",
+      "target": "navia_frontend_package_scripts_build_storybook"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_scripts",
+      "target": "navia_frontend_package_scripts_dev"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_scripts",
+      "target": "navia_frontend_package_scripts_lint"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_scripts",
+      "target": "navia_frontend_package_scripts_start"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_scripts",
+      "target": "navia_frontend_package_scripts_storybook"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_lucide_react"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_next"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_react"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_react_dom"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_sonner"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_tailwindcss_motion"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_tanstack_react_form"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_tanstack_react_query"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_zod"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_dependencies",
+      "target": "navia_frontend_package_dependencies_zustand"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_eslint"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_eslint_config_next"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_eslint_plugin_storybook"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_storybook"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_storybook_nextjs_vite"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_tailwindcss"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_tailwindcss_postcss"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_tanstack_react_query_devtools"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_types_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_types_react"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_types_react_dom"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_typescript"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_frontend_package_devdependencies",
+      "target": "navia_frontend_package_devdependencies_vite"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_page_tsx",
+      "target": "app_page_apistorypage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_page_tsx",
+      "target": "app_page_apistoryschema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_page_tsx",
+      "target": "app_page_handlesocialstorystream"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_page_tsx",
+      "target": "app_page_page"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_page_tsx",
+      "target": "stores_socialstorystatestore_sentenceitem"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_page_tsx",
+      "target": "stores_socialstorystatestore_storyschema"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_page_tsx",
+      "target": "stores_socialstorystatestore_tsx"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_page_tsx",
+      "target": "stores_socialstorystatestore_usesocialstorygenerationstate"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "app_page_page",
+      "target": "stores_socialstorystatestore_usesocialstorygenerationstate"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/layout.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_layout_tsx",
+      "target": "app_providers_tsx"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/providers.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_providers_tsx",
+      "target": "app_providers_providers"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/layout.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_layout_tsx",
+      "target": "app_layout_manrope"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/layout.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_layout_tsx",
+      "target": "app_layout_metadata"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/layout.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_layout_tsx",
+      "target": "app_layout_rootlayout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".storybook/preview.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "storybook_preview_tsx",
+      "target": "storybook_preview_preview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".storybook/main.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "storybook_main_ts",
+      "target": "storybook_main_config"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_pagevisualprompt"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_sentenceitem"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_sentencetype"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_socialstorygenerationstate"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_socialstoryschema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_socialstoryscoreresponse"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_storypage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_storyschema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_storyscoreresponse"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_storyvisualschema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stores/SocialStoryStateStore.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stores_socialstorystatestore_tsx",
+      "target": "stores_socialstorystatestore_usesocialstorygenerationstate"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_button_stories_tsx",
+      "target": "stories_button_stories_default"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_button_stories_tsx",
+      "target": "stories_button_stories_disabled"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_button_stories_tsx",
+      "target": "stories_button_stories_meta"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_button_stories_tsx",
+      "target": "stories_button_stories_secondary"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_button_stories_tsx",
+      "target": "stories_button_stories_story"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Button.stories.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_button_stories_tsx",
+      "target": "stories_button_stories_withvalue"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_input_stories_tsx",
+      "target": "stories_input_stories_default"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_input_stories_tsx",
+      "target": "stories_input_stories_disabled"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_input_stories_tsx",
+      "target": "stories_input_stories_meta"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_input_stories_tsx",
+      "target": "stories_input_stories_story"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Input.stories.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_input_stories_tsx",
+      "target": "stories_input_stories_withvalue"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "readme_md",
+      "target": "navia_frontend_readme_deploy_on_vercel"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "readme_md",
+      "target": "navia_frontend_readme_getting_started"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "readme_md",
+      "target": "navia_frontend_readme_learn_more"
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "c0b0e3587fdba332ab2f2a6f5a107c60f9a80e58"
+}
