@@ -65,82 +65,90 @@ export default function Page() {
     }
 
     async function handleSocialStoryStream(situation: string, generate_images: boolean) {
-        const response = await fetch(`http://localhost:8000/activity/social_story`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ situation, generate_images }),
-        });
-        if (!response.ok || !response.body) {
-            throw new Error('Failed to connect to stream');
-        }
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-        while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            // Decode chunk and append to buffer
-            buffer += decoder.decode(value, { stream: true });
+        try {
 
-            // Split by SSE delimiter (\n\n)
-            const chunks = buffer.split('\n\n');
+            const response = await fetch(`http://localhost:8000/activity/social_story`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ situation, generate_images }),
+            });
+            if (!response.ok || !response.body) {
+                throw new Error('Failed to connect to stream');
+            }
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                // Decode chunk and append to buffer
+                buffer += decoder.decode(value, { stream: true });
 
-            // Keep the last incomplete chunk in the buffer for the next iteration
-            buffer = chunks.pop() || '';
-            for (const chunk of chunks) {
-                if (chunk.startsWith('data: ')) {
-                    try {
-                        const jsonStr = chunk.slice(6); // Remove 'data: ' prefix
-                        const data = JSON.parse(jsonStr);
-                        switch (data.type) {
-                            case 'status':
-                                // Update loading text / progress bar
-                                setStatus(data.message);
-                                toast.info(data.message)
-                                console.log('Status:', data.message);
-                                break;
+                // Split by SSE delimiter (\n\n)
+                const chunks = buffer.split('\n\n');
 
-                            case 'story':
-                                // Set story text state immediately
-                                const rawData = typeof data.data === 'string' ? JSON.parse(data.data) : data.data;
-                                const apiSchema = rawData as ApiStorySchema;
-                                // 2. Map to your Store's StorySchema
-                                const mappedSchema: StorySchema = {
-                                    title: apiSchema.title,
-                                    target_age: apiSchema.target_age, // Ensure this matches your store type
-                                    pages: apiSchema.pages.map(page => ({
-                                        page_number: page.page_number,
-                                        sentences: page.sentences,
-                                        image_src: null // Initialize as null; updatePageImage will fill this later
-                                    }))
-                                };
-                                setStorySchema(mappedSchema);
-                                break;
+                // Keep the last incomplete chunk in the buffer for the next iteration
+                buffer = chunks.pop() || '';
+                for (const chunk of chunks) {
+                    if (chunk.startsWith('data: ')) {
+                        try {
+                            const jsonStr = chunk.slice(6); // Remove 'data: ' prefix
+                            const data = JSON.parse(jsonStr);
+                            switch (data.type) {
+                                case 'status':
+                                    // Update loading text / progress bar
+                                    setStatus(data.message);
+                                    toast.info(data.message)
+                                    console.log('Status:', data.message);
+                                    break;
 
-                            case 'image':
-                                // Add image to the specific page index
-                                console.log(`Image ${data.page} ready at:`, data.path);
-                                const imageSrc = `data:image/png;base64,${data.data}`;
-                                updatePageImage(data.page, imageSrc);
-                                break;
+                                case 'story':
+                                    // Set story text state immediately
+                                    const rawData = typeof data.data === 'string' ? JSON.parse(data.data) : data.data;
+                                    const apiSchema = rawData as ApiStorySchema;
+                                    // 2. Map to your Store's StorySchema
+                                    const mappedSchema: StorySchema = {
+                                        title: apiSchema.title,
+                                        target_age: apiSchema.target_age, // Ensure this matches your store type
+                                        pages: apiSchema.pages.map(page => ({
+                                            page_number: page.page_number,
+                                            sentences: page.sentences,
+                                            image_src: null // Initialize as null; updatePageImage will fill this later
+                                        }))
+                                    };
+                                    setStorySchema(mappedSchema);
+                                    break;
 
-                            case 'error':
-                                // Handle error state
-                                setError(data.message);
-                                console.error('Stream Error:', data.message);
-                                break;
+                                case 'image':
+                                    // Add image to the specific page index
+                                    console.log(`Image ${data.page} ready at:`, data.path);
+                                    const imageSrc = `data:image/png;base64,${data.data}`;
+                                    updatePageImage(data.page, imageSrc);
+                                    break;
 
-                            case 'complete':
-                                setIsGenerating(false);
-                                console.log('Generation complete');
-                                toast.success('Generation complete')
-                                break;
+                                case 'error':
+                                    // Handle error state
+                                    setError(data.message);
+                                    console.log('Stream Error:', data.message);
+                                    break;
+
+                                case 'complete':
+                                    setIsGenerating(false);
+                                    console.log('Generation complete');
+                                    toast.success('Generation complete')
+                                    break;
+                            }
+                        } catch (e) {
+                            console.log('Failed to parse SSE message:', e);
                         }
-                    } catch (e) {
-                        console.error('Failed to parse SSE message:', e);
                     }
                 }
             }
+        } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : String(error);
+            toast.error(errorMessage);
+            clearGenerationState();
+            console.log(error);
         }
     }
     return (
