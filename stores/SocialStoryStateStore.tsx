@@ -1,8 +1,9 @@
 import { create } from "zustand";
 
-export type SentenceType = "Descriptive" | "Perspective" | "Affirming" | "Coaching";
+export type SentenceType = "Descriptive" | "Perspective" | "Affirming" | "Coaching" | "Modified By User";
 
 export type SentenceItem = {
+    id: number;
     text: string;
     type: SentenceType;
 };
@@ -33,6 +34,7 @@ interface SocialStoryGenerationState {
 
     setStorySchema: (data: StorySchema) => void;
     updatePageImage: (page_number: number, image_src: string) => void;
+    updateSentence: (data: string, page_number: number, sentence_id: number) => void;
 
     setStatus: (data: string) => void;
     setError: (data: string) => void;
@@ -57,6 +59,24 @@ export const useSocialStoryGenerationState = create<SocialStoryGenerationState>(
             pages: state.storySchema.pages.map(page =>
                 page.page_number === page_number
                     ? { ...page, image_src }
+                    : page
+            )
+        } : null
+    })),
+
+    updateSentence: (data: string, page_number: number, sentence_id: number) => set((state) => ({
+        storySchema: state.storySchema ? {
+            ...state.storySchema,
+            pages: state.storySchema.pages.map(page =>
+                page.page_number === page_number
+                    ? {
+                        ...page,
+                        sentences: page.sentences.map(sentence =>
+                            sentence.id === sentence_id
+                                ? { ...sentence, text: data, type: "Modified By User" }
+                                : sentence
+                        )
+                    }
                     : page
             )
         } : null

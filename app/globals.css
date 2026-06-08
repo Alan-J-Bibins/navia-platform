@@ -2,95 +2,102 @@
 @plugin "tailwindcss-motion";
 
 @theme {
-    --color-text: #0f1216;
-    --color-background: #f5f6f8;
-    --color-primary: #c5d5ec;
-    --color-primary-darker: #93b9ef;
-    --color-secondary: #b6a6c0;
-    --color-accent: #b190b1;
-    --color-text-50: #f0f2f5;
-    --color-text-100: #e1e5ea;
-    --color-text-200: #c2cbd6;
-    --color-text-300: #a4b1c1;
-    --color-text-400: #8696ac;
-    --color-text-500: #677c98;
-    --color-text-600: #536379;
-    --color-text-700: #3e4b5b;
-    --color-text-800: #29323d;
-    --color-text-900: #15191e;
-    --color-text-950: #0a0c0f;
-    --color-background-50: #f0f1f5;
-    --color-background-100: #e1e4ea;
-    --color-background-200: #c3c9d5;
-    --color-background-300: #a5aec0;
-    --color-background-400: #8793ab;
-    --color-background-500: #697896;
-    --color-background-600: #546078;
-    --color-background-700: #3f485a;
-    --color-background-800: #2a303c;
-    --color-background-900: #15181e;
-    --color-background-950: #0a0c0f;
-    --color-primary-50: #ecf1f9;
-    --color-primary-100: #d8e3f3;
-    --color-primary-200: #b2c8e6;
-    --color-primary-300: #8bacda;
-    --color-primary-400: #6590cd;
-    --color-primary-500: #3e75c1;
-    --color-primary-600: #325d9a;
-    --color-primary-700: #254674;
-    --color-primary-800: #192f4d;
-    --color-primary-900: #0c1727;
-    --color-primary-950: #060c13;
-    --color-secondary-50: #f3f0f4;
-    --color-secondary-100: #e7e1ea;
-    --color-secondary-200: #cec3d5;
-    --color-secondary-300: #b6a5c0;
-    --color-secondary-400: #9d88aa;
-    --color-secondary-500: #856a95;
-    --color-secondary-600: #6a5577;
-    --color-secondary-700: #503f5a;
-    --color-secondary-800: #352a3c;
-    --color-secondary-900: #1b151e;
-    --color-secondary-950: #0d0b0f;
-    --color-accent-50: #f4f0f4;
-    --color-accent-100: #eae1ea;
-    --color-accent-200: #d5c3d5;
-    --color-accent-300: #c0a5c0;
-    --color-accent-400: #aa88aa;
-    --color-accent-500: #956a95;
-    --color-accent-600: #775577;
-    --color-accent-700: #5a3f5a;
-    --color-accent-800: #3c2a3c;
-    --color-accent-900: #1e151e;
-    --color-accent-950: #0f0b0f;
+    --color-mineshaft-50: #FAF9F8;
+    --color-mineshaft-100: #F4F2EF;
+    --color-mineshaft-200: #E8E3DD;
+    --color-mineshaft-300: #D8D1C5;
+    --color-mineshaft-400: #B5AEA1;
+    --color-mineshaft-500: #888479;
+    --color-mineshaft-600: #6A655D;
+    --color-mineshaft-700: #545049;
+    --color-mineshaft-800: #3D3934;
+    --color-mineshaft-900: #2E2B27;
+    --color-mineshaft-950: #181613;
+
+    /* --- Pampas Palette --- */
+    --color-pampas-50: #FBFAF8;
+    --color-pampas-100: #F5F3EF;
+    --color-pampas-200: #E9E4DB;
+    --color-pampas-300: #D9D1C1;
+    --color-pampas-400: #B8AE9F;
+    --color-pampas-500: #8E8378;
+    --color-pampas-600: #6E645B;
+    --color-pampas-700: #574E47;
+    --color-pampas-800: #3E3732;
+    --color-pampas-900: #2D2925;
+    --color-pampas-950: #161411;
+
+    /* --- Gin Palette --- */
+    --color-gin-50: #F4F8F5;
+    --color-gin-100: #EAF1ED;
+    --color-gin-200: #D7E5DD;
+    --color-gin-300: #C3D5CB;
+    --color-gin-400: #A3B2AA;
+    --color-gin-500: #7A857F;
+    --color-gin-600: #5D6661;
+    --color-gin-700: #48504C;
+    --color-gin-800: #333835;
+    --color-gin-900: #252927;
+    --color-gin-950: #111413;
+
+    /* --- Athens Gray Palette --- */
+    --color-athensgray-50: #F5F8FB;
+    --color-athensgray-100: #EAF0F6;
+    --color-athensgray-200: #D7E3EE;
+    --color-athensgray-300: #BDD0E3;
+    --color-athensgray-400: #94B6D7;
+    --color-athensgray-500: #6892BC;
+    --color-athensgray-600: #537499;
+    --color-athensgray-700: #415C7B;
+    --color-athensgray-800: #30465E;
+    --color-athensgray-900: #25374B;
+    --color-athensgray-950: #131E2A;
+
+    /* --- Merino Palette --- */
+    --color-merino-50: #F9F6F1;
+    --color-merino-100: #F4EDE3;
+    --color-merino-200: #EBDECC;
+    --color-merino-300: #E0CBAD;
+    --color-merino-400: #CAAF8D;
+    --color-merino-500: #A58A6F;
+    --color-merino-600: #856B56;
+    --color-merino-700: #6A5343;
+    --color-merino-800: #4F3D31;
+    --color-merino-900: #3D2F25;
+    --color-merino-950: #211912;
 }
 
 body {
-    @apply antialiased text-text bg-background;
+    @apply antialiased text-mineshaft-950 bg-pampas-50;
 }
 
 @layer components {
     .input-alphanumeric-field {
-        @apply border border-accent-200 bg-secondary-100 text-secondary-700 rounded-full p-2 shadow-sm transition-all shadow-accent/40
-        focus:outline-none focus:ring-0 focus:border-accent-500 focus:bg-secondary-300/40 focus:scale-[102%] focus:shadow-md
-        enabled:hover:shadow-md
-        disabled:cursor-not-allowed
-        selection:bg-secondary-300/60;
+        @apply border border-merino-300 bg-merino-100 text-merino-500 rounded-xl px-4 py-2 transition-all
+        focus:outline-none focus:ring-0 focus:border-merino-400 focus:shadow-md focus:text-merino-600;
     }
 
-    .button-primary {
-        @apply bg-primary border-2 border-primary-200 rounded-full px-3 py-2 text-primary-700 font-medium shadow-sm shadow-primary transition-all field-sizing-content
-        enabled:cursor-pointer 
-        enabled:hover:scale-[102%] enabled:hover:bg-primary-200 enabled:hover:shadow-md
-        enabled:active:scale-100 
-        disabled:opacity-40 disabled:cursor-not-allowed;
-    }
-
-    .button-secondary {
-        @apply bg-secondary-100 border-2 border-secondary-500/40 rounded-full px-3 py-2 text-secondary-500 font-medium transition-all 
-        enabled:cursor-pointer 
-        enabled:hover:scale-[102%] enabled:hover:bg-secondary-200/20 enabled:hover:border-secondary-400 
-        enabled:active:scale-100 
-        disabled:opacity-40 disabled:cursor-not-allowed;
-    }
+    /* .input-alphanumeric-field { */
+    /*     @apply border border-accent-200 bg-secondary-100 text-secondary-700 rounded-full p-2 shadow-sm transition-all shadow-accent/40 */
+    /*     focus:outline-none focus:ring-0 focus:border-accent-500 focus:bg-secondary-300/40 focus:scale-[102%] focus:shadow-md  */
+    /*     enabled:hover:shadow-md */
+    /*     disabled:cursor-not-allowed */
+    /*     selection:bg-secondary-300/60; */
+    /* } */
+    /**/
+    /* .button-primary { */
+    /*     @apply bg-primary border-2 border-primary-200 rounded-full px-3 py-2 text-primary-700 font-medium shadow-sm shadow-primary transition-all field-sizing-content  */
+    /*     enabled:cursor-pointer  */
+    /*     enabled:hover:scale-[102%] enabled:hover:bg-primary-200 enabled:hover:shadow-md */
+    /*     enabled:active:scale-100  */
+    /*     disabled:opacity-40 disabled:cursor-not-allowed; */
+    /* } */
+    /**/
+    /* .button-secondary { */
+    /*     @apply bg-secondary-100 border-2 border-secondary-500/40 rounded-full px-3 py-2 text-secondary-500 font-medium transition-all  */
+    /*     enabled:cursor-pointer */
+    /*     enabled:hover:scale-[102%] enabled:hover:bg-secondary-200/20 enabled:hover:border-secondary-400  */
+    /*     enabled:active:scale-100  */
+    /*     disabled:opacity-40 disabled:cursor-not-allowed; */
+    /* } */
 }

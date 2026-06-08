@@ -567,34 +567,16 @@
       "source_file": "app/page.tsx",
       "source_location": "L1",
       "id": "app_page_tsx",
-      "community": 15,
+      "community": 1,
       "norm_label": "page.tsx"
     },
     {
-      "label": "ApiStoryPage",
+      "label": "page()",
       "file_type": "code",
       "source_file": "app/page.tsx",
-      "source_location": "L9",
-      "id": "app_page_apistorypage",
-      "community": 15,
-      "norm_label": "apistorypage"
-    },
-    {
-      "label": "ApiStorySchema",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L13",
-      "id": "app_page_apistoryschema",
-      "community": 15,
-      "norm_label": "apistoryschema"
-    },
-    {
-      "label": "Page()",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L19",
+      "source_location": "L1",
       "id": "app_page_page",
-      "community": 15,
+      "community": 1,
       "norm_label": "page()"
     },
     {
@@ -650,6 +632,51 @@
       "id": "app_layout_rootlayout",
       "community": 6,
       "norm_label": "rootlayout()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L1",
+      "id": "app_social_story_demo_page_tsx",
+      "community": 15,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "ApiStoryPage",
+      "file_type": "code",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L8",
+      "id": "social_story_demo_page_apistorypage",
+      "community": 15,
+      "norm_label": "apistorypage"
+    },
+    {
+      "label": "ApiStorySchema",
+      "file_type": "code",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L12",
+      "id": "social_story_demo_page_apistoryschema",
+      "community": 15,
+      "norm_label": "apistoryschema"
+    },
+    {
+      "label": "SocialStorySentenceField()",
+      "file_type": "code",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L18",
+      "id": "social_story_demo_page_socialstorysentencefield",
+      "community": 15,
+      "norm_label": "socialstorysentencefield()"
+    },
+    {
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L68",
+      "id": "social_story_demo_page_page",
+      "community": 15,
+      "norm_label": "page()"
     },
     {
       "label": "preview.tsx",
@@ -718,7 +745,7 @@
       "label": "StoryPage",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "id": "stores_socialstorystatestore_storypage",
       "community": 15,
       "norm_label": "storypage"
@@ -727,7 +754,7 @@
       "label": "StorySchema",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "id": "stores_socialstorystatestore_storyschema",
       "community": 15,
       "norm_label": "storyschema"
@@ -736,7 +763,7 @@
       "label": "PageVisualPrompt",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "id": "stores_socialstorystatestore_pagevisualprompt",
       "community": 15,
       "norm_label": "pagevisualprompt"
@@ -745,7 +772,7 @@
       "label": "SocialStoryGenerationState",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "id": "stores_socialstorystatestore_socialstorygenerationstate",
       "community": 15,
       "norm_label": "socialstorygenerationstate"
@@ -754,7 +781,7 @@
       "label": "useSocialStoryGenerationState",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L44",
+      "source_location": "L46",
       "id": "stores_socialstorystatestore_usesocialstorygenerationstate",
       "community": 15,
       "norm_label": "usesocialstorygenerationstate"
@@ -938,15 +965,6 @@
       "community": 15,
       "norm_label": "socialstoryscoreresponse",
       "id": "stores_socialstorystatestore_socialstoryscoreresponse"
-    },
-    {
-      "label": "handleSocialStoryStream()",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L3",
-      "community": 15,
-      "norm_label": "handlesocialstorystream()",
-      "id": "app_page_handlesocialstorystream"
     },
     {
       "label": "WithValue",
@@ -1533,96 +1551,11 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/page.tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_page_tsx",
-      "target": "app_page_apistorypage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L11",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_page_tsx",
-      "target": "app_page_apistoryschema"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
       "source_location": "L1",
       "weight": 1.0,
-      "confidence_score": 1.0,
       "source": "app_page_tsx",
-      "target": "app_page_handlesocialstorystream"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_page_tsx",
-      "target": "app_page_page"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_page_tsx",
-      "target": "stores_socialstorystatestore_sentenceitem"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_page_tsx",
-      "target": "stores_socialstorystatestore_storyschema"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_page_tsx",
-      "target": "stores_socialstorystatestore_tsx"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_page_tsx",
-      "target": "stores_socialstorystatestore_usesocialstorygenerationstate"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/page.tsx",
-      "source_location": "L8",
-      "weight": 1.0,
-      "source": "app_page_page",
-      "target": "stores_socialstorystatestore_usesocialstorygenerationstate"
+      "target": "app_page_page",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -1674,6 +1607,112 @@
       "confidence_score": 1.0,
       "source": "app_layout_tsx",
       "target": "app_layout_rootlayout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_social_story_demo_page_tsx",
+      "target": "social_story_demo_page_apistorypage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_social_story_demo_page_tsx",
+      "target": "social_story_demo_page_apistoryschema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L68",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_social_story_demo_page_tsx",
+      "target": "social_story_demo_page_page"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_social_story_demo_page_tsx",
+      "target": "social_story_demo_page_socialstorysentencefield"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_social_story_demo_page_tsx",
+      "target": "stores_socialstorystatestore_sentenceitem"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_social_story_demo_page_tsx",
+      "target": "stores_socialstorystatestore_storyschema"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_social_story_demo_page_tsx",
+      "target": "stores_socialstorystatestore_tsx"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_social_story_demo_page_tsx",
+      "target": "stores_socialstorystatestore_usesocialstorygenerationstate"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "social_story_demo_page_socialstorysentencefield",
+      "target": "stores_socialstorystatestore_usesocialstorygenerationstate"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/social-story-demo/page.tsx",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "social_story_demo_page_page",
+      "target": "stores_socialstorystatestore_usesocialstorygenerationstate"
     },
     {
       "relation": "contains",
@@ -1947,5 +1986,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c0b0e3587fdba332ab2f2a6f5a107c60f9a80e58"
+  "built_at_commit": "f975e7be70b2bd8fc396ae4d01553fea90faf4ee"
 }
