@@ -11,8 +11,12 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@paralleldrive/cuid2": "^3.3.0",
     "@tanstack/react-form": "^1.33.0",
     "@tanstack/react-query": "^5.100.14",
+    "better-auth": "^1.6.15",
+    "dotenv": "^17.4.2",
+    "drizzle-cuid2": "^2.2.0",
     "drizzle-orm": "^0.45.2",
     "lucide-react": "^1.17.0",
     "next": "16.2.6",

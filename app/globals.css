@@ -65,6 +65,19 @@
     --color-merino-800: #4F3D31;
     --color-merino-900: #3D2F25;
     --color-merino-950: #211912;
+
+    /* --- Everglade Palette --- */
+    --color-everglade-50: #eefcf5;
+    --color-everglade-100: #d9f9e9;
+    --color-everglade-200: #aef4d4;
+    --color-everglade-300: #88e6bc;
+    --color-everglade-400: #77caa4;
+    --color-everglade-500: #67b08e;
+    --color-everglade-600: #508b70;
+    --color-everglade-700: #3b6954;
+    --color-everglade-800: #2a4d3e;
+    --color-everglade-900: #213e32;
+    --color-everglade-950: #10221a;
 }
 
 body {
@@ -72,32 +85,25 @@ body {
 }
 
 @layer components {
-    .input-alphanumeric-field {
-        @apply border border-merino-300 bg-merino-100 text-merino-500 rounded-xl px-4 py-2 transition-all
-        focus:outline-none focus:ring-0 focus:border-merino-400 focus:shadow-md focus:text-merino-600;
+    .button-primary {
+        @apply bg-gin-300 border border-gin-500 rounded-2xl px-4 py-2 text-gin-800 shadow transition-all field-sizing-content 
+        enabled:cursor-pointer 
+        enabled:hover:bg-gin-200 enabled:hover:border-gin-600 enabled:hover:shadow-lg
+        disabled:opacity-40 disabled:cursor-not-allowed;
     }
 
-    /* .input-alphanumeric-field { */
-    /*     @apply border border-accent-200 bg-secondary-100 text-secondary-700 rounded-full p-2 shadow-sm transition-all shadow-accent/40 */
-    /*     focus:outline-none focus:ring-0 focus:border-accent-500 focus:bg-secondary-300/40 focus:scale-[102%] focus:shadow-md  */
-    /*     enabled:hover:shadow-md */
-    /*     disabled:cursor-not-allowed */
-    /*     selection:bg-secondary-300/60; */
-    /* } */
-    /**/
-    /* .button-primary { */
-    /*     @apply bg-primary border-2 border-primary-200 rounded-full px-3 py-2 text-primary-700 font-medium shadow-sm shadow-primary transition-all field-sizing-content  */
-    /*     enabled:cursor-pointer  */
-    /*     enabled:hover:scale-[102%] enabled:hover:bg-primary-200 enabled:hover:shadow-md */
-    /*     enabled:active:scale-100  */
-    /*     disabled:opacity-40 disabled:cursor-not-allowed; */
-    /* } */
-    /**/
-    /* .button-secondary { */
-    /*     @apply bg-secondary-100 border-2 border-secondary-500/40 rounded-full px-3 py-2 text-secondary-500 font-medium transition-all  */
-    /*     enabled:cursor-pointer */
-    /*     enabled:hover:scale-[102%] enabled:hover:bg-secondary-200/20 enabled:hover:border-secondary-400  */
-    /*     enabled:active:scale-100  */
-    /*     disabled:opacity-40 disabled:cursor-not-allowed; */
-    /* } */
+    .button-secondary {
+        @apply bg-pampas-100 border border-merino-400/40 rounded-2xl px-4 py-2 text-mineshaft-800 shadow transition-all field-sizing-content 
+        enabled:cursor-pointer 
+        enabled:hover:bg-pampas-50 enabled:hover:border-merino-500 enabled:hover:shadow-lg
+        disabled:opacity-40 disabled:cursor-not-allowed;
+    }
+
+    .input-alphanumeric-field {
+        @apply border border-merino-300 bg-merino-100 text-merino-500 rounded-2xl px-4 py-2 transition-all 
+        placeholder:text-mineshaft-500/80
+        focus:outline-none focus:ring-0 focus:border-merino-400 focus:text-merino-600
+        disabled:cursor-not-allowed
+        selection:bg-merino-300/60;
+    }
 }
