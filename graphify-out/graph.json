@@ -4,6 +4,24 @@
   "graph": {},
   "nodes": [
     {
+      "label": "prettier.config.js",
+      "file_type": "code",
+      "source_file": "prettier.config.js",
+      "source_location": "L1",
+      "id": "prettier_config_js",
+      "community": 6,
+      "norm_label": "prettier.config.js"
+    },
+    {
+      "label": "config",
+      "file_type": "code",
+      "source_file": "prettier.config.js",
+      "source_location": "L4",
+      "id": "navia_platform_prettier_config_config",
+      "community": 6,
+      "norm_label": "config"
+    },
+    {
       "label": "postcss.config.mjs",
       "file_type": "code",
       "source_file": "postcss.config.mjs",
@@ -736,7 +754,7 @@
       "label": "register()",
       "file_type": "code",
       "source_file": "lib/auth/actions.ts",
-      "source_location": "L15",
+      "source_location": "L21",
       "id": "auth_actions_register",
       "community": 23,
       "norm_label": "register()"
@@ -745,7 +763,7 @@
       "label": "signOut()",
       "file_type": "code",
       "source_file": "lib/auth/actions.ts",
-      "source_location": "L36",
+      "source_location": "L42",
       "id": "auth_actions_signout",
       "community": 23,
       "norm_label": "signout()"
@@ -1592,6 +1610,16 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "prettier.config.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "prettier_config_js",
+      "target": "navia_platform_prettier_config_config"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "postcss.config.mjs",
       "source_location": "L1",
       "weight": 1.0,
@@ -1905,9 +1933,9 @@
       "source_file": "package.json",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "navia_platform_package_scripts",
-      "target": "navia_platform_package_scripts_format",
-      "confidence_score": 1.0
+      "target": "navia_platform_package_scripts_format"
     },
     {
       "relation": "contains",
@@ -2045,9 +2073,9 @@
       "source_file": "package.json",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "navia_platform_package_dependencies",
-      "target": "navia_platform_package_dependencies_prettier",
-      "confidence_score": 1.0
+      "target": "navia_platform_package_dependencies_prettier"
     },
     {
       "relation": "contains",
@@ -3440,5 +3468,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "5f2abc32358f56ee30627a4058b674997f30c94d"
+  "built_at_commit": "f43dc2c55f6309f961a5e042e2de614d8d82078b"
 }

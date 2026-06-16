@@ -1,16 +1,16 @@
-import { createFormHookContexts, createFormHook } from "@tanstack/react-form";
-import { TextField } from "./components";
+import { createFormHookContexts, createFormHook } from '@tanstack/react-form';
+import { TextField } from './components';
 
 // 1. Generate the foundational contexts
 export const { fieldContext, formContext, useFieldContext } =
-  createFormHookContexts();
+    createFormHookContexts();
 
 // 2. Pre-bind your custom UI components into a custom form hook
 export const { useAppForm, withForm, withFieldGroup } = createFormHook({
-  fieldContext,
-  formContext,
-  fieldComponents: {
-    TextField, // Registered field-level UI
-  },
-  formComponents: {},
+    fieldContext,
+    formContext,
+    fieldComponents: {
+        TextField, // Registered field-level UI
+    },
+    formComponents: {},
 });

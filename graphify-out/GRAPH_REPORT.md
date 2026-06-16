@@ -1,16 +1,16 @@
 # Graph Report - navia-platform  (2026-06-16)
 
 ## Corpus Check
-- 34 files · ~3,820 words
+- 35 files · ~3,871 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 176 nodes · 181 edges · 22 communities (15 shown, 7 thin omitted)
+- 178 nodes · 182 edges · 23 communities (15 shown, 8 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5f2abc32`
+- Built from commit: `f43dc2c5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,6 +21,7 @@
 - [[_COMMUNITY_Community 3|Community 3]]
 - [[_COMMUNITY_Community 4|Community 4]]
 - [[_COMMUNITY_Community 5|Community 5]]
+- [[_COMMUNITY_Community 6|Community 6]]
 - [[_COMMUNITY_Community 7|Community 7]]
 - [[_COMMUNITY_Community 8|Community 8]]
 - [[_COMMUNITY_Community 9|Community 9]]
@@ -56,7 +57,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (22 total, 7 thin omitted)
+## Communities (23 total, 8 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.10
@@ -107,19 +108,19 @@ Cohesion: 0.16
 Nodes (7): register(), signIn(), userType, TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup }, userTypeEnum
 
 ## Knowledge Gaps
-- **110 isolated node(s):** `config`, `nextConfig`, `eslintConfig`, `target`, `lib` (+105 more)
+- **111 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+106 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `Community 2` to `Community 4`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `Community 1` to `Community 4`?**
   _High betweenness centrality (0.039) - this node is a cross-community bridge._
-- **What connects `config`, `nextConfig`, `eslintConfig` to the rest of the system?**
-  _110 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `config`, `config`, `nextConfig` to the rest of the system?**
+  _111 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**

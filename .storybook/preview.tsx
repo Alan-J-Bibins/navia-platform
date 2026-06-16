@@ -1,23 +1,23 @@
-import type { Preview } from "@storybook/nextjs-vite";
-import "../app/globals.css";
+import type { Preview } from '@storybook/nextjs-vite';
+import '../app/globals.css';
 
 const preview: Preview = {
-  parameters: {
-    controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
-      },
+    parameters: {
+        controls: {
+            matchers: {
+                color: /(background|color)$/i,
+                date: /Date$/i,
+            },
+        },
     },
-  },
 
-  decorators: [
-    (Story) => (
-      <div className="flex min-h-full isolate">
-        <Story />
-      </div>
-    ),
-  ],
+    decorators: [
+        (Story) => (
+            <div className="flex min-h-full isolate">
+                <Story />
+            </div>
+        ),
+    ],
 };
 
 export default preview;
