@@ -5,29 +5,26 @@ import { Toaster } from "sonner";
 import Providers from "./providers";
 
 const manrope = Manrope({
-    subsets: ["latin"],
-})
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
-    title: "Navia",
+  title: "Navia",
 };
 
 export default function RootLayout({
-    children,
+  children,
 }: Readonly<{
-    children: React.ReactNode;
+  children: React.ReactNode;
 }>) {
-    return (
-        <html
-            lang="en"
-            className={`${manrope.className} h-full antialiased`}
-        >
-            <body className="min-h-full flex flex-col">
-                <Providers>
-                    {children}
-                </Providers>
-                <Toaster />
-            </body>
-        </html>
-    );
+  return (
+    <html lang="en" className={`${manrope.className} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <div className="flex-1 flex flex-col root">
+          <Providers>{children}</Providers>
+        </div>
+        <Toaster />
+      </body>
+    </html>
+  );
 }

@@ -2,108 +2,112 @@
 @plugin "tailwindcss-motion";
 
 @theme {
-    --color-mineshaft-50: #FAF9F8;
-    --color-mineshaft-100: #F4F2EF;
-    --color-mineshaft-200: #E8E3DD;
-    --color-mineshaft-300: #D8D1C5;
-    --color-mineshaft-400: #B5AEA1;
-    --color-mineshaft-500: #888479;
-    --color-mineshaft-600: #6A655D;
-    --color-mineshaft-700: #545049;
-    --color-mineshaft-800: #3D3934;
-    --color-mineshaft-900: #2E2B27;
-    --color-mineshaft-950: #181613;
+  --color-mineshaft-50: #faf9f8;
+  --color-mineshaft-100: #f4f2ef;
+  --color-mineshaft-200: #e8e3dd;
+  --color-mineshaft-300: #d8d1c5;
+  --color-mineshaft-400: #b5aea1;
+  --color-mineshaft-500: #888479;
+  --color-mineshaft-600: #6a655d;
+  --color-mineshaft-700: #545049;
+  --color-mineshaft-800: #3d3934;
+  --color-mineshaft-900: #2e2b27;
+  --color-mineshaft-950: #181613;
 
-    /* --- Pampas Palette --- */
-    --color-pampas-50: #FBFAF8;
-    --color-pampas-100: #F5F3EF;
-    --color-pampas-200: #E9E4DB;
-    --color-pampas-300: #D9D1C1;
-    --color-pampas-400: #B8AE9F;
-    --color-pampas-500: #8E8378;
-    --color-pampas-600: #6E645B;
-    --color-pampas-700: #574E47;
-    --color-pampas-800: #3E3732;
-    --color-pampas-900: #2D2925;
-    --color-pampas-950: #161411;
+  /* --- Pampas Palette --- */
+  --color-pampas-50: #fbfaf8;
+  --color-pampas-100: #f5f3ef;
+  --color-pampas-200: #e9e4db;
+  --color-pampas-300: #d9d1c1;
+  --color-pampas-400: #b8ae9f;
+  --color-pampas-500: #8e8378;
+  --color-pampas-600: #6e645b;
+  --color-pampas-700: #574e47;
+  --color-pampas-800: #3e3732;
+  --color-pampas-900: #2d2925;
+  --color-pampas-950: #161411;
 
-    /* --- Gin Palette --- */
-    --color-gin-50: #F4F8F5;
-    --color-gin-100: #EAF1ED;
-    --color-gin-200: #D7E5DD;
-    --color-gin-300: #C3D5CB;
-    --color-gin-400: #A3B2AA;
-    --color-gin-500: #7A857F;
-    --color-gin-600: #5D6661;
-    --color-gin-700: #48504C;
-    --color-gin-800: #333835;
-    --color-gin-900: #252927;
-    --color-gin-950: #111413;
+  /* --- Gin Palette --- */
+  --color-gin-50: #f4f8f5;
+  --color-gin-100: #eaf1ed;
+  --color-gin-200: #d7e5dd;
+  --color-gin-300: #c3d5cb;
+  --color-gin-400: #a3b2aa;
+  --color-gin-500: #7a857f;
+  --color-gin-600: #5d6661;
+  --color-gin-700: #48504c;
+  --color-gin-800: #333835;
+  --color-gin-900: #252927;
+  --color-gin-950: #111413;
 
-    /* --- Athens Gray Palette --- */
-    --color-athensgray-50: #F5F8FB;
-    --color-athensgray-100: #EAF0F6;
-    --color-athensgray-200: #D7E3EE;
-    --color-athensgray-300: #BDD0E3;
-    --color-athensgray-400: #94B6D7;
-    --color-athensgray-500: #6892BC;
-    --color-athensgray-600: #537499;
-    --color-athensgray-700: #415C7B;
-    --color-athensgray-800: #30465E;
-    --color-athensgray-900: #25374B;
-    --color-athensgray-950: #131E2A;
+  /* --- Athens Gray Palette --- */
+  --color-athensgray-50: #f5f8fb;
+  --color-athensgray-100: #eaf0f6;
+  --color-athensgray-200: #d7e3ee;
+  --color-athensgray-300: #bdd0e3;
+  --color-athensgray-400: #94b6d7;
+  --color-athensgray-500: #6892bc;
+  --color-athensgray-600: #537499;
+  --color-athensgray-700: #415c7b;
+  --color-athensgray-800: #30465e;
+  --color-athensgray-900: #25374b;
+  --color-athensgray-950: #131e2a;
 
-    /* --- Merino Palette --- */
-    --color-merino-50: #F9F6F1;
-    --color-merino-100: #F4EDE3;
-    --color-merino-200: #EBDECC;
-    --color-merino-300: #E0CBAD;
-    --color-merino-400: #CAAF8D;
-    --color-merino-500: #A58A6F;
-    --color-merino-600: #856B56;
-    --color-merino-700: #6A5343;
-    --color-merino-800: #4F3D31;
-    --color-merino-900: #3D2F25;
-    --color-merino-950: #211912;
+  /* --- Merino Palette --- */
+  --color-merino-50: #f9f6f1;
+  --color-merino-100: #f4ede3;
+  --color-merino-200: #ebdecc;
+  --color-merino-300: #e0cbad;
+  --color-merino-400: #caaf8d;
+  --color-merino-500: #a58a6f;
+  --color-merino-600: #856b56;
+  --color-merino-700: #6a5343;
+  --color-merino-800: #4f3d31;
+  --color-merino-900: #3d2f25;
+  --color-merino-950: #211912;
 
-    /* --- Everglade Palette --- */
-    --color-everglade-50: #eefcf5;
-    --color-everglade-100: #d9f9e9;
-    --color-everglade-200: #aef4d4;
-    --color-everglade-300: #88e6bc;
-    --color-everglade-400: #77caa4;
-    --color-everglade-500: #67b08e;
-    --color-everglade-600: #508b70;
-    --color-everglade-700: #3b6954;
-    --color-everglade-800: #2a4d3e;
-    --color-everglade-900: #213e32;
-    --color-everglade-950: #10221a;
+  /* --- Everglade Palette --- */
+  --color-everglade-50: #eefcf5;
+  --color-everglade-100: #d9f9e9;
+  --color-everglade-200: #aef4d4;
+  --color-everglade-300: #88e6bc;
+  --color-everglade-400: #77caa4;
+  --color-everglade-500: #67b08e;
+  --color-everglade-600: #508b70;
+  --color-everglade-700: #3b6954;
+  --color-everglade-800: #2a4d3e;
+  --color-everglade-900: #213e32;
+  --color-everglade-950: #10221a;
 }
 
 body {
-    @apply antialiased text-mineshaft-950 bg-pampas-50;
+  @apply antialiased text-mineshaft-950 bg-pampas-50;
+}
+
+.root {
+  isolation: isolate;
 }
 
 @layer components {
-    .button-primary {
-        @apply bg-gin-300 border border-gin-500 rounded-2xl px-4 py-2 text-gin-800 shadow transition-all field-sizing-content 
+  .button-primary {
+    @apply bg-gin-300 border border-gin-500 rounded-2xl px-4 py-2 text-gin-800 shadow transition-all field-sizing-content 
         enabled:cursor-pointer 
         enabled:hover:bg-gin-200 enabled:hover:border-gin-600 enabled:hover:shadow-lg
         disabled:opacity-40 disabled:cursor-not-allowed;
-    }
+  }
 
-    .button-secondary {
-        @apply bg-pampas-100 border border-merino-400/40 rounded-2xl px-4 py-2 text-mineshaft-800 shadow transition-all field-sizing-content 
+  .button-secondary {
+    @apply bg-pampas-100 border border-merino-400/40 rounded-2xl px-4 py-2 text-mineshaft-800 shadow transition-all field-sizing-content 
         enabled:cursor-pointer 
         enabled:hover:bg-pampas-50 enabled:hover:border-merino-500 enabled:hover:shadow-lg
         disabled:opacity-40 disabled:cursor-not-allowed;
-    }
+  }
 
-    .input-alphanumeric-field {
-        @apply border border-merino-300 bg-merino-100 text-merino-500 rounded-2xl px-4 py-2 transition-all 
+  .input-alphanumeric-field {
+    @apply border border-merino-300 bg-merino-100 text-merino-500 rounded-2xl px-4 py-2 transition-all 
         placeholder:text-mineshaft-500/80
         focus:outline-none focus:ring-0 focus:border-merino-400 focus:text-merino-600
         disabled:cursor-not-allowed
         selection:bg-merino-300/60;
-    }
+  }
 }

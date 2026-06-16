@@ -328,10 +328,19 @@
       "norm_label": "lint"
     },
     {
-      "label": "storybook",
+      "label": "format",
       "file_type": "code",
       "source_file": "package.json",
       "source_location": "L10",
+      "id": "navia_platform_package_scripts_format",
+      "community": 4,
+      "norm_label": "format"
+    },
+    {
+      "label": "storybook",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L11",
       "id": "navia_platform_package_scripts_storybook",
       "community": 4,
       "norm_label": "storybook"
@@ -340,7 +349,7 @@
       "label": "build-storybook",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L11",
+      "source_location": "L12",
       "id": "navia_platform_package_scripts_build_storybook",
       "community": 4,
       "norm_label": "build-storybook"
@@ -349,25 +358,43 @@
       "label": "dependencies",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L13",
+      "source_location": "L14",
       "id": "navia_platform_package_dependencies",
       "community": 2,
       "norm_label": "dependencies"
     },
     {
+      "label": "@base-ui/react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "id": "navia_platform_package_dependencies_base_ui_react",
+      "community": 2,
+      "norm_label": "@base-ui/react"
+    },
+    {
       "label": "@paralleldrive/cuid2",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L14",
+      "source_location": "L16",
       "id": "navia_platform_package_dependencies_paralleldrive_cuid2",
       "community": 2,
       "norm_label": "@paralleldrive/cuid2"
     },
     {
+      "label": "@phosphor-icons/react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "id": "navia_platform_package_dependencies_phosphor_icons_react",
+      "community": 2,
+      "norm_label": "@phosphor-icons/react"
+    },
+    {
       "label": "@tanstack/react-form",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L15",
+      "source_location": "L18",
       "id": "navia_platform_package_dependencies_tanstack_react_form",
       "community": 2,
       "norm_label": "@tanstack/react-form"
@@ -376,7 +403,7 @@
       "label": "@tanstack/react-query",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L16",
+      "source_location": "L19",
       "id": "navia_platform_package_dependencies_tanstack_react_query",
       "community": 2,
       "norm_label": "@tanstack/react-query"
@@ -385,7 +412,7 @@
       "label": "better-auth",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L17",
+      "source_location": "L20",
       "id": "navia_platform_package_dependencies_better_auth",
       "community": 2,
       "norm_label": "better-auth"
@@ -394,7 +421,7 @@
       "label": "dotenv",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L18",
+      "source_location": "L21",
       "id": "navia_platform_package_dependencies_dotenv",
       "community": 2,
       "norm_label": "dotenv"
@@ -403,7 +430,7 @@
       "label": "drizzle-cuid2",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L19",
+      "source_location": "L22",
       "id": "navia_platform_package_dependencies_drizzle_cuid2",
       "community": 2,
       "norm_label": "drizzle-cuid2"
@@ -412,25 +439,16 @@
       "label": "drizzle-orm",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L20",
+      "source_location": "L23",
       "id": "navia_platform_package_dependencies_drizzle_orm",
       "community": 2,
       "norm_label": "drizzle-orm"
     },
     {
-      "label": "lucide-react",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L21",
-      "id": "navia_platform_package_dependencies_lucide_react",
-      "community": 2,
-      "norm_label": "lucide-react"
-    },
-    {
       "label": "next",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L22",
+      "source_location": "L24",
       "id": "navia_platform_package_dependencies_next",
       "community": 2,
       "norm_label": "next"
@@ -439,16 +457,25 @@
       "label": "pg",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L23",
+      "source_location": "L25",
       "id": "navia_platform_package_dependencies_pg",
       "community": 2,
       "norm_label": "pg"
     },
     {
+      "label": "prettier",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "id": "navia_platform_package_dependencies_prettier",
+      "community": 2,
+      "norm_label": "prettier"
+    },
+    {
       "label": "react",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L24",
+      "source_location": "L27",
       "id": "navia_platform_package_dependencies_react",
       "community": 2,
       "norm_label": "react"
@@ -457,7 +484,7 @@
       "label": "react-dom",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L25",
+      "source_location": "L28",
       "id": "navia_platform_package_dependencies_react_dom",
       "community": 2,
       "norm_label": "react-dom"
@@ -466,16 +493,25 @@
       "label": "sonner",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L26",
+      "source_location": "L29",
       "id": "navia_platform_package_dependencies_sonner",
       "community": 2,
       "norm_label": "sonner"
     },
     {
+      "label": "tailwind-merge",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L30",
+      "id": "navia_platform_package_dependencies_tailwind_merge",
+      "community": 2,
+      "norm_label": "tailwind-merge"
+    },
+    {
       "label": "tailwindcss-motion",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L27",
+      "source_location": "L31",
       "id": "navia_platform_package_dependencies_tailwindcss_motion",
       "community": 2,
       "norm_label": "tailwindcss-motion"
@@ -484,7 +520,7 @@
       "label": "zod",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L28",
+      "source_location": "L32",
       "id": "navia_platform_package_dependencies_zod",
       "community": 2,
       "norm_label": "zod"
@@ -493,7 +529,7 @@
       "label": "zustand",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L29",
+      "source_location": "L33",
       "id": "navia_platform_package_dependencies_zustand",
       "community": 2,
       "norm_label": "zustand"
@@ -502,7 +538,7 @@
       "label": "devDependencies",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L31",
+      "source_location": "L35",
       "id": "navia_platform_package_devdependencies",
       "community": 1,
       "norm_label": "devdependencies"
@@ -511,7 +547,7 @@
       "label": "@storybook/nextjs-vite",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L32",
+      "source_location": "L36",
       "id": "navia_platform_package_devdependencies_storybook_nextjs_vite",
       "community": 1,
       "norm_label": "@storybook/nextjs-vite"
@@ -520,7 +556,7 @@
       "label": "@tailwindcss/postcss",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L33",
+      "source_location": "L37",
       "id": "navia_platform_package_devdependencies_tailwindcss_postcss",
       "community": 1,
       "norm_label": "@tailwindcss/postcss"
@@ -529,7 +565,7 @@
       "label": "@tanstack/react-query-devtools",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L34",
+      "source_location": "L38",
       "id": "navia_platform_package_devdependencies_tanstack_react_query_devtools",
       "community": 1,
       "norm_label": "@tanstack/react-query-devtools"
@@ -538,7 +574,7 @@
       "label": "@types/node",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L35",
+      "source_location": "L39",
       "id": "navia_platform_package_devdependencies_types_node",
       "community": 1,
       "norm_label": "@types/node"
@@ -547,7 +583,7 @@
       "label": "@types/pg",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L36",
+      "source_location": "L40",
       "id": "navia_platform_package_devdependencies_types_pg",
       "community": 1,
       "norm_label": "@types/pg"
@@ -556,7 +592,7 @@
       "label": "@types/react",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L37",
+      "source_location": "L41",
       "id": "navia_platform_package_devdependencies_types_react",
       "community": 1,
       "norm_label": "@types/react"
@@ -565,7 +601,7 @@
       "label": "@types/react-dom",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L38",
+      "source_location": "L42",
       "id": "navia_platform_package_devdependencies_types_react_dom",
       "community": 1,
       "norm_label": "@types/react-dom"
@@ -574,7 +610,7 @@
       "label": "drizzle-kit",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L39",
+      "source_location": "L43",
       "id": "navia_platform_package_devdependencies_drizzle_kit",
       "community": 1,
       "norm_label": "drizzle-kit"
@@ -583,7 +619,7 @@
       "label": "eslint",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L40",
+      "source_location": "L44",
       "id": "navia_platform_package_devdependencies_eslint",
       "community": 1,
       "norm_label": "eslint"
@@ -592,7 +628,7 @@
       "label": "eslint-config-next",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L41",
+      "source_location": "L45",
       "id": "navia_platform_package_devdependencies_eslint_config_next",
       "community": 1,
       "norm_label": "eslint-config-next"
@@ -601,7 +637,7 @@
       "label": "eslint-plugin-storybook",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L42",
+      "source_location": "L46",
       "id": "navia_platform_package_devdependencies_eslint_plugin_storybook",
       "community": 1,
       "norm_label": "eslint-plugin-storybook"
@@ -610,7 +646,7 @@
       "label": "storybook",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L43",
+      "source_location": "L47",
       "id": "navia_platform_package_devdependencies_storybook",
       "community": 1,
       "norm_label": "storybook"
@@ -619,7 +655,7 @@
       "label": "tailwindcss",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L44",
+      "source_location": "L48",
       "id": "navia_platform_package_devdependencies_tailwindcss",
       "community": 1,
       "norm_label": "tailwindcss"
@@ -628,7 +664,7 @@
       "label": "typescript",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L45",
+      "source_location": "L49",
       "id": "navia_platform_package_devdependencies_typescript",
       "community": 1,
       "norm_label": "typescript"
@@ -637,7 +673,7 @@
       "label": "vite",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L46",
+      "source_location": "L50",
       "id": "navia_platform_package_devdependencies_vite",
       "community": 1,
       "norm_label": "vite"
@@ -709,7 +745,7 @@
       "label": "signOut()",
       "file_type": "code",
       "source_file": "lib/auth/actions.ts",
-      "source_location": "L26",
+      "source_location": "L36",
       "id": "auth_actions_signout",
       "community": 23,
       "norm_label": "signout()"
@@ -745,7 +781,7 @@
       "label": "verbalAbility",
       "file_type": "code",
       "source_file": "lib/db/schema/schema.ts",
-      "source_location": "L6",
+      "source_location": "L14",
       "id": "schema_schema_verbalability",
       "community": 20,
       "norm_label": "verbalability"
@@ -754,7 +790,7 @@
       "label": "learner",
       "file_type": "code",
       "source_file": "lib/db/schema/schema.ts",
-      "source_location": "L8",
+      "source_location": "L21",
       "id": "schema_schema_learner",
       "community": 20,
       "norm_label": "learner"
@@ -763,7 +799,7 @@
       "label": "activityType",
       "file_type": "code",
       "source_file": "lib/db/schema/schema.ts",
-      "source_location": "L18",
+      "source_location": "L35",
       "id": "schema_schema_activitytype",
       "community": 20,
       "norm_label": "activitytype"
@@ -772,7 +808,7 @@
       "label": "activity",
       "file_type": "code",
       "source_file": "lib/db/schema/schema.ts",
-      "source_location": "L20",
+      "source_location": "L40",
       "id": "schema_schema_activity",
       "community": 20,
       "norm_label": "activity"
@@ -781,7 +817,7 @@
       "label": "activityStatus",
       "file_type": "code",
       "source_file": "lib/db/schema/schema.ts",
-      "source_location": "L30",
+      "source_location": "L57",
       "id": "schema_schema_activitystatus",
       "community": 20,
       "norm_label": "activitystatus"
@@ -790,7 +826,7 @@
       "label": "assignedActivity",
       "file_type": "code",
       "source_file": "lib/db/schema/schema.ts",
-      "source_location": "L32",
+      "source_location": "L63",
       "id": "schema_schema_assignedactivity",
       "community": 20,
       "norm_label": "assignedactivity"
@@ -808,7 +844,7 @@
       "label": "userTypeEnum",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L5",
+      "source_location": "L12",
       "id": "schema_auth_schema_usertypeenum",
       "community": 23,
       "norm_label": "usertypeenum"
@@ -817,7 +853,7 @@
       "label": "user",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L7",
+      "source_location": "L14",
       "id": "schema_auth_schema_user",
       "community": 20,
       "norm_label": "user"
@@ -826,7 +862,7 @@
       "label": "session",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L21",
+      "source_location": "L28",
       "id": "schema_auth_schema_session",
       "community": 20,
       "norm_label": "session"
@@ -835,7 +871,7 @@
       "label": "account",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L40",
+      "source_location": "L47",
       "id": "schema_auth_schema_account",
       "community": 20,
       "norm_label": "account"
@@ -844,7 +880,7 @@
       "label": "verification",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L64",
+      "source_location": "L71",
       "id": "schema_auth_schema_verification",
       "community": 20,
       "norm_label": "verification"
@@ -853,7 +889,7 @@
       "label": "userRelations",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L80",
+      "source_location": "L87",
       "id": "schema_auth_schema_userrelations",
       "community": 20,
       "norm_label": "userrelations"
@@ -862,7 +898,7 @@
       "label": "sessionRelations",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L85",
+      "source_location": "L92",
       "id": "schema_auth_schema_sessionrelations",
       "community": 20,
       "norm_label": "sessionrelations"
@@ -871,7 +907,7 @@
       "label": "accountRelations",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L92",
+      "source_location": "L99",
       "id": "schema_auth_schema_accountrelations",
       "community": 20,
       "norm_label": "accountrelations"
@@ -898,7 +934,7 @@
       "label": "{ useAppForm, withForm, withFieldGroup }",
       "file_type": "code",
       "source_file": "lib/form/index.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "id": "form_index_useappform_withform_withfieldgroup",
       "community": 23,
       "norm_label": "{ useappform, withform, withfieldgroup }"
@@ -922,21 +958,48 @@
       "norm_label": "textfield()"
     },
     {
+      "label": "Checkbox.tsx",
+      "file_type": "code",
+      "source_file": "components/common/Checkbox.tsx",
+      "source_location": "L1",
+      "id": "components_common_checkbox_tsx",
+      "community": 19,
+      "norm_label": "checkbox.tsx"
+    },
+    {
+      "label": "CheckboxProps",
+      "file_type": "code",
+      "source_file": "components/common/Checkbox.tsx",
+      "source_location": "L5",
+      "id": "common_checkbox_checkboxprops",
+      "community": 19,
+      "norm_label": "checkboxprops"
+    },
+    {
+      "label": "Checkbox()",
+      "file_type": "code",
+      "source_file": "components/common/Checkbox.tsx",
+      "source_location": "L7",
+      "id": "common_checkbox_checkbox",
+      "community": 19,
+      "norm_label": "checkbox()"
+    },
+    {
       "label": "page.tsx",
       "file_type": "code",
       "source_file": "app/page.tsx",
       "source_location": "L1",
       "id": "app_page_tsx",
-      "community": 11,
+      "community": 19,
       "norm_label": "page.tsx"
     },
     {
       "label": "page()",
       "file_type": "code",
       "source_file": "app/page.tsx",
-      "source_location": "L1",
+      "source_location": "L4",
       "id": "app_page_page",
-      "community": 11,
+      "community": 19,
       "norm_label": "page()"
     },
     {
@@ -1006,7 +1069,7 @@
       "label": "ApiStoryPage",
       "file_type": "code",
       "source_file": "app/social-story-demo/page.tsx",
-      "source_location": "L8",
+      "source_location": "L12",
       "id": "social_story_demo_page_apistorypage",
       "community": 3,
       "norm_label": "apistorypage"
@@ -1015,7 +1078,7 @@
       "label": "ApiStorySchema",
       "file_type": "code",
       "source_file": "app/social-story-demo/page.tsx",
-      "source_location": "L12",
+      "source_location": "L16",
       "id": "social_story_demo_page_apistoryschema",
       "community": 3,
       "norm_label": "apistoryschema"
@@ -1024,7 +1087,7 @@
       "label": "SocialStorySentenceField()",
       "file_type": "code",
       "source_file": "app/social-story-demo/page.tsx",
-      "source_location": "L18",
+      "source_location": "L22",
       "id": "social_story_demo_page_socialstorysentencefield",
       "community": 3,
       "norm_label": "socialstorysentencefield()"
@@ -1033,7 +1096,7 @@
       "label": "Page()",
       "file_type": "code",
       "source_file": "app/social-story-demo/page.tsx",
-      "source_location": "L68",
+      "source_location": "L82",
       "id": "social_story_demo_page_page",
       "community": 3,
       "norm_label": "page()"
@@ -1159,7 +1222,7 @@
       "label": "Page()",
       "file_type": "code",
       "source_file": "app/(unprotected)/register/page.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "id": "register_page_page",
       "community": 23,
       "norm_label": "page()"
@@ -1240,7 +1303,7 @@
       "label": "SentenceItem",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L5",
+      "source_location": "L10",
       "id": "stores_socialstorystatestore_sentenceitem",
       "community": 3,
       "norm_label": "sentenceitem"
@@ -1249,7 +1312,7 @@
       "label": "StoryPage",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L11",
+      "source_location": "L16",
       "id": "stores_socialstorystatestore_storypage",
       "community": 3,
       "norm_label": "storypage"
@@ -1258,7 +1321,7 @@
       "label": "StorySchema",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L17",
+      "source_location": "L22",
       "id": "stores_socialstorystatestore_storyschema",
       "community": 3,
       "norm_label": "storyschema"
@@ -1267,7 +1330,7 @@
       "label": "PageVisualPrompt",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L23",
+      "source_location": "L28",
       "id": "stores_socialstorystatestore_pagevisualprompt",
       "community": 3,
       "norm_label": "pagevisualprompt"
@@ -1276,7 +1339,7 @@
       "label": "SocialStoryGenerationState",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L28",
+      "source_location": "L33",
       "id": "stores_socialstorystatestore_socialstorygenerationstate",
       "community": 3,
       "norm_label": "socialstorygenerationstate"
@@ -1285,7 +1348,7 @@
       "label": "useSocialStoryGenerationState",
       "file_type": "code",
       "source_file": "stores/SocialStoryStateStore.tsx",
-      "source_location": "L46",
+      "source_location": "L55",
       "id": "stores_socialstorystatestore_usesocialstorygenerationstate",
       "community": 3,
       "norm_label": "usesocialstorygenerationstate"
@@ -1303,7 +1366,7 @@
       "label": "meta",
       "file_type": "code",
       "source_file": "stories/Button.stories.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "id": "stories_button_stories_meta",
       "community": 8,
       "norm_label": "meta"
@@ -1312,7 +1375,7 @@
       "label": "Story",
       "file_type": "code",
       "source_file": "stories/Button.stories.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "id": "stories_button_stories_story",
       "community": 8,
       "norm_label": "story"
@@ -1321,7 +1384,7 @@
       "label": "Default",
       "file_type": "code",
       "source_file": "stories/Button.stories.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "id": "stories_button_stories_default",
       "community": 8,
       "norm_label": "default"
@@ -1330,7 +1393,7 @@
       "label": "Disabled",
       "file_type": "code",
       "source_file": "stories/Button.stories.tsx",
-      "source_location": "L17",
+      "source_location": "L13",
       "id": "stories_button_stories_disabled",
       "community": 8,
       "norm_label": "disabled"
@@ -1339,10 +1402,55 @@
       "label": "Secondary",
       "file_type": "code",
       "source_file": "stories/Button.stories.tsx",
-      "source_location": "L26",
+      "source_location": "L20",
       "id": "stories_button_stories_secondary",
       "community": 8,
       "norm_label": "secondary"
+    },
+    {
+      "label": "Checkbox.stories.tsx",
+      "file_type": "code",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L1",
+      "id": "stories_checkbox_stories_tsx",
+      "community": 19,
+      "norm_label": "checkbox.stories.tsx"
+    },
+    {
+      "label": "meta",
+      "file_type": "code",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L4",
+      "id": "stories_checkbox_stories_meta",
+      "community": 19,
+      "norm_label": "meta"
+    },
+    {
+      "label": "Story",
+      "file_type": "code",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L10",
+      "id": "stories_checkbox_stories_story",
+      "community": 19,
+      "norm_label": "story"
+    },
+    {
+      "label": "Default",
+      "file_type": "code",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L12",
+      "id": "stories_checkbox_stories_default",
+      "community": 19,
+      "norm_label": "default"
+    },
+    {
+      "label": "Checked",
+      "file_type": "code",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L21",
+      "id": "stories_checkbox_stories_checked",
+      "community": 19,
+      "norm_label": "checked"
     },
     {
       "label": "Input.stories.tsx",
@@ -1357,7 +1465,7 @@
       "label": "meta",
       "file_type": "code",
       "source_file": "stories/Input.stories.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "id": "stories_input_stories_meta",
       "community": 9,
       "norm_label": "meta"
@@ -1366,7 +1474,7 @@
       "label": "Story",
       "file_type": "code",
       "source_file": "stories/Input.stories.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "id": "stories_input_stories_story",
       "community": 9,
       "norm_label": "story"
@@ -1375,7 +1483,7 @@
       "label": "Default",
       "file_type": "code",
       "source_file": "stories/Input.stories.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "id": "stories_input_stories_default",
       "community": 9,
       "norm_label": "default"
@@ -1384,7 +1492,7 @@
       "label": "Disabled",
       "file_type": "code",
       "source_file": "stories/Input.stories.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "id": "stories_input_stories_disabled",
       "community": 9,
       "norm_label": "disabled"
@@ -1393,7 +1501,7 @@
       "label": "WithValue",
       "file_type": "code",
       "source_file": "stories/Input.stories.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "id": "stories_input_stories_withvalue",
       "community": 9,
       "norm_label": "withvalue"
@@ -1433,6 +1541,42 @@
       "id": "navia_platform_readme_deploy_on_vercel",
       "community": 10,
       "norm_label": "deploy on vercel"
+    },
+    {
+      "label": "ToggleField()",
+      "file_type": "code",
+      "source_file": "lib/form/components.tsx",
+      "source_location": "L28",
+      "community": 23,
+      "norm_label": "togglefield()",
+      "id": "form_components_togglefield"
+    },
+    {
+      "label": "ToggleField()",
+      "file_type": "code",
+      "source_file": "app/(unprotected)/register/page.tsx",
+      "source_location": "L7",
+      "community": 23,
+      "norm_label": "togglefield()",
+      "id": "register_page_togglefield"
+    },
+    {
+      "label": "lucide-react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "community": 2,
+      "norm_label": "lucide-react",
+      "id": "navia_platform_package_dependencies_lucide_react"
+    },
+    {
+      "label": "SingleCheckbox()",
+      "file_type": "code",
+      "source_file": "components/common/Checkbox.tsx",
+      "source_location": "L3",
+      "community": 19,
+      "norm_label": "singlecheckbox()",
+      "id": "common_checkbox_singlecheckbox"
     },
     {
       "label": "userType",
@@ -1759,6 +1903,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "package.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "navia_platform_package_scripts",
+      "target": "navia_platform_package_scripts_format",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
       "source_location": "L9",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -1784,6 +1938,16 @@
       "confidence_score": 1.0,
       "source": "navia_platform_package_scripts",
       "target": "navia_platform_package_scripts_storybook"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_platform_package_dependencies",
+      "target": "navia_platform_package_dependencies_base_ui_react"
     },
     {
       "relation": "contains",
@@ -1869,6 +2033,26 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_platform_package_dependencies",
+      "target": "navia_platform_package_dependencies_phosphor_icons_react"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "navia_platform_package_dependencies",
+      "target": "navia_platform_package_dependencies_prettier",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
       "source_location": "L22",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -1894,6 +2078,16 @@
       "confidence_score": 1.0,
       "source": "navia_platform_package_dependencies",
       "target": "navia_platform_package_dependencies_sonner"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_platform_package_dependencies",
+      "target": "navia_platform_package_dependencies_tailwind_merge"
     },
     {
       "relation": "contains",
@@ -2276,9 +2470,9 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_unprotected_register_page_tsx",
-      "target": "lib_auth_actions_ts",
-      "confidence_score": 1.0
+      "target": "lib_auth_actions_ts"
     },
     {
       "relation": "contains",
@@ -2360,9 +2554,9 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_unprotected_register_page_tsx",
-      "target": "auth_actions_signin",
-      "confidence_score": 1.0
+      "target": "auth_actions_signin"
     },
     {
       "relation": "imports",
@@ -2371,9 +2565,9 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_unprotected_register_page_tsx",
-      "target": "auth_actions_register",
-      "confidence_score": 1.0
+      "target": "auth_actions_register"
     },
     {
       "relation": "contains",
@@ -2490,6 +2684,17 @@
       "target": "schema_schema_verbalability"
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(unprotected)/register/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_unprotected_register_page_tsx",
+      "target": "lib_db_schema_auth_schema_ts"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/db/schema/auth-schema.ts",
@@ -2570,6 +2775,17 @@
       "target": "schema_auth_schema_verification"
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(unprotected)/register/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_unprotected_register_page_tsx",
+      "target": "schema_auth_schema_usertypeenum"
+    },
+    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -2587,9 +2803,9 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_unprotected_register_page_tsx",
-      "target": "lib_form_index_ts",
-      "confidence_score": 1.0
+      "target": "lib_form_index_ts"
     },
     {
       "relation": "imports_from",
@@ -2642,6 +2858,68 @@
       "confidence_score": 1.0,
       "source": "lib_form_components_tsx",
       "target": "form_components_textfield"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/form/components.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_form_components_tsx",
+      "target": "form_components_togglefield"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_page_tsx",
+      "target": "components_common_checkbox_tsx"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/common/Checkbox.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "components_common_checkbox_tsx",
+      "target": "common_checkbox_checkbox"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/common/Checkbox.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "components_common_checkbox_tsx",
+      "target": "common_checkbox_checkboxprops"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/common/Checkbox.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "components_common_checkbox_tsx",
+      "target": "common_checkbox_singlecheckbox"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_checkbox_stories_tsx",
+      "target": "components_common_checkbox_tsx"
     },
     {
       "relation": "contains",
@@ -2883,6 +3161,16 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "app/(unprotected)/register/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_unprotected_register_page_tsx",
+      "target": "register_page_togglefield"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "app/(unprotected)/login/page.tsx",
       "source_location": "L1",
       "weight": 1.0,
@@ -3033,6 +3321,46 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_checkbox_stories_tsx",
+      "target": "stories_checkbox_stories_checked"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_checkbox_stories_tsx",
+      "target": "stories_checkbox_stories_default"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_checkbox_stories_tsx",
+      "target": "stories_checkbox_stories_meta"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "stories/Checkbox.stories.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stories_checkbox_stories_tsx",
+      "target": "stories_checkbox_stories_story"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "stories/Input.stories.tsx",
       "source_location": "L9",
       "weight": 1.0,
@@ -3112,5 +3440,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "3b14e4af52180e11a960fb2bea32dfb1d132fd10"
+  "built_at_commit": "5f2abc32358f56ee30627a4058b674997f30c94d"
 }
