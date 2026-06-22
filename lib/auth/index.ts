@@ -4,25 +4,24 @@ import { db } from '@/lib/db';
 import { createId } from '@paralleldrive/cuid2';
 import * as schema from '../db/schema/auth-schema';
 import { nextCookies } from 'better-auth/next-js';
+import { admin } from 'better-auth/plugins';
+import { ac, roles } from './auth-roles';
 
 export const auth = betterAuth({
-    plugins: [nextCookies()],
+    plugins: [
+        admin({
+            ac: ac,
+            roles: roles,
+            adminRoles: ['therapist']
+        }),
+        nextCookies(),
+    ],
     database: drizzleAdapter(db, {
         provider: 'pg',
         schema: schema,
     }),
     emailAndPassword: {
         enabled: true,
-    },
-    user: {
-        additionalFields: {
-            type: {
-                type: ['learner', 'therapist'],
-                required: true,
-                defaultValue: 'learner',
-                input: true,
-            },
-        },
     },
     advanced: {
         database: {

@@ -1,16 +1,16 @@
-# Graph Report - navia-platform  (2026-06-16)
+# Graph Report - navia-platform  (2026-06-22)
 
 ## Corpus Check
-- 35 files · ~3,871 words
+- 42 files · ~5,739 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 178 nodes · 182 edges · 23 communities (15 shown, 8 thin omitted)
+- 214 nodes · 262 edges · 22 communities (15 shown, 7 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f43dc2c5`
+- Built from commit: `d1d587c7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -26,6 +26,7 @@
 - [[_COMMUNITY_Community 8|Community 8]]
 - [[_COMMUNITY_Community 9|Community 9]]
 - [[_COMMUNITY_Community 10|Community 10]]
+- [[_COMMUNITY_Community 11|Community 11]]
 - [[_COMMUNITY_Community 12|Community 12]]
 - [[_COMMUNITY_Community 13|Community 13]]
 - [[_COMMUNITY_Community 14|Community 14]]
@@ -34,30 +35,35 @@
 - [[_COMMUNITY_Community 17|Community 17]]
 - [[_COMMUNITY_Community 19|Community 19]]
 - [[_COMMUNITY_Community 20|Community 20]]
-- [[_COMMUNITY_Community 23|Community 23]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
 2. `scripts` - 8 edges
-3. `auth` - 6 edges
-4. `useSocialStoryGenerationState` - 4 edges
-5. `signIn()` - 3 edges
-6. `userTypeEnum` - 3 edges
-7. `paths` - 2 edges
-8. `register()` - 2 edges
-9. `db` - 2 edges
-10. `user` - 2 edges
+3. `auth` - 7 edges
+4. `signIn()` - 4 edges
+5. `register()` - 4 edges
+6. `db` - 4 edges
+7. `user` - 4 edges
+8. `useSocialStoryGenerationState` - 4 edges
+9. `formatDateTime()` - 3 edges
+10. `ac` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `LearnerProfile()` --calls--> `formatDateTime()`  [EXTRACTED]
+  app/(protected)/(therapist)/activity/components/LearnerProfile.tsx → lib/utils.ts
+- `registerLearner()` --calls--> `register()`  [EXTRACTED]
+  app/(protected)/(therapist)/learner/create/actions.ts → lib/auth/actions.ts
 - `SocialStorySentenceField()` --calls--> `useSocialStoryGenerationState`  [EXTRACTED]
   app/social-story-demo/page.tsx → stores/SocialStoryStateStore.tsx
 - `Page()` --calls--> `useSocialStoryGenerationState`  [EXTRACTED]
   app/social-story-demo/page.tsx → stores/SocialStoryStateStore.tsx
+- `Page()` --calls--> `fetchLearners()`  [EXTRACTED]
+  app/(protected)/(therapist)/activity/page.tsx → app/(protected)/(therapist)/activity/actions.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (23 total, 8 thin omitted)
+## Communities (22 total, 7 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.10
@@ -80,8 +86,8 @@ Cohesion: 0.17
 Nodes (11): name, private, scripts, build, build-storybook, dev, format, lint (+3 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.24
-Nodes (3): { POST, GET }, auth, db
+Cohesion: 0.14
+Nodes (12): { POST, GET }, signOut(), userType, authClient, ac, roles, statement, UserRole (+4 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.33
@@ -95,37 +101,41 @@ Nodes (5): Default, Disabled, meta, Story, WithValue
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
+### Community 11 - "Community 11"
+Cohesion: 0.17
+Nodes (8): loginFormSchema, signIn(), AppInput(), AppSelect(), TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup }, loginFormSchema
+
+### Community 12 - "Community 12"
+Cohesion: 0.15
+Nodes (10): registerFormSchema, RegisterFormValues, USER_ROLES, account, accountRelations, session, sessionRelations, userRelations (+2 more)
+
 ### Community 19 - "Community 19"
-Cohesion: 0.18
+Cohesion: 0.22
 Nodes (5): CheckboxProps, Checked, Default, meta, Story
 
 ### Community 20 - "Community 20"
-Cohesion: 0.14
-Nodes (13): account, accountRelations, session, sessionRelations, user, userRelations, verification, activity (+5 more)
-
-### Community 23 - "Community 23"
-Cohesion: 0.16
-Nodes (7): register(), signIn(), userType, TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup }, userTypeEnum
+Cohesion: 0.10
+Nodes (20): fetchLearners(), LearnerWithUser, Page(), register(), LearnerProfile(), LearnerWithUser, registerLearner(), VerbalAbilityEnum (+12 more)
 
 ## Knowledge Gaps
-- **111 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+106 more)
+- **121 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+116 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `Community 2` to `Community 4`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `Community 1` to `Community 4`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **What connects `config`, `config`, `nextConfig` to the rest of the system?**
-  _111 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _121 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
-- **Should `Community 20` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+- **Should `Community 5` be split into smaller, more focused modules?**
+  _Cohesion score 0.13538461538461538 - nodes in this community are weakly interconnected._

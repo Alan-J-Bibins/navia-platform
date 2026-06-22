@@ -1,11 +1,6 @@
-'use client';
-import Checkbox from '@/components/common/Checkbox';
+import { redirect } from "next/navigation"
 
 export default function page() {
-    return (
-        <div className="p-4">
-            <Checkbox />
-            <Checkbox defaultChecked />
-        </div>
-    );
+    redirect('/login')
 }
+

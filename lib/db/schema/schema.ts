@@ -9,7 +9,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { cuid2 } from 'drizzle-cuid2/postgres';
 import { user } from './auth-schema';
-import { sql } from 'drizzle-orm';
+import { relations, sql } from 'drizzle-orm';
 
 export const verbalAbility = pgEnum('verbal_ability', [
     'non-verbal',
@@ -26,7 +26,14 @@ export const learner = pgTable(
             onDelete: 'no action',
         }),
         age: integer('age').notNull(),
+        gender: text('gender', { enum: ['male', 'female'] }).notNull(),
+        nationality: text('nationality').notNull(),
         sensoryTriggers: jsonb('sensory_triggers'),
+        sensoryProfile: jsonb('sensory_profile'),
+        sensoryPreferences: jsonb('sensory_preferences'),
+        primaryLanguage: text('primary_language').notNull(),
+        secondaryLanguage: text('secondary_language'),
+        functionalWordRange: text('functional_word_range', {enum: ['0', '1-20', '21-100', '100+']}).notNull(),
         verbalAbility: verbalAbility(),
     },
     (table) => [check('age_check', sql`${table.age} > 2`)],
@@ -74,3 +81,10 @@ export const assignedActivity = pgTable('assigned_activity', {
         mode: 'date',
     }).$onUpdate(() => new Date()),
 });
+
+export const learnerRelations = relations(learner, ({ one }) => ({
+    user: one(user, {
+        fields: [learner.userId],
+        references: [user.id],
+    }),
+}))

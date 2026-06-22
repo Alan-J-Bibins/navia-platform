@@ -1,7 +1,8 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { auth } from '.';
-import { userTypeEnum } from '../db/schema/auth-schema';
+import { UserRole } from './auth-roles';
 
 export const signIn = async ({
     email,
@@ -27,18 +28,30 @@ export const register = async ({
     email: string;
     name: string;
     password: string;
-    type: (typeof userTypeEnum.enumValues)[number];
+    type: UserRole;
 }) => {
-    await auth.api.signUpEmail({
+    return await auth.api.createUser({
         body: {
             email: email,
             name: name,
             password: password,
-            type: type,
+            role: type,
         },
     });
 };
 
 export const signOut = async () => {
-    await auth.api.signOut();
+    await auth.api.signOut({
+        headers: await headers(),
+    });
+
 };
+
+export const getUser = async ({ id }: { id: string }) => {
+    return await auth.api.getUser({
+        query: {
+            id: id,
+        },
+        headers: await headers(),
+    })
+}

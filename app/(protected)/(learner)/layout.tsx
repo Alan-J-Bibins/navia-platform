@@ -1,4 +1,6 @@
 import { auth } from '@/lib/auth';
+import { signOut } from '@/lib/auth/actions';
+import { Button } from '@base-ui/react';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
@@ -14,8 +16,16 @@ export default async function LearnerLayout({
         redirect('/login');
     }
 
-    const userType = session.user.type;
+    const userType = session.user.role;
 
-    if (userType === 'learner') return <>{children}</>;
-    else redirect('/overview');
+    if (userType === 'learner')
+        return (
+            <>
+                <form action={signOut}>
+                    <Button type="submit">Log out</Button>
+                </form>
+                {children}
+            </>
+        );
+    else redirect('/activity');
 }
