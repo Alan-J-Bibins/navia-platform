@@ -774,7 +774,7 @@
       "source_file": "lib/auth/auth-roles.ts",
       "source_location": "L21",
       "id": "auth_auth_roles_userrole",
-      "community": 5,
+      "community": 12,
       "norm_label": "userrole"
     },
     {
@@ -1309,10 +1309,19 @@
       "norm_label": "verbal_abilities"
     },
     {
+      "label": "FUNCTIONAL_WORD_RANGES",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/learner/create/page.tsx",
+      "source_location": "L12",
+      "id": "create_page_functional_word_ranges",
+      "community": 20,
+      "norm_label": "functional_word_ranges"
+    },
+    {
       "label": "createLearnerSchema",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/learner/create/page.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "id": "create_page_createlearnerschema",
       "community": 20,
       "norm_label": "createlearnerschema"
@@ -1321,7 +1330,7 @@
       "label": "Page()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/learner/create/page.tsx",
-      "source_location": "L33",
+      "source_location": "L38",
       "id": "create_page_page",
       "community": 20,
       "norm_label": "page()"
@@ -4118,6 +4127,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/learner/create/page.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "app_protected_therapist_learner_create_page_tsx",
+      "target": "create_page_functional_word_ranges",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/learner/create/page.tsx",
       "source_location": "L1",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -4643,5 +4662,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "d1d587c788e24f9114edd756ef640df6b14c0a1f"
+  "built_at_commit": "6dc19c3cd9fd70736b7da6fd463a110c288c5f94"
 }

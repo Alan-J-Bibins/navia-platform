@@ -1,5 +1,5 @@
 "use client";
-import { useAppForm } from "@/lib/form"
+import { useAppForm } from "@/lib/form";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -9,14 +9,19 @@ import { Button } from "@base-ui/react";
 import { ArrowLeftIcon, PlusIcon } from "@phosphor-icons/react";
 
 const VERBAL_ABILITIES = ['non-verbal', 'minimal-verbal', 'verbal', 'fluent'] as const;
+const FUNCTIONAL_WORD_RANGES = ['0', '1-20', '21-100', '100+'] as const;
 
 const createLearnerSchema = z.object({
-    email: z.email("Invalid email address"),
+    email: z.string().email("Invalid email address"),
     password: z.string().min(8, "Password must be at least 8 characters"),
     confirmPassword: z.string(),
     name: z.string().min(1, "Name is required"),
     age: z.coerce.number().min(3, "Minimum age is 3"),
-    // Changed from z.record to z.array for local form state management
+    gender: z.enum(['male', 'female'], { required_error: "Gender is required" }),
+    nationality: z.string().min(1, "Nationality is required"),
+    primaryLanguage: z.string().min(1, "Primary language is required"),
+    secondaryLanguage: z.string().optional().nullable(),
+    functionalWordRange: z.enum(FUNCTIONAL_WORD_RANGES, { required_error: "Functional word range is required" }),
     sensoryTriggers: z.array(z.object({
         category: z.string().min(1, "Category name required"),
         trigger: z.string().min(1, "Trigger description required")
@@ -34,14 +39,7 @@ export default function Page() {
     const router = useRouter();
 
     const mutation = useMutation({
-        mutationFn: async (data: {
-            email: string;
-            name: string;
-            password: string;
-            age: number;
-            sensoryTriggers?: Record<string, string>;
-            verbalAbility?: typeof VERBAL_ABILITIES[number];
-        }) => {
+        mutationFn: async (data: React.ComponentProps<typeof registerLearner>[0]) => {
             await registerLearner(data);
         },
         onSuccess: () => {
@@ -60,6 +58,11 @@ export default function Page() {
             password: '',
             confirmPassword: '',
             age: 3,
+            gender: null as 'male' | 'female' | null,
+            nationality: '',
+            primaryLanguage: '',
+            secondaryLanguage: '',
+            functionalWordRange: null as typeof FUNCTIONAL_WORD_RANGES[number] | null,
             sensoryTriggers: [] as { category: string; trigger: string }[] | null,
             verbalAbility: null as typeof VERBAL_ABILITIES[number] | null,
         },
@@ -67,7 +70,6 @@ export default function Page() {
             onSubmit: createLearnerSchema
         },
         onSubmit: async ({ value }) => {
-            // 2. Transform the array back into a Record<string, string> for your mutation
             const categoriesRecord: Record<string, string> = {};
             value.sensoryTriggers?.forEach(item => {
                 if (item.category) categoriesRecord[item.category] = item.trigger;
@@ -78,8 +80,13 @@ export default function Page() {
                 password: value.password,
                 name: value.name,
                 age: value.age,
+                gender: value.gender!,
+                nationality: value.nationality,
+                primaryLanguage: value.primaryLanguage,
+                secondaryLanguage: value.secondaryLanguage || null,
+                functionalWordRange: value.functionalWordRange!,
                 sensoryTriggers: Object.keys(categoriesRecord).length > 0 ? categoriesRecord : undefined,
-                verbalAbility: value.verbalAbility ?? undefined,
+                verbalAbility: value.verbalAbility,
             });
         }
     });
@@ -103,34 +110,75 @@ export default function Page() {
             >
                 <h1 className="text-everglade-600 text-sm font-medium tracking-wide uppercase">New Learner</h1>
 
-                <form.AppField name="name">
-                    {(field) => (<field.AppInput label="Name" />)}
-                </form.AppField>
-                <form.AppField name="email">
-                    {(field) => (<field.AppInput label="Email" type="email" />)}
-                </form.AppField>
-                <form.AppField name="age">
-                    {(field) => (<field.AppInput label="Age" type="number" />)}
-                </form.AppField>
-                <form.AppField name="password">
-                    {(field) => (<field.AppInput label="Password" type="password" />)}
-                </form.AppField>
-                <form.AppField name="confirmPassword">
-                    {(field) => (<field.AppInput label="Confirm Password" type="password" />)}
-                </form.AppField>
-                <form.AppField name="verbalAbility">
-                    {(field) => (<field.AppSelect
-                        label="Verbal Ability"
-                        options={[
-                            { label: 'Non-Verbal', value: 'non-verbal' },
-                            { label: 'Minimal-Verbal', value: 'minimal-verbal' },
-                            { label: 'Verbal', value: 'verbal' },
-                            { label: 'Fluent', value: 'fluent' },
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <form.AppField name="name">
+                        {(field) => (<field.AppInput label="Name" />)}
+                    </form.AppField>
+                    <form.AppField name="email">
+                        {(field) => (<field.AppInput label="Email" type="email" />)}
+                    </form.AppField>
+                </div>
 
-                        ]}
-                    />)}
-                </form.AppField>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <form.AppField name="age">
+                        {(field) => (<field.AppInput label="Age" type="number" />)}
+                    </form.AppField>
+                    <form.AppField name="gender">
+                        {(field) => (<field.AppSelect
+                            label="Gender"
+                            options={[
+                                { label: 'Male', value: 'male' },
+                                { label: 'Female', value: 'female' },
+                            ]}
+                        />)}
+                    </form.AppField>
+                    <form.AppField name="nationality">
+                        {(field) => (<field.AppInput label="Nationality" />)}
+                    </form.AppField>
+                </div>
 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <form.AppField name="primaryLanguage">
+                        {(field) => (<field.AppInput label="Primary Language" />)}
+                    </form.AppField>
+                    <form.AppField name="secondaryLanguage">
+                        {(field) => (<field.AppInput label="Secondary Language (Optional)" />)}
+                    </form.AppField>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <form.AppField name="verbalAbility">
+                        {(field) => (<field.AppSelect
+                            label="Verbal Ability"
+                            options={[
+                                { label: 'Non-Verbal', value: 'non-verbal' },
+                                { label: 'Minimal-Verbal', value: 'minimal-verbal' },
+                                { label: 'Verbal', value: 'verbal' },
+                                { label: 'Fluent', value: 'fluent' },
+                            ]}
+                        />)}
+                    </form.AppField>
+                    <form.AppField name="functionalWordRange">
+                        {(field) => (<field.AppSelect
+                            label="Functional Word Range"
+                            options={[
+                                { label: '0 Words', value: '0' },
+                                { label: '1-20 Words', value: '1-20' },
+                                { label: '21-100 Words', value: '21-100' },
+                                { label: '100+ Words', value: '100+' },
+                            ]}
+                        />)}
+                    </form.AppField>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <form.AppField name="password">
+                        {(field) => (<field.AppInput label="Password" type="password" />)}
+                    </form.AppField>
+                    <form.AppField name="confirmPassword">
+                        {(field) => (<field.AppInput label="Confirm Password" type="password" />)}
+                    </form.AppField>
+                </div>
 
                 {/* Sensory Triggers Table Field */}
                 <form.AppField name="sensoryTriggers">
@@ -225,12 +273,11 @@ export default function Page() {
                 </form.AppField>
 
                 <form.AppForm>
-                    <Button type='submit' className="button-primary">
+                    <Button type='submit' className="button-primary mt-2">
                         Create
                     </Button>
                 </form.AppForm>
             </form>
         </main>
-
-    )
+    );
 }

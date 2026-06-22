@@ -1,16 +1,16 @@
 # Graph Report - navia-platform  (2026-06-22)
 
 ## Corpus Check
-- 42 files · ~5,739 words
+- 42 files · ~5,933 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 214 nodes · 262 edges · 22 communities (15 shown, 7 thin omitted)
+- 215 nodes · 263 edges · 22 communities (15 shown, 7 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d1d587c7`
+- Built from commit: `6dc19c3c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -87,7 +87,7 @@ Nodes (11): name, private, scripts, build, build-storybook, dev, format, lint (+
 
 ### Community 5 - "Community 5"
 Cohesion: 0.14
-Nodes (12): { POST, GET }, signOut(), userType, authClient, ac, roles, statement, UserRole (+4 more)
+Nodes (11): { POST, GET }, signOut(), userType, authClient, ac, roles, statement, ac (+3 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.33
@@ -106,19 +106,19 @@ Cohesion: 0.17
 Nodes (8): loginFormSchema, signIn(), AppInput(), AppSelect(), TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup }, loginFormSchema
 
 ### Community 12 - "Community 12"
-Cohesion: 0.15
-Nodes (10): registerFormSchema, RegisterFormValues, USER_ROLES, account, accountRelations, session, sessionRelations, userRelations (+2 more)
+Cohesion: 0.14
+Nodes (11): UserRole, registerFormSchema, RegisterFormValues, USER_ROLES, account, accountRelations, session, sessionRelations (+3 more)
 
 ### Community 19 - "Community 19"
 Cohesion: 0.22
 Nodes (5): CheckboxProps, Checked, Default, meta, Story
 
 ### Community 20 - "Community 20"
-Cohesion: 0.10
-Nodes (20): fetchLearners(), LearnerWithUser, Page(), register(), LearnerProfile(), LearnerWithUser, registerLearner(), VerbalAbilityEnum (+12 more)
+Cohesion: 0.09
+Nodes (21): fetchLearners(), LearnerWithUser, Page(), register(), LearnerProfile(), LearnerWithUser, registerLearner(), VerbalAbilityEnum (+13 more)
 
 ## Knowledge Gaps
-- **121 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+116 more)
+- **122 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+117 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -128,9 +128,9 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `dependencies` connect `Community 2` to `Community 4`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `Community 1` to `Community 4`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **What connects `config`, `config`, `nextConfig` to the rest of the system?**
-  _121 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _122 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
@@ -138,4 +138,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Should `Community 5` be split into smaller, more focused modules?**
-  _Cohesion score 0.13538461538461538 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14 - nodes in this community are weakly interconnected._
