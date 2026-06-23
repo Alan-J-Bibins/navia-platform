@@ -82,7 +82,7 @@ export default function Page() {
                     </button>
                 </form.AppForm>
                 <span className="text-athensgray-600 text-center">
-                    Don&apos;t have an account?
+                    Don&apos;t have an account?&nbsp;
                     <Link href="/register" className='font-bold hover:underline'>Create account</Link>
                 </span>
             </form>

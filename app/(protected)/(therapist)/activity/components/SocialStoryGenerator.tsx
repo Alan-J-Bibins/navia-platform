@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
 import { useAppForm } from "@/lib/form";
-import { LearnerWithUser } from "../../actions";
+import { LearnerWithUser, createActivity } from "../../actions";
 import { Button } from "@base-ui/react";
-import { SparkleIcon, CircleNotchIcon, BookOpenIcon, BookmarkIcon } from "@phosphor-icons/react";
+import { SparkleIcon, CircleNotchIcon, CheckCircleIcon } from "@phosphor-icons/react";
+import Link from "next/link";
 
 interface SentenceItem {
     id: number;
@@ -25,10 +26,8 @@ interface SocialStorySchema {
 export default function SocialStoryGenerator({ learnerData }: { learnerData: LearnerWithUser }) {
     const [isLoading, setIsLoading] = useState(false);
     const [statusMessage, setStatusMessage] = useState("");
-    const [story, setStory] = useState<SocialStorySchema | null>(null);
     const [error, setError] = useState<string | null>(null);
-
-    const [activePageNumber, setActivePageNumber] = useState<number>(1);
+    const [createdActivityId, setCreatedActivityId] = useState<string | null>(null);
 
     const form = useAppForm({
         defaultValues: {
@@ -39,9 +38,8 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
 
             setIsLoading(true);
             setStatusMessage("Connecting to generation engine...");
-            setStory(null);
+            setCreatedActivityId(null);
             setError(null);
-            setActivePageNumber(1);
 
             try {
                 const response = await fetch("http://localhost:8000/activity/social_story/", {
@@ -66,6 +64,7 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                 const reader = response.body.getReader();
                 const decoder = new TextDecoder("utf-8");
                 let streamBuffer = "";
+                let generatedStory: SocialStorySchema | null = null;
 
                 while (true) {
                     const { value, done } = await reader.read();
@@ -86,8 +85,7 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                                 setStatusMessage(rawData.message);
                             }
                             else if (rawData.type === "story") {
-                                const fullStoryPayload: SocialStorySchema = JSON.parse(rawData.data);
-                                setStory(fullStoryPayload);
+                                generatedStory = JSON.parse(rawData.data);
                             }
                             else if (rawData.type === "error") {
                                 setError(rawData.message || "An error occurred during generation.");
@@ -97,6 +95,13 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                         }
                     }
                 }
+
+                // Save the story to the database
+                if (generatedStory) {
+                    setStatusMessage("Saving story to database...");
+                    const activity = await createActivity(generatedStory.title, generatedStory);
+                    setCreatedActivityId(activity.id);
+                }
             } catch (err: any) {
                 setError(err.message || "Network request failure encountered.");
             } finally {
@@ -105,8 +110,6 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
             }
         }
     });
-
-    const activePage = story?.pages.find((p) => p.page_number === activePageNumber) || story?.pages[0];
 
     return (
         <div className="flex flex-col gap-4 w-full">
@@ -157,78 +160,21 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                     </div>
                 )}
 
-                {story && (
-                    <div className="flex flex-col gap-4 ">
-                        {/* Header bar */}
-                        <div className="flex items-center gap-2 border-b border-merino-200 pb-3">
-                            <BookOpenIcon size={28} className="text-everglade-600" />
-                            <div>
-                                <h2 className="text-2xl font-semibold text-everglade-900">{story.title}</h2>
-                            </div>
-                        </div>
-
-                        {/* Content Split view */}
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-start mt-2">
-
-                            <div className="md:col-span-3 min-h-[300px]">
-                                {activePage ? (
-                                    <div className="p-5 bg-pampas-50/40 border border-merino-200 rounded-2xl flex flex-col gap-4 animate-in fade-in zoom-in-95 duration-150">
-                                        <div className="flex items-center justify-between border-b border-merino-200 pb-2">
-                                            <span className="text-xs font-bold uppercase tracking-wider text-everglade-700 bg-merino-200/60 px-2.5 py-1 rounded-2xl">
-                                                Page {activePage.page_number} of {story.pages.length}
-                                            </span>
-                                        </div>
-                                        <div className="flex flex-col gap-3">
-                                            {activePage.sentences.map((sentence) => (
-                                                <span key={sentence.id} className="text-base font-medium text-mineshaft-700 leading-relaxed flex-1">
-                                                    {sentence.text}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                ) : (
-                                    <div className="flex items-center justify-center h-full text-mineshaft-400 text-sm">
-                                        No page selected or available.
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* 2. Bookmark Navigation Sidebar (Right side, spanning 1 column) */}
-                            <div className="md:col-span-1 flex flex-col gap-2 bg-pampas-50/50 p-3 rounded-2xl border border-merino-200 sticky top-4">
-                                <div className="flex items-center gap-1.5 px-1 pb-2 border-b border-merino-200 text-everglade-700 font-semibold text-xs uppercase tracking-wider">
-                                    <BookmarkIcon size={14} weight="fill" />
-                                    <span>Pages</span>
-                                </div>
-
-                                <div className="flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-x-visible pb-2 md:pb-0 scrollbar-none">
-                                    {story.pages.map((page) => {
-                                        const isSelected = page.page_number === activePageNumber;
-                                        return (
-                                            <button
-                                                key={page.page_number}
-                                                type="button"
-                                                onClick={() => setActivePageNumber(page.page_number)}
-                                                className={`flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-2xl border text-left transition-all duration-150 whitespace-nowrap md:whitespace-normal flex-1 md:flex-initial shadow-sm ${isSelected
-                                                    ? "bg-everglade-600 border-everglade-700 text-white font-semibold scale-[1.02] shadow"
-                                                    : "bg-transparent border-merino-200 text-mineshaft-600 hover:bg-merino-50 hover:text-everglade-700 hover:border-merino-300"
-                                                    }`}
-                                            >
-                                                <span>Page {page.page_number}</span>
-                                                <span className={`text-[10px] ml-2 px-1.5 py-0.2 rounded-2xl font-normal ${isSelected ? "bg-everglade-800 text-merino-200" : "bg-pampas-100 text-mineshaft-400"
-                                                    }`}>
-                                                    {page.sentences.length} lines
-                                                </span>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-
+                {createdActivityId && (
+                    <div className="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-2xl">
+                        <CheckCircleIcon size={24} className="text-green-600" />
+                        <div className="flex-1">
+                            <p className="text-sm font-medium text-green-800">Story has been generated!</p>
+                            <Link 
+                                href={`/activity/${createdActivityId}`}
+                                className="text-sm text-green-700 hover:text-green-900 underline"
+                            >
+                                Check it out
+                            </Link>
                         </div>
                     </div>
                 )}
             </div>
-
         </div>
     );
 }

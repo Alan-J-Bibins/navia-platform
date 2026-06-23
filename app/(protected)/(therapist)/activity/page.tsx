@@ -42,6 +42,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ [
                     </div>
                 </main>
             )}
+            {!activeLearner && (
+                <div className="border border-merino-300 p-3 bg-merino-100 rounded-2xl flex items-center justify-center text-sm font-medium">
+                    <span>0 Learners.&nbsp; <Link href="/learner/create" className="hover:underline">Create a Learner?</Link></span>
+                </div>
+            )}
         </main>
     );
 }

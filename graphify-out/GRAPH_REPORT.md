@@ -1,16 +1,16 @@
 # Graph Report - navia-platform  (2026-06-23)
 
 ## Corpus Check
-- 45 files · ~6,991 words
+- 45 files · ~6,988 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 224 nodes · 277 edges · 21 communities (14 shown, 7 thin omitted)
+- 228 nodes · 287 edges · 22 communities (15 shown, 7 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4cbc3ea9`
+- Built from commit: `801f38c4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,6 +27,7 @@
 - [[_COMMUNITY_Community 9|Community 9]]
 - [[_COMMUNITY_Community 10|Community 10]]
 - [[_COMMUNITY_Community 11|Community 11]]
+- [[_COMMUNITY_Community 12|Community 12]]
 - [[_COMMUNITY_Community 13|Community 13]]
 - [[_COMMUNITY_Community 14|Community 14]]
 - [[_COMMUNITY_Community 15|Community 15]]
@@ -62,7 +63,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (21 total, 7 thin omitted)
+## Communities (22 total, 7 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.10
@@ -85,8 +86,8 @@ Cohesion: 0.17
 Nodes (11): name, private, scripts, build, build-storybook, dev, format, lint (+3 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.14
-Nodes (11): { POST, GET }, signOut(), userType, authClient, ac, roles, statement, ac (+3 more)
+Cohesion: 0.15
+Nodes (10): { POST, GET }, signOut(), authClient, ac, roles, statement, ac, auth (+2 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.33
@@ -101,19 +102,23 @@ Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
 ### Community 11 - "Community 11"
-Cohesion: 0.10
-Nodes (13): loginFormSchema, signIn(), CheckboxProps, AppInput(), AppSelect(), TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup } (+5 more)
+Cohesion: 0.12
+Nodes (11): loginFormSchema, CheckboxProps, AppInput(), AppSelect(), TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup }, Checked (+3 more)
+
+### Community 12 - "Community 12"
+Cohesion: 0.11
+Nodes (15): signIn(), userType, UserRole, loginFormSchema, registerFormSchema, RegisterFormValues, USER_ROLES, account (+7 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.08
-Nodes (26): register(), UserRole, registerLearner(), VerbalAbilityEnum, createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, db (+18 more)
+Cohesion: 0.13
+Nodes (15): register(), registerLearner(), VerbalAbilityEnum, createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, db, activityRelations (+7 more)
 
 ### Community 21 - "Community 21"
-Cohesion: 0.16
-Nodes (11): Page(), LearnerProfile(), SentenceItem, SocialStorySchema, StoryPage, Page(), Page(), formatDateTime() (+3 more)
+Cohesion: 0.14
+Nodes (13): Page(), LearnerProfile(), SentenceItem, SocialStorySchema, StoryPage, Page(), Page(), formatDateTime() (+5 more)
 
 ## Knowledge Gaps
-- **124 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+119 more)
+- **125 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+120 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -121,13 +126,13 @@ Nodes (11): Page(), LearnerProfile(), SentenceItem, SocialStorySchema, StoryPage
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `Community 2` to `Community 4`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `Community 1` to `Community 4`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Why does `db` connect `Community 20` to `Community 5`, `Community 21`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **What connects `config`, `config`, `nextConfig` to the rest of the system?**
-  _124 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _125 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**

@@ -774,7 +774,7 @@
       "source_file": "lib/auth/auth-roles.ts",
       "source_location": "L21",
       "id": "auth_auth_roles_userrole",
-      "community": 20,
+      "community": 12,
       "norm_label": "userrole"
     },
     {
@@ -801,7 +801,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L1",
       "id": "lib_auth_actions_ts",
-      "community": 5,
+      "community": 12,
       "norm_label": "actions.ts"
     },
     {
@@ -810,7 +810,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L7",
       "id": "auth_actions_signin",
-      "community": 11,
+      "community": 12,
       "norm_label": "signin()"
     },
     {
@@ -837,7 +837,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L50",
       "id": "auth_actions_getuser",
-      "community": 5,
+      "community": 12,
       "norm_label": "getuser()"
     },
     {
@@ -900,7 +900,7 @@
       "source_file": "lib/db/schema/schema.ts",
       "source_location": "L47",
       "id": "schema_schema_activity",
-      "community": 20,
+      "community": 21,
       "norm_label": "activity"
     },
     {
@@ -922,10 +922,28 @@
       "norm_label": "assignedactivity"
     },
     {
-      "label": "learnerRelations",
+      "label": "activityRelations",
       "file_type": "code",
       "source_file": "lib/db/schema/schema.ts",
       "source_location": "L88",
+      "id": "schema_schema_activityrelations",
+      "community": 20,
+      "norm_label": "activityrelations"
+    },
+    {
+      "label": "assignedActivityRelations",
+      "file_type": "code",
+      "source_file": "lib/db/schema/schema.ts",
+      "source_location": "L96",
+      "id": "schema_schema_assignedactivityrelations",
+      "community": 20,
+      "norm_label": "assignedactivityrelations"
+    },
+    {
+      "label": "learnerRelations",
+      "file_type": "code",
+      "source_file": "lib/db/schema/schema.ts",
+      "source_location": "L107",
       "id": "schema_schema_learnerrelations",
       "community": 20,
       "norm_label": "learnerrelations"
@@ -936,70 +954,70 @@
       "source_file": "lib/db/schema/auth-schema.ts",
       "source_location": "L1",
       "id": "lib_db_schema_auth_schema_ts",
-      "community": 20,
+      "community": 12,
       "norm_label": "auth-schema.ts"
     },
     {
       "label": "user",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L5",
+      "source_location": "L6",
       "id": "schema_auth_schema_user",
-      "community": 20,
+      "community": 12,
       "norm_label": "user"
     },
     {
       "label": "session",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L22",
+      "source_location": "L23",
       "id": "schema_auth_schema_session",
-      "community": 20,
+      "community": 12,
       "norm_label": "session"
     },
     {
       "label": "account",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L42",
+      "source_location": "L43",
       "id": "schema_auth_schema_account",
-      "community": 20,
+      "community": 12,
       "norm_label": "account"
     },
     {
       "label": "verification",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L66",
+      "source_location": "L67",
       "id": "schema_auth_schema_verification",
-      "community": 20,
+      "community": 12,
       "norm_label": "verification"
     },
     {
       "label": "userRelations",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L82",
+      "source_location": "L83",
       "id": "schema_auth_schema_userrelations",
-      "community": 20,
+      "community": 12,
       "norm_label": "userrelations"
     },
     {
       "label": "sessionRelations",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L87",
+      "source_location": "L91",
       "id": "schema_auth_schema_sessionrelations",
-      "community": 20,
+      "community": 12,
       "norm_label": "sessionrelations"
     },
     {
       "label": "accountRelations",
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
-      "source_location": "L94",
+      "source_location": "L98",
       "id": "schema_auth_schema_accountrelations",
-      "community": 20,
+      "community": 12,
       "norm_label": "accountrelations"
     },
     {
@@ -1303,7 +1321,7 @@
       "label": "fetchLearners()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/actions.ts",
-      "source_location": "L3",
+      "source_location": "L5",
       "id": "therapist_actions_fetchlearners",
       "community": 21,
       "norm_label": "fetchlearners()"
@@ -1312,7 +1330,7 @@
       "label": "LearnerWithUser",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/actions.ts",
-      "source_location": "L14",
+      "source_location": "L16",
       "id": "therapist_actions_learnerwithuser",
       "community": 21,
       "norm_label": "learnerwithuser"
@@ -1321,10 +1339,19 @@
       "label": "fetchLearner()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/actions.ts",
-      "source_location": "L16",
+      "source_location": "L18",
       "id": "therapist_actions_fetchlearner",
       "community": 21,
       "norm_label": "fetchlearner()"
+    },
+    {
+      "label": "createActivity()",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/actions.ts",
+      "source_location": "L31",
+      "id": "therapist_actions_createactivity",
+      "community": 21,
+      "norm_label": "createactivity()"
     },
     {
       "label": "LearnerProfile.tsx",
@@ -1348,7 +1375,7 @@
       "label": "AttributeAccordionItem()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
-      "source_location": "L80",
+      "source_location": "L83",
       "id": "components_learnerprofile_attributeaccordionitem",
       "community": 21,
       "norm_label": "attributeaccordionitem()"
@@ -1363,6 +1390,15 @@
       "norm_label": "keyvaluetable()"
     },
     {
+      "label": "LearnerAvatar()",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
+      "source_location": "L130",
+      "id": "components_learnerprofile_learneravatar",
+      "community": 21,
+      "norm_label": "learneravatar()"
+    },
+    {
       "label": "page.tsx",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/learner/page.tsx",
@@ -1375,7 +1411,7 @@
       "label": "Page()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/learner/page.tsx",
-      "source_location": "L3",
+      "source_location": "L6",
       "id": "learner_page_page",
       "community": 21,
       "norm_label": "page()"
@@ -1483,7 +1519,7 @@
       "label": "SentenceItem",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryGenerator.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "id": "components_socialstorygenerator_sentenceitem",
       "community": 21,
       "norm_label": "sentenceitem"
@@ -1492,7 +1528,7 @@
       "label": "StoryPage",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryGenerator.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "id": "components_socialstorygenerator_storypage",
       "community": 21,
       "norm_label": "storypage"
@@ -1501,7 +1537,7 @@
       "label": "SocialStorySchema",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryGenerator.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "id": "components_socialstorygenerator_socialstoryschema",
       "community": 21,
       "norm_label": "socialstoryschema"
@@ -1510,7 +1546,7 @@
       "label": "SocialStoryGenerator()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryGenerator.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "id": "components_socialstorygenerator_socialstorygenerator",
       "community": 21,
       "norm_label": "socialstorygenerator()"
@@ -1557,7 +1593,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L1",
       "id": "app_unprotected_register_page_tsx",
-      "community": 20,
+      "community": 12,
       "norm_label": "page.tsx"
     },
     {
@@ -1566,7 +1602,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L11",
       "id": "register_page_user_roles",
-      "community": 20,
+      "community": 12,
       "norm_label": "user_roles"
     },
     {
@@ -1575,7 +1611,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L13",
       "id": "register_page_registerformschema",
-      "community": 20,
+      "community": 12,
       "norm_label": "registerformschema"
     },
     {
@@ -1584,7 +1620,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L27",
       "id": "register_page_page",
-      "community": 20,
+      "community": 12,
       "norm_label": "page()"
     },
     {
@@ -1593,7 +1629,7 @@
       "source_file": "app/(unprotected)/login/page.tsx",
       "source_location": "L1",
       "id": "app_unprotected_login_page_tsx",
-      "community": 11,
+      "community": 12,
       "norm_label": "page.tsx"
     },
     {
@@ -1602,7 +1638,7 @@
       "source_file": "app/(unprotected)/login/page.tsx",
       "source_location": "L11",
       "id": "login_page_loginformschema",
-      "community": 11,
+      "community": 12,
       "norm_label": "loginformschema"
     },
     {
@@ -1611,7 +1647,7 @@
       "source_file": "app/(unprotected)/login/page.tsx",
       "source_location": "L16",
       "id": "login_page_page",
-      "community": 11,
+      "community": 12,
       "norm_label": "page()"
     },
     {
@@ -1916,7 +1952,7 @@
       "file_type": "code",
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L25",
-      "community": 20,
+      "community": 12,
       "norm_label": "registerformvalues",
       "id": "register_page_registerformvalues"
     },
@@ -1952,7 +1988,7 @@
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
       "source_location": "L12",
-      "community": 20,
+      "community": 12,
       "norm_label": "usertypeenum",
       "id": "schema_auth_schema_usertypeenum"
     },
@@ -1988,7 +2024,7 @@
       "file_type": "code",
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L7",
-      "community": 20,
+      "community": 12,
       "norm_label": "togglefield()",
       "id": "register_page_togglefield"
     },
@@ -2015,7 +2051,7 @@
       "file_type": "code",
       "source_file": "lib/auth/actions.ts",
       "source_location": "L15",
-      "community": 5,
+      "community": 12,
       "norm_label": "usertype",
       "id": "auth_actions_usertype"
     }
@@ -3478,6 +3514,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/actions.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_actions_ts",
+      "target": "lib_db_schema_schema_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/learner/create/actions.ts",
       "source_location": "L3",
       "weight": 1.0,
@@ -3489,12 +3536,12 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "lib/db/schema/schema.ts",
-      "source_location": "L3",
+      "source_file": "lib/db/schema/auth-schema.ts",
+      "source_location": "L4",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "lib_db_schema_schema_ts",
-      "target": "lib_db_schema_auth_schema_ts"
+      "source": "lib_db_schema_auth_schema_ts",
+      "target": "lib_db_schema_schema_ts"
     },
     {
       "relation": "imports",
@@ -3516,6 +3563,16 @@
       "confidence_score": 1.0,
       "source": "lib_db_schema_schema_ts",
       "target": "schema_schema_activity"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/db/schema/schema.ts",
+      "source_location": "L88",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_db_schema_schema_ts",
+      "target": "schema_schema_activityrelations"
     },
     {
       "relation": "contains",
@@ -3546,6 +3603,16 @@
       "confidence_score": 1.0,
       "source": "lib_db_schema_schema_ts",
       "target": "schema_schema_assignedactivity"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/db/schema/schema.ts",
+      "source_location": "L96",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_db_schema_schema_ts",
+      "target": "schema_schema_assignedactivityrelations"
     },
     {
       "relation": "contains",
@@ -3598,6 +3665,39 @@
       "confidence_score": 1.0,
       "source": "app_protected_therapist_learner_create_actions_ts",
       "target": "schema_schema_learner"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/db/schema/auth-schema.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_db_schema_auth_schema_ts",
+      "target": "schema_schema_learner"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/actions.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_actions_ts",
+      "target": "schema_schema_activity"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/db/schema/auth-schema.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_db_schema_auth_schema_ts",
+      "target": "schema_schema_activity"
     },
     {
       "relation": "imports_from",
@@ -4143,6 +4243,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/actions.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_actions_ts",
+      "target": "therapist_actions_createactivity"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/actions.ts",
       "source_location": "L16",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -4313,6 +4423,17 @@
       "target": "therapist_actions_fetchlearner"
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryGenerator.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstorygenerator_tsx",
+      "target": "therapist_actions_createactivity"
+    },
+    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -4358,11 +4479,32 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
+      "source_location": "L127",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_components_learnerprofile_tsx",
+      "target": "components_learnerprofile_learneravatar"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
       "source_location": "L8",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "app_protected_therapist_components_learnerprofile_tsx",
       "target": "components_learnerprofile_learnerprofile"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/learner/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_learner_page_tsx",
+      "target": "app_protected_therapist_components_learnerprofile_tsx"
     },
     {
       "relation": "contains",
@@ -4891,5 +5033,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "4cbc3ea93d4ed8690d2276de827d70411d804334"
+  "built_at_commit": "801f38c4b58e91b1f6480018cb30b16f723887dd"
 }
