@@ -1,7 +1,7 @@
 import { ComponentPropsWithoutRef } from 'react';
 import { useFieldContext } from './index';
 import { Select } from '@base-ui/react';
-import { CaretUpDownIcon, CheckIcon } from '@phosphor-icons/react';
+import { CaretUpDownIcon } from '@phosphor-icons/react';
 
 export function AppInput({
     label,
@@ -53,8 +53,9 @@ export function AppSelect({
             </label>
 
             <Select.Root
-                value={field.state.value ?? ''} // Ensure it doesn't complain about null passing down to HTML attributes
-                onValueChange={(value) => field.handleChange(value)}
+                value={field.state.value ?? ''}
+                items={options}
+                onValueChange={(value) => field.handleChange(value as string)}
                 {...props}
             >
                 <Select.Trigger className="input-alphanumeric-field flex items-center justify-between w-full">
@@ -65,15 +66,23 @@ export function AppSelect({
                 </Select.Trigger>
 
                 <Select.Portal>
-                    <Select.Positioner sideOffset={4}>
-                        <Select.Popup className="translate-y-10 bg-merino-200 border border-gray-200 rounded-xl shadow-lg p-1 z-50">
+                    <Select.Positioner
+                        sideOffset={4}
+                        alignItemWithTrigger={false}
+                        className="w-[var(--anchor-width)] "
+                    >
+                        <Select.Popup className="bg-merino-100 border border-merino-300 rounded-2xl shadow-lg p-1 z-50
+                        data-starting-style:scale-y-75 data-starting-style:opacity-0 data-starting-style:-translate-y-2
+                        data-ending-style:scale-y-75 data-ending-style:opacity-0 scale-100 origin-top
+                        transition-all ease-out
+                        ">
                             <Select.List>
                                 {options.map((option) => (
                                     <Select.Item
                                         key={option.value}
                                         value={option.value}
                                         className="flex items-center gap-2 px-3 py-2 text-sm rounded-xl cursor-pointer transition-all
-                                        hover:bg-merino-100 focus:bg-merino-100 outline-none select-none"
+                                        hover:bg-merino-50 focus:bg-merino-50 outline-none select-none"
                                     >
                                         <Select.ItemText>{option.label}</Select.ItemText>
                                     </Select.Item>

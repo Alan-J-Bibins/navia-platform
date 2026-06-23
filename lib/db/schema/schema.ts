@@ -33,7 +33,7 @@ export const learner = pgTable(
         sensoryPreferences: jsonb('sensory_preferences'),
         primaryLanguage: text('primary_language').notNull(),
         secondaryLanguage: text('secondary_language'),
-        functionalWordRange: text('functional_word_range', {enum: ['0', '1-20', '21-100', '100+']}).notNull(),
+        functionalWordRange: text('functional_word_range', { enum: ['0', '1-20', '21-100', '100+'] }).notNull(),
         verbalAbility: verbalAbility(),
     },
     (table) => [check('age_check', sql`${table.age} > 2`)],
@@ -85,9 +85,30 @@ export const assignedActivity = pgTable('assigned_activity', {
     }).$onUpdate(() => new Date()),
 });
 
-export const learnerRelations = relations(learner, ({ one }) => ({
+export const activityRelations = relations(activity, ({ one }) => ({
+    createdByUser: one(user, {
+        fields: [activity.createdBy],
+        references: [user.id],
+    }),
+}));
+
+
+export const assignedActivityRelations = relations(assignedActivity, ({ one }) => ({
+    activity: one(activity, {
+        fields: [assignedActivity.activityId],
+        references: [activity.id],
+    }),
+    learner: one(learner, {
+        fields: [assignedActivity.learnerId],
+        references: [learner.id],
+    }),
+}));
+
+export const learnerRelations = relations(learner, ({ one, many }) => ({
     user: one(user, {
         fields: [learner.userId],
         references: [user.id],
     }),
-}))
+    assignedActivities: many(assignedActivity),
+}));
+

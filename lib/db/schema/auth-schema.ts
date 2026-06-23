@@ -1,6 +1,7 @@
 import { cuid2 } from "drizzle-cuid2/postgres";
 import { relations } from "drizzle-orm";
 import { pgTable, text, timestamp, boolean, index } from "drizzle-orm/pg-core";
+import { activity, learner } from "./schema";
 
 export const user = pgTable("user", {
     id: cuid2("id").primaryKey(),
@@ -82,6 +83,9 @@ export const verification = pgTable(
 export const userRelations = relations(user, ({ many }) => ({
     sessions: many(session),
     accounts: many(account),
+    learners: many(learner),           // ← missing
+    createdActivities: many(activity), // ← missing
+
 }));
 
 export const sessionRelations = relations(session, ({ one }) => ({
