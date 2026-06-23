@@ -7,6 +7,7 @@ import z from "zod";
 import { registerLearner } from "./actions";
 import { Button } from "@base-ui/react";
 import { ArrowLeftIcon, PlusIcon } from "@phosphor-icons/react";
+import Link from "next/link";
 
 const VERBAL_ABILITIES = ['non-verbal', 'minimal-verbal', 'verbal', 'fluent'] as const;
 const FUNCTIONAL_WORD_RANGES = ['0', '1-20', '21-100', '100+'] as const;
@@ -96,10 +97,12 @@ export default function Page() {
             <div className="flex items-center justify-between">
                 <h1 className="text-merino-500 text-4xl font-medium">Create Learner Account</h1>
             </div>
-            <Button className="button-secondary w-fit flex items-center gap-2">
-                <ArrowLeftIcon />
-                Back
-            </Button>
+            <Link href="/activity">
+                <Button className="button-secondary w-fit flex items-center gap-2">
+                    <ArrowLeftIcon />
+                    Back
+                </Button>
+            </Link>
             <form
                 name="create-learner-form"
                 onSubmit={(e) => {

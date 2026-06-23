@@ -3,7 +3,7 @@ import { formatDateTime } from "@/lib/utils";
 import { LearnerWithUser } from "../actions";
 import { ReactNode } from "react";
 import { Accordion } from "@base-ui/react";
-import { CaretDownIcon, Icon, IdentificationCardIcon } from '@phosphor-icons/react';
+import { CaretDownIcon, ChatsTeardropIcon, HandWavingIcon, Icon, IdentificationCardIcon, TranslateIcon } from '@phosphor-icons/react';
 
 export default function LearnerProfile({ data }: { data: LearnerWithUser }) {
     const joinedDate = formatDateTime(data.user?.createdAt.toString() ?? "")
@@ -21,20 +21,54 @@ export default function LearnerProfile({ data }: { data: LearnerWithUser }) {
                 </div>
             </div>
 
-            <Accordion.Root defaultValue={['identity']}>
+            <Accordion.Root multiple defaultValue={['identity']} className={"[&_span]:text-gin-500 [&_span]:text-sm [&_span]:font-medium"}>
                 <AttributeAccordionItem Icon={IdentificationCardIcon} label="identity">
-                    <div className="flex flex-wrap gap-6 [&_span]:text-mineshaft-500">
+                    <div className="flex flex-wrap gap-6">
                         <div className="flex flex-col">
                             <span>Age</span>
-                            <h6></h6>
+                            <h6>{data.age}</h6>
                         </div>
                         <div className="flex flex-col">
                             <span>Gender</span>
-                            <h6></h6>
+                            <h6>{data.gender}</h6>
                         </div>
                         <div className="flex flex-col">
                             <span>Nationality</span>
-                            <h6></h6>
+                            <h6>{data.nationality}</h6>
+                        </div>
+                    </div>
+                </AttributeAccordionItem>
+                <AttributeAccordionItem Icon={TranslateIcon} label="language">
+                    <div className="flex flex-wrap gap-6">
+                        <div className="flex flex-col">
+                            <span>Primary Language</span>
+                            <h6>{data.primaryLanguage}</h6>
+                        </div>
+                        <div className="flex flex-col">
+                            <span>Secondary Language</span>
+                            <h6>{data.secondaryLanguage ?? "None"}</h6>
+                        </div>
+                    </div>
+                </AttributeAccordionItem>
+                <AttributeAccordionItem Icon={ChatsTeardropIcon} label="communication">
+                    <div className="flex flex-wrap gap-6">
+                        <div className="flex flex-col">
+                            <span>Verbal Ability</span>
+                            <h6>{data.verbalAbility}</h6>
+                        </div>
+                        <div className="flex flex-col">
+                            <span>Functional Word Range</span>
+                            <h6>{data.functionalWordRange}</h6>
+                        </div>
+                    </div>
+                </AttributeAccordionItem>
+                <AttributeAccordionItem Icon={HandWavingIcon} label="sensory">
+                    <div className="flex flex-wrap gap-6">
+                        <div className="flex flex-col w-full">
+                            <span>Triggers</span>
+                            {!!data.sensoryTriggers && (
+                                <KeyValueTable data={data.sensoryTriggers as Record<string, string>} />
+                            )}
                         </div>
                     </div>
                 </AttributeAccordionItem>
@@ -76,3 +110,19 @@ function AttributeAccordionItem({ Icon, label, children }: { Icon: Icon, label: 
     );
 }
 
+function KeyValueTable({ data }: { data: Record<string, string> }) {
+    return (
+        <div className="overflow-hidden rounded-lg border border-gin-400">
+            <table className="w-full text-sm">
+                <tbody className="w-full">
+                    {Object.entries(data).map(([key, value], id) => (
+                        <tr key={key} className={`last:border-b-0 border-b border-b-gin-400 w-full ${id % 2 == 0 ? "bg-gin-300" : "bg-gin-200"}`}>
+                            <td className="font-medium px-2 border-gin-400">{key}</td>
+                            <td className="px-2">{value}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}

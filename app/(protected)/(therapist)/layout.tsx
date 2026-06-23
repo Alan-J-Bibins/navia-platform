@@ -18,7 +18,7 @@ export default async function LearnerLayout({
 
     const userType = session.user.role;
 
-    if (userType === 'therapist') return <div className='flex flex-col w-full'>
+    if (userType === 'therapist') return <div className='flex flex-col w-full min-h-screen'>
         <div className='flex-1 w-full h-full'>
             {children}
         </div>

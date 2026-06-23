@@ -73,6 +73,9 @@ export const assignedActivity = pgTable('assigned_activity', {
         onDelete: 'cascade',
     }),
     activityStatus: activityStatus(),
+    learnerId: cuid2('learner_id').references(() => learner.id, {
+        onDelete: 'no action',
+    }),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' })
         .defaultNow()
         .notNull(),
