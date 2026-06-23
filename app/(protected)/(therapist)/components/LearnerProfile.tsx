@@ -2,15 +2,18 @@
 import { formatDateTime } from "@/lib/utils";
 import { LearnerWithUser } from "../actions";
 import { ReactNode } from "react";
-import { Accordion } from "@base-ui/react";
+import { Accordion, Avatar } from "@base-ui/react";
 import { CaretDownIcon, ChatsTeardropIcon, HandWavingIcon, Icon, IdentificationCardIcon, TranslateIcon } from '@phosphor-icons/react';
 
 export default function LearnerProfile({ data }: { data: LearnerWithUser }) {
     const joinedDate = formatDateTime(data.user?.createdAt.toString() ?? "")
     return (
-        <div className="bg-merino-100 p-3 flex flex-col gap-3 rounded-2xl border border-merino-300">
+        <div className="bg-merino-100 p-3 flex flex-col gap-3 rounded-2xl border border-merino-300 h-full">
             <h1 className="text-everglade-600 text-sm font-medium tracking-wide uppercase">Learner Profile</h1>
             <div className="flex gap-3 items-center">
+                <LearnerAvatar
+                    fallback={data.user?.name.split(' ').map((word) => word.charAt(0)).join('') ?? ""}
+                />
                 <div className="flex flex-col">
                     <span className="font-medium text-xl">
                         {data.user?.name}
@@ -21,7 +24,7 @@ export default function LearnerProfile({ data }: { data: LearnerWithUser }) {
                 </div>
             </div>
 
-            <Accordion.Root multiple defaultValue={['identity']} className={"[&_span]:text-gin-500 [&_span]:text-sm [&_span]:font-medium"}>
+            <Accordion.Root multiple defaultValue={['identity']} className={"flex flex-col gap-3 [&_span]:text-gin-500 [&_span]:text-sm [&_span]:font-medium"}>
                 <AttributeAccordionItem Icon={IdentificationCardIcon} label="identity">
                     <div className="flex flex-wrap gap-6">
                         <div className="flex flex-col">
@@ -93,14 +96,11 @@ function AttributeAccordionItem({ Icon, label, children }: { Icon: Icon, label: 
             </Accordion.Header>
             <Accordion.Panel
                 className="
-    transition-all duration-300 ease-out
-    /* 1. Default state: Use the Base UI variable for open height */
-    h-[--base-ui-accordion-panel-height]
-    
-    /* 2. Overrides: Set height to 0 during mounting and unmounting phases */
-    data-starting-style:h-0 
-    data-ending-style:h-0
-  "
+                    overflow-hidden transition-all duration-300 ease-out h-[var(--accordion-panel-height)] 
+                    data-starting-style:h-0 
+                    data-ending-style:h-0
+                "
+
             >
                 <div className="p-4 pt-0 normal-case">
                     {children}
@@ -125,4 +125,14 @@ function KeyValueTable({ data }: { data: Record<string, string> }) {
             </table>
         </div>
     );
+}
+
+function LearnerAvatar({ imageSrc, fallback }: { imageSrc?: string, fallback: string }) {
+    return (
+        <Avatar.Root className="bg-merino-200 border border-merino-300 size-10 flex justify-center items-center rounded-3xl text-everglade-700 
+        uppercase font-bold">
+            <Avatar.Image src={imageSrc} />
+            <Avatar.Fallback>{fallback}</Avatar.Fallback>
+        </Avatar.Root>
+    )
 }
