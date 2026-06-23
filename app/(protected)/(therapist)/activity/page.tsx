@@ -26,17 +26,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ [
                             data={activeLearner}
                         />
                         <div className="flex items-center gap-3">
-                            {prevLearner && (
-                                <Link href={`/activity?id=${prevLearner.id}`}>
-                                    <Button className="button-secondary">Previous</Button>
-                                </Link>
-                            )}
-                            <div className="flex-1"/>
-                            {nextLearner && (
-                                <Link href={`/activity?id=${nextLearner.id}`}>
-                                    <Button className="button-secondary">Next</Button>
-                                </Link>
-                            )}
+                            <Link href={prevLearner ? `/activity?id=${prevLearner.id}` : '#'}>
+                                <Button className="button-secondary" disabled={!prevLearner}>Previous</Button>
+                            </Link>
+                            <div className="flex-1" />
+                            <Link href={nextLearner ? `/activity?id=${nextLearner.id}` : '#'}>
+                                <Button className="button-secondary" disabled={!nextLearner}>Next</Button>
+                            </Link>
                         </div>
                     </div>
                     <div className="w-full">
