@@ -1,6 +1,5 @@
+import NavigationDrawer from '@/components/common/Drawer';
 import { auth } from '@/lib/auth';
-import { signOut } from '@/lib/auth/actions';
-import { Button } from '@base-ui/react';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
@@ -18,13 +17,13 @@ export default async function LearnerLayout({
 
     const userType = session.user.role;
 
-    if (userType === 'therapist') return <div className='flex flex-col w-full min-h-screen'>
-        <div className='flex-1 w-full h-full'>
-            {children}
+    if (userType === 'therapist') return (
+        <div className='flex flex-col w-full'>
+            <NavigationDrawer />
+            <div className='flex-1 w-full h-full'>
+                {children}
+            </div>
         </div>
-        <form action={signOut}>
-            <Button type="submit">Log out</Button>
-        </form>
-    </div>;
+    );
     else redirect('/home');
 }

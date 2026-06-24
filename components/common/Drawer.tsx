@@ -1,32 +1,74 @@
+"use client";
+import { signOut } from '@/lib/auth/actions';
+import { Button } from '@base-ui/react';
 import { Drawer } from '@base-ui/react/drawer';
+import { BackpackIcon, CompassIcon, NewspaperClippingIcon, XIcon } from '@phosphor-icons/react';
+import Link from 'next/link';
 
 export default function NavigationDrawer() {
     return (
         <Drawer.Root>
-            <Drawer.Trigger className="button-primary">
-                Open bottom drawer
+            <Drawer.Trigger className="fixed bottom-6 right-6 p-2 rounded-2xl w-fit cursor-pointer group  transition-colors 
+            shadow-lg bg-merino-50 border border-merino-300 text-merino-600
+            hover:text-everglade-700">
+                <CompassIcon size={32} />
             </Drawer.Trigger>
+
             <Drawer.Portal>
-                <Drawer.Backdrop className="fixed inset-0 min-h-[100dvh] bg-black opacity-20 transition-opacity duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] dark:opacity-70 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[swiping]:duration-0" />
-                <Drawer.Viewport className="fixed inset-0 flex items-end justify-center">
-                    <Drawer.Popup className="w-full max-h-[calc(80vh+3rem)] -mb-12 p-4 px-6 border-t border-black bg-white text-black 
-                    outline-none shadow-[0.25rem_0.25rem_0_rgb(0_0_0/12%)] overflow-y-auto overscroll-contain transition-transform
-                    duration-450 will-change-transform ease-out-quart
-                    data-starting-style:translate-y-[calc(100%-3rem+2px)] data-ending-style:translate-y-[calc(100%-3rem+2px)]">
-                        <div className="w-12 h-1 mx-auto mb-4 bg-gray-300 dark:bg-gray-700" />
-                        <Drawer.Content className="w-full max-w-3xl mx-auto">
-                            <Drawer.Title className="mt-0 mb-1 text-base font-bold text-center">
-                                Notifications
-                            </Drawer.Title>
-                            <Drawer.Description className="mb-6 text-sm text-gray-600 text-center dark:text-gray-400">
-                                You are all caught up. Good job!
-                            </Drawer.Description>
-                            <div className="flex justify-center gap-3">
-                                <Drawer.Close className="flex items-center justify-center gap-2 h-8 px-3 border border-black bg-white text-sm text-black select-none hover:bg-gray-100 active:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-black focus-visible:-outline-offset-1 dark:border-white dark:bg-black dark:text-white dark:hover:bg-gray-800 dark:active:bg-gray-700">
-                                    Close
+                {/* Backdrop Overlay */}
+                <Drawer.Backdrop
+                    className="fixed inset-0 z-40 bg-black/10 backdrop-blur-xs transition-opacity
+          duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:opacity-0 data-ending-style:opacity-0 data-swiping:duration-0"
+                />
+
+                <Drawer.Viewport className="fixed inset-0 z-50 flex items-start justify-center">
+                    <Drawer.Popup
+                        className="w-1/2 max-h-[80vh] p-6 pt-4 border-b rounded-b-2xl
+            border-merino-300 bg-pampas-50 text-slate-900 outline-none shadow-2xl
+            transition-transform duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform 
+            data-starting-style:-translate-y-full data-ending-style:-translate-y-full data-swiping:duration-0"
+                        style={{ transform: 'translateY(var(--drawer-swipe-movement-y))' } as React.CSSProperties}
+                    >
+
+                        <Drawer.Content className="w-full max-w-2xl mx-auto">
+                            <div className="flex items-center justify-between mb-4">
+                                <Drawer.Title className="text-sm font-medium uppercase tracking-wide text-everglade-600">Navigation</Drawer.Title>
+                                <Drawer.Close className="text-gin-600 hover:text-gin-900 transition-colors cursor-pointer">
+                                    <XIcon size={20} />
                                 </Drawer.Close>
                             </div>
+
+                            <Drawer.Description className="sr-only">
+                                Main navigation links
+                            </Drawer.Description>
+
+                            <div className="w-full h-full py-6 grid grid-cols-2 gap-3">
+                                <Link
+                                    href="/activity"
+                                    className='bg-merino-100 p-3 border border-merino-300 transition-all rounded-2xl flex gap-3 w-full h-full'
+                                >
+                                    <div className='flex flex-col'>
+                                        <span className='text-everglade-700 uppercase font-medium tracking-wide'> Activity </span>
+                                        <span className="text-merino-700">Create and View Social Stories</span>
+                                    </div>
+                                    <NewspaperClippingIcon size={64} className='text-everglade-600' />
+                                </Link>
+                                <Link
+                                    href="/learners"
+                                    className='bg-merino-100 p-3 border border-merino-300 transition-all rounded-2xl flex gap-3 w-full h-full'
+                                >
+                                    <div className='flex justify-between flex-col'>
+                                        <span className='text-everglade-700 uppercase font-medium tracking-wide'> Learners </span>
+                                        <span className="text-merino-700">View and Configure Learner accounts</span>
+                                    </div>
+                                    <BackpackIcon size={64} className='text-everglade-600' />
+                                </Link>
+                                <form action={signOut}>
+                                    <Button type="submit">Log out</Button>
+                                </form>
+                            </div>
                         </Drawer.Content>
+                        <div className="w-12 h-1 mx-auto mt-5 bg-merino-300 rounded-full" />
                     </Drawer.Popup>
                 </Drawer.Viewport>
             </Drawer.Portal>
