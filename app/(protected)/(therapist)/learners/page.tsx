@@ -9,7 +9,7 @@ export default async function Page() {
         <main className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
                 <h1 className="text-merino-500 text-4xl font-medium">Learners</h1>
-                <Link href={"/learner/create"}>
+                <Link href={"/learners/create"}>
                     <button className="button-primary flex items-center gap-1">
                         <PlusIcon />
                         Create Learner

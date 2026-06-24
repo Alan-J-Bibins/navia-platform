@@ -1,52 +1,28 @@
 import { Button } from "@base-ui/react";
-import { fetchLearners } from "../actions"
-import LearnerProfile from "../components/LearnerProfile";
+import { fetchActivities } from "../actions"
+import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import SocialStoryGenerator from "./components/SocialStoryGenerator";
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
-    const learners = await fetchLearners();
-    const { id } = await searchParams;
-
-    const activeLearner =
-        learners.find((l) => l.id === id) ?? learners[0];
-
-    const activeIndex = learners.findIndex((l) => l.id === activeLearner.id);
-    const prevLearner = activeIndex > 0 ? learners[activeIndex - 1] : null;
-    const nextLearner = activeIndex < learners.length - 1 ? learners[activeIndex + 1] : null;
-
+export default async function Page() {
+    const activities = await fetchActivities();
     return (
-
         <main className="flex flex-col gap-3">
-            <h1 className="text-merino-500 text-4xl font-medium">Create Social Story</h1>
-            {activeLearner && (
-                <main className="flex gap-3">
-                    <div className="w-1/4 h-full flex flex-col gap-3">
-                        <LearnerProfile
-                            data={activeLearner}
-                        />
-                        <div className="flex items-center gap-3">
-                            <Link href={prevLearner ? `/activity?id=${prevLearner.id}` : '#'}>
-                                <Button className="button-secondary" disabled={!prevLearner}>Previous</Button>
-                            </Link>
-                            <div className="flex-1" />
-                            <Link href={nextLearner ? `/activity?id=${nextLearner.id}` : '#'}>
-                                <Button className="button-secondary" disabled={!nextLearner}>Next</Button>
-                            </Link>
-                        </div>
-                    </div>
-                    <div className="w-full">
-                        <SocialStoryGenerator
-                            learnerData={activeLearner}
-                        />
-                    </div>
-                </main>
-            )}
-            {!activeLearner && (
-                <div className="border border-merino-300 p-3 bg-merino-100 rounded-2xl flex items-center justify-center text-sm font-medium">
-                    <span>0 Learners.&nbsp; <Link href="/learner/create" className="hover:underline">Create a Learner?</Link></span>
+            <div className="flex items-center justify-between w-full">
+                <h1 className="text-merino-500 text-4xl font-medium">Social Stories</h1>
+                <Link href={"/activity/create"} className="w-fit">
+                    <Button className="button-primary flex items-center gap-1">
+                        <PlusIcon />
+                        Create Social Story
+                    </Button>
+                </Link>
+            </div>
+
+            {activities && activities.map((activity) => (
+                <div key={activity.id}>
+                    {activity.name}
                 </div>
-            )}
+            ))}
         </main>
-    );
+    )
 }
+

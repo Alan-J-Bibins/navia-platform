@@ -46,6 +46,7 @@
         "eslint-plugin-storybook": "^10.4.1",
         "storybook": "^10.4.1",
         "tailwindcss": "^4",
+        "tailwindcss-easing": "^0.2.1",
         "typescript": "^5",
         "vite": "^8.0.16"
     }

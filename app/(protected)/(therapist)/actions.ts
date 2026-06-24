@@ -1,4 +1,5 @@
 "use server";
+import { getSession } from "@/lib/auth/actions";
 import { db } from "@/lib/db"
 import { activity } from "@/lib/db/schema/schema";
 
@@ -29,11 +30,31 @@ export const fetchLearner = async (id: string) => {
 };
 
 export const createActivity = async (name: string, content: unknown) => {
+    const session = await getSession();
     const result = await db.insert(activity).values({
         name,
+        createdBy: session?.user.id,
         type: 'social_story',
         content,
     }).returning();
 
     return result[0];
 };
+
+export const fetchActivity = async (id: string) => {
+    const result = await db.query.activity.findFirst({
+        where: (activity, { eq }) => eq(activity.id, id),
+    })
+
+    return result;
+}
+
+export const fetchActivities = async () => {
+    const result = await db.query.activity.findMany({
+        with: {
+            createdByUser: true
+        },
+    })
+
+    return result;
+}

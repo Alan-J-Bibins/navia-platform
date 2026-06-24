@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { fetchLearner } from "../../actions";
-import LearnerProfile from "../../components/LearnerProfile";
-import SocialStoryGenerator from "../components/SocialStoryGenerator";
+import { fetchActivity } from "../../actions";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
+import { SocialStorySchema } from "../components/SocialStoryGenerator";
+import SocialStoryViewer from "../components/SocialStoryViewer";
 
 export default async function Page({
     params,
@@ -9,28 +10,21 @@ export default async function Page({
     params: Promise<{ id: string }>
 }) {
     const { id } = await params
-    const learnerData = await fetchLearner(id);
+    const activity = await fetchActivity(id);
+    const story = activity?.content as SocialStorySchema;
     return (
         <>
             <Link href={"/activity"}>
                 <button type="button" className="button-primary flex items-center gap-1 mb-4">
+                    <ArrowLeftIcon />
                     Back
                 </button>
             </Link>
-            {learnerData && (
-                <main className="flex gap-3">
-                    <div className="w-1/3 h-full">
-                        <LearnerProfile
-                            data={learnerData}
-                        />
-                    </div>
-                    <div className="w-2/3">
-                        <SocialStoryGenerator
-                            learnerData={learnerData}
-                        />
-                    </div>
-                </main>
+
+            {activity && activity.type === 'social_story' && (
+                <SocialStoryViewer story={story} />
             )}
+
         </>
     );
 }

@@ -5,19 +5,20 @@ import { LearnerWithUser, createActivity } from "../../actions";
 import { Button } from "@base-ui/react";
 import { SparkleIcon, CircleNotchIcon, CheckCircleIcon } from "@phosphor-icons/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-interface SentenceItem {
+export interface SentenceItem {
     id: number;
     text: string;
     type: "Descriptive" | "Perspective" | "Affirming" | "Coaching";
 }
 
-interface StoryPage {
+export interface StoryPage {
     page_number: number;
     sentences: SentenceItem[];
 }
 
-interface SocialStorySchema {
+export interface SocialStorySchema {
     title: string;
     pages: StoryPage[];
     target_age: number;
@@ -28,6 +29,7 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
     const [statusMessage, setStatusMessage] = useState("");
     const [error, setError] = useState<string | null>(null);
     const [createdActivityId, setCreatedActivityId] = useState<string | null>(null);
+    const router = useRouter();
 
     const form = useAppForm({
         defaultValues: {
@@ -101,6 +103,7 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                     setStatusMessage("Saving story to database...");
                     const activity = await createActivity(generatedStory.title, generatedStory);
                     setCreatedActivityId(activity.id);
+                    router.push(`/activity/${activity.id}`);
                 }
             } catch (err: any) {
                 setError(err.message || "Network request failure encountered.");
@@ -138,23 +141,19 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                         type="submit"
                         disabled={isLoading}
                     >
-                        {isLoading ? (
-                            <CircleNotchIcon size={20} className="animate-spin" />
-                        ) : (
-                            <SparkleIcon size={20} />
-                        )}
-                        {isLoading ? "Processing..." : "Generate"}
+                        <SparkleIcon size={20} />
+                        Generate
                     </Button>
                 </form>
                 {isLoading && (
-                    <div className="flex items-center gap-3 p-4  border border-merino-300 rounded-2xl text-mineshaft-600">
+                    <div className="flex items-center gap-3 p-3  border border-merino-300 rounded-2xl text-mineshaft-600">
                         <CircleNotchIcon size={22} className="animate-spin text-everglade-600" />
                         <span className="text-sm font-medium">{statusMessage}</span>
                     </div>
                 )}
 
                 {error && (
-                    <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-700 text-sm">
+                    <div className="p-3 bg-red-50 border border-red-300 rounded-2xl text-red-700 text-sm">
                         <p className="font-semibold">Generation Halted</p>
                         <p className="opacity-90">{error}</p>
                     </div>
@@ -165,7 +164,7 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                         <CheckCircleIcon size={24} className="text-green-600" />
                         <div className="flex-1">
                             <p className="text-sm font-medium text-green-800">Story has been generated!</p>
-                            <Link 
+                            <Link
                                 href={`/activity/${createdActivityId}`}
                                 className="text-sm text-green-700 hover:text-green-900 underline"
                             >

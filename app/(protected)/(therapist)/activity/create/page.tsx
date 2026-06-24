@@ -1,0 +1,52 @@
+import { Button } from "@base-ui/react";
+import { fetchLearners } from "../../actions"
+import LearnerProfile from "../../components/LearnerProfile";
+import Link from "next/link";
+import SocialStoryGenerator from "../components/SocialStoryGenerator";
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
+    const learners = await fetchLearners();
+    const { learnerId } = await searchParams;
+
+    const activeLearner =
+        learners.find((l) => l.id === learnerId) ?? learners[0];
+
+    const activeIndex = learners.findIndex((l) => l.id === activeLearner.id);
+    const prevLearner = activeIndex > 0 ? learners[activeIndex - 1] : null;
+    const nextLearner = activeIndex < learners.length - 1 ? learners[activeIndex + 1] : null;
+
+    return (
+
+        <main className="flex flex-col gap-3">
+            <h1 className="text-merino-500 text-4xl font-medium">Create Social Story</h1>
+            {activeLearner && (
+                <main className="flex gap-3">
+                    <div className="w-1/4 h-full flex flex-col gap-3">
+                        <LearnerProfile
+                            data={activeLearner}
+                        />
+                        <div className="flex items-center gap-3">
+                            <Link href={prevLearner ? `/activity/create?learnerId=${prevLearner.id}` : '#'}>
+                                <Button className="button-secondary" disabled={!prevLearner}>Previous</Button>
+                            </Link>
+                            <div className="flex-1" />
+                            <Link href={nextLearner ? `/activity/create?learnerId=${nextLearner.id}` : '#'}>
+                                <Button className="button-secondary" disabled={!nextLearner}>Next</Button>
+                            </Link>
+                        </div>
+                    </div>
+                    <div className="w-full">
+                        <SocialStoryGenerator
+                            learnerData={activeLearner}
+                        />
+                    </div>
+                </main>
+            )}
+            {!activeLearner && (
+                <div className="border border-merino-300 p-3 bg-merino-100 rounded-2xl flex items-center justify-center text-sm font-medium">
+                    <span>0 Learners.&nbsp; <Link href="/learners/create" className="hover:underline">Create a Learner?</Link></span>
+                </div>
+            )}
+        </main>
+    );
+}

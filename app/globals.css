@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @plugin "tailwindcss-motion";
+@plugin "tailwindcss-easing";
 
 @theme {
     --color-mineshaft-50: #faf9f8;

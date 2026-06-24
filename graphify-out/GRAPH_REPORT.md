@@ -1,16 +1,16 @@
-# Graph Report - navia-platform  (2026-06-23)
+# Graph Report - navia-platform  (2026-06-24)
 
 ## Corpus Check
-- 45 files · ~6,988 words
+- 48 files · ~7,530 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 228 nodes · 287 edges · 22 communities (15 shown, 7 thin omitted)
+- 242 nodes · 312 edges · 23 communities (16 shown, 7 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `801f38c4`
+- Built from commit: `bcd8b96f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,6 +33,7 @@
 - [[_COMMUNITY_Community 15|Community 15]]
 - [[_COMMUNITY_Community 16|Community 16]]
 - [[_COMMUNITY_Community 17|Community 17]]
+- [[_COMMUNITY_Community 19|Community 19]]
 - [[_COMMUNITY_Community 20|Community 20]]
 - [[_COMMUNITY_Community 21|Community 21]]
 
@@ -52,18 +53,18 @@
 - `LearnerProfile()` --calls--> `formatDateTime()`  [EXTRACTED]
   app/(protected)/(therapist)/components/LearnerProfile.tsx → lib/utils.ts
 - `registerLearner()` --calls--> `register()`  [EXTRACTED]
-  app/(protected)/(therapist)/learner/create/actions.ts → lib/auth/actions.ts
+  app/(protected)/(therapist)/learners/create/actions.ts → lib/auth/actions.ts
+- `createActivity()` --calls--> `getSession()`  [EXTRACTED]
+  app/(protected)/(therapist)/actions.ts → lib/auth/actions.ts
 - `SocialStorySentenceField()` --calls--> `useSocialStoryGenerationState`  [EXTRACTED]
   app/social-story-demo/page.tsx → stores/SocialStoryStateStore.tsx
 - `Page()` --calls--> `useSocialStoryGenerationState`  [EXTRACTED]
   app/social-story-demo/page.tsx → stores/SocialStoryStateStore.tsx
-- `Page()` --calls--> `fetchLearners()`  [INFERRED]
-  app/(protected)/(therapist)/activity/page.tsx → app/(protected)/(therapist)/actions.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (22 total, 7 thin omitted)
+## Communities (23 total, 7 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.10
@@ -71,7 +72,7 @@ Nodes (19): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 
 ### Community 1 - "Community 1"
 Cohesion: 0.12
-Nodes (16): devDependencies, drizzle-kit, eslint, eslint-config-next, eslint-plugin-storybook, storybook, @storybook/nextjs-vite, tailwindcss (+8 more)
+Nodes (17): devDependencies, drizzle-kit, eslint, eslint-config-next, eslint-plugin-storybook, storybook, @storybook/nextjs-vite, tailwindcss (+9 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.10
@@ -86,7 +87,7 @@ Cohesion: 0.17
 Nodes (11): name, private, scripts, build, build-storybook, dev, format, lint (+3 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.15
+Cohesion: 0.12
 Nodes (10): { POST, GET }, signOut(), authClient, ac, roles, statement, ac, auth (+2 more)
 
 ### Community 8 - "Community 8"
@@ -102,20 +103,24 @@ Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
 ### Community 11 - "Community 11"
-Cohesion: 0.12
-Nodes (11): loginFormSchema, CheckboxProps, AppInput(), AppSelect(), TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup }, Checked (+3 more)
+Cohesion: 0.36
+Nodes (5): AppInput(), AppSelect(), TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup }
 
 ### Community 12 - "Community 12"
-Cohesion: 0.11
-Nodes (15): signIn(), userType, UserRole, loginFormSchema, registerFormSchema, RegisterFormValues, USER_ROLES, account (+7 more)
+Cohesion: 0.12
+Nodes (16): register(), registerLearner(), VerbalAbilityEnum, createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, db, activity (+8 more)
+
+### Community 19 - "Community 19"
+Cohesion: 0.10
+Nodes (17): loginFormSchema, getUser(), signIn(), userType, UserRole, loginFormSchema, registerFormSchema, RegisterFormValues (+9 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.13
-Nodes (15): register(), registerLearner(), VerbalAbilityEnum, createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, db, activityRelations (+7 more)
+Cohesion: 0.22
+Nodes (5): CheckboxProps, Checked, Default, meta, Story
 
 ### Community 21 - "Community 21"
-Cohesion: 0.14
-Nodes (13): Page(), LearnerProfile(), SentenceItem, SocialStorySchema, StoryPage, Page(), Page(), formatDateTime() (+5 more)
+Cohesion: 0.12
+Nodes (16): Page(), Page(), getSession(), LearnerProfile(), SentenceItem, SocialStorySchema, StoryPage, Page() (+8 more)
 
 ## Knowledge Gaps
 - **125 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+120 more)
@@ -126,16 +131,16 @@ Nodes (13): Page(), LearnerProfile(), SentenceItem, SocialStorySchema, StoryPage
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `Community 2` to `Community 4`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `Community 1` to `Community 4`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
-- **Why does `db` connect `Community 20` to `Community 5`, `Community 21`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **What connects `config`, `config`, `nextConfig` to the rest of the system?**
   _125 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.125 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
+- **Should `Community 5` be split into smaller, more focused modules?**
+  _Cohesion score 0.11692307692307692 - nodes in this community are weakly interconnected._
