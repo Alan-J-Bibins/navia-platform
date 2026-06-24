@@ -57,12 +57,16 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
                     <ReactFlipBook
                         ref={flipBookRef}
                         width={600}
-                        usePortrait={true}
+                        usePortrait={false}
+                        flippingTime={850}
+                        drawShadow={true}
+                        maxShadowOpacity={0.2}
                         height={450}
-                        size="fixed" // Explicitly defining size keeps page dimensions stable
+                        size="fixed"
                         currentPage={activePage}
                         onPageChange={(page) => setActivePage(page)}
                         showCover={false}
+                        showPageCorners={false}
                     >
                         {story.pages.map((page, index) => (
                             <div key={index} className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex items-center flex-col justify-center">
