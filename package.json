@@ -17,6 +17,7 @@
         "@phosphor-icons/react": "^2.1.10",
         "@tanstack/react-form": "^1.33.0",
         "@tanstack/react-query": "^5.100.14",
+        "@vuvandinh203/react-flipbook": "^1.0.2",
         "better-auth": "^1.6.15",
         "dotenv": "^17.4.2",
         "drizzle-cuid2": "^2.2.0",

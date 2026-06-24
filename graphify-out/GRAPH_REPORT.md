@@ -1,16 +1,16 @@
 # Graph Report - navia-platform  (2026-06-24)
 
 ## Corpus Check
-- 49 files · ~7,882 words
+- 49 files · ~7,788 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 244 nodes · 322 edges · 22 communities (15 shown, 7 thin omitted)
+- 246 nodes · 325 edges · 22 communities (15 shown, 7 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c32ad7ca`
+- Built from commit: `fdffa863`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -49,10 +49,10 @@
 10. `useSocialStoryGenerationState` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `LearnerProfile()` --calls--> `formatDateTime()`  [EXTRACTED]
-  app/(protected)/(therapist)/components/LearnerProfile.tsx → lib/utils.ts
 - `registerLearner()` --calls--> `register()`  [EXTRACTED]
   app/(protected)/(therapist)/learners/create/actions.ts → lib/auth/actions.ts
+- `LearnerProfile()` --calls--> `formatDateTime()`  [EXTRACTED]
+  app/(protected)/(therapist)/components/LearnerProfile.tsx → lib/utils.ts
 - `createActivity()` --calls--> `getSession()`  [EXTRACTED]
   app/(protected)/(therapist)/actions.ts → lib/auth/actions.ts
 - `SocialStorySentenceField()` --calls--> `useSocialStoryGenerationState`  [EXTRACTED]
@@ -74,8 +74,8 @@ Cohesion: 0.12
 Nodes (17): devDependencies, drizzle-kit, eslint, eslint-config-next, eslint-plugin-storybook, storybook, @storybook/nextjs-vite, tailwindcss (+9 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.10
-Nodes (21): dependencies, @base-ui/react, better-auth, dotenv, drizzle-cuid2, drizzle-orm, lucide-react, next (+13 more)
+Cohesion: 0.09
+Nodes (22): dependencies, @base-ui/react, better-auth, dotenv, drizzle-cuid2, drizzle-orm, lucide-react, next (+14 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.22
@@ -86,8 +86,8 @@ Cohesion: 0.17
 Nodes (11): name, private, scripts, build, build-storybook, dev, format, lint (+3 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.10
-Nodes (17): { POST, GET }, signIn(), signOut(), userType, authClient, ac, roles, statement (+9 more)
+Cohesion: 0.12
+Nodes (10): { POST, GET }, signOut(), authClient, ac, roles, statement, ac, auth (+2 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.33
@@ -102,16 +102,16 @@ Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
 ### Community 11 - "Community 11"
-Cohesion: 0.24
-Nodes (6): AppInput(), AppSelect(), TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup }, loginFormSchema
+Cohesion: 0.11
+Nodes (15): loginFormSchema, register(), signIn(), userType, UserRole, AppInput(), AppSelect(), TextField() (+7 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.09
-Nodes (22): register(), registerLearner(), VerbalAbilityEnum, createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, account, accountRelations (+14 more)
+Nodes (21): registerLearner(), VerbalAbilityEnum, createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, account, accountRelations, session (+13 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.17
-Nodes (6): loginFormSchema, CheckboxProps, Checked, Default, meta, Story
+Cohesion: 0.22
+Nodes (5): CheckboxProps, Checked, Default, meta, Story
 
 ### Community 21 - "Community 21"
 Cohesion: 0.10
@@ -126,7 +126,7 @@ Nodes (18): Page(), Page(), getSession(), getUser(), LearnerProfile(), SentenceI
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `Community 2` to `Community 4`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `Community 1` to `Community 4`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **What connects `config`, `config`, `nextConfig` to the rest of the system?**
@@ -136,6 +136,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
 - **Should `Community 5` be split into smaller, more focused modules?**
-  _Cohesion score 0.10416666666666667 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12 - nodes in this community are weakly interconnected._

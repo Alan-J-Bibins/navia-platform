@@ -26,7 +26,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
                         duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] origin-top will-change-transform 
                         data-active:scale-[calc(0.98+(0.02*var(--drawer-swipe-progress)))] 
                         data-active:translate-y-[calc(0.5rem*(1-var(--drawer-swipe-progress)))] 
-                        data-active:rounded-t-[calc(1rem*(1-var(--drawer-swipe-progress)))]"
+                        data-active:rounded-[calc(1rem*(1-var(--drawer-swipe-progress)))]"
                     >
                         {children}
                     </Drawer.Indent>

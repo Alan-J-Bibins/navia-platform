@@ -427,10 +427,19 @@
       "norm_label": "@tanstack/react-query"
     },
     {
-      "label": "better-auth",
+      "label": "@vuvandinh203/react-flipbook",
       "file_type": "code",
       "source_file": "package.json",
       "source_location": "L20",
+      "id": "navia_platform_package_dependencies_vuvandinh203_react_flipbook",
+      "community": 2,
+      "norm_label": "@vuvandinh203/react-flipbook"
+    },
+    {
+      "label": "better-auth",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L21",
       "id": "navia_platform_package_dependencies_better_auth",
       "community": 2,
       "norm_label": "better-auth"
@@ -439,7 +448,7 @@
       "label": "dotenv",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L21",
+      "source_location": "L22",
       "id": "navia_platform_package_dependencies_dotenv",
       "community": 2,
       "norm_label": "dotenv"
@@ -448,7 +457,7 @@
       "label": "drizzle-cuid2",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L22",
+      "source_location": "L23",
       "id": "navia_platform_package_dependencies_drizzle_cuid2",
       "community": 2,
       "norm_label": "drizzle-cuid2"
@@ -457,7 +466,7 @@
       "label": "drizzle-orm",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L23",
+      "source_location": "L24",
       "id": "navia_platform_package_dependencies_drizzle_orm",
       "community": 2,
       "norm_label": "drizzle-orm"
@@ -466,7 +475,7 @@
       "label": "next",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L24",
+      "source_location": "L25",
       "id": "navia_platform_package_dependencies_next",
       "community": 2,
       "norm_label": "next"
@@ -475,7 +484,7 @@
       "label": "pg",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L25",
+      "source_location": "L26",
       "id": "navia_platform_package_dependencies_pg",
       "community": 2,
       "norm_label": "pg"
@@ -484,7 +493,7 @@
       "label": "prettier",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L26",
+      "source_location": "L27",
       "id": "navia_platform_package_dependencies_prettier",
       "community": 2,
       "norm_label": "prettier"
@@ -493,7 +502,7 @@
       "label": "react",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L27",
+      "source_location": "L28",
       "id": "navia_platform_package_dependencies_react",
       "community": 2,
       "norm_label": "react"
@@ -502,7 +511,7 @@
       "label": "react-dom",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L28",
+      "source_location": "L29",
       "id": "navia_platform_package_dependencies_react_dom",
       "community": 2,
       "norm_label": "react-dom"
@@ -511,7 +520,7 @@
       "label": "sonner",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L29",
+      "source_location": "L30",
       "id": "navia_platform_package_dependencies_sonner",
       "community": 2,
       "norm_label": "sonner"
@@ -520,7 +529,7 @@
       "label": "tailwind-merge",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L30",
+      "source_location": "L31",
       "id": "navia_platform_package_dependencies_tailwind_merge",
       "community": 2,
       "norm_label": "tailwind-merge"
@@ -529,7 +538,7 @@
       "label": "tailwindcss-motion",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L31",
+      "source_location": "L32",
       "id": "navia_platform_package_dependencies_tailwindcss_motion",
       "community": 2,
       "norm_label": "tailwindcss-motion"
@@ -538,7 +547,7 @@
       "label": "zod",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L32",
+      "source_location": "L33",
       "id": "navia_platform_package_dependencies_zod",
       "community": 2,
       "norm_label": "zod"
@@ -547,7 +556,7 @@
       "label": "zustand",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L33",
+      "source_location": "L34",
       "id": "navia_platform_package_dependencies_zustand",
       "community": 2,
       "norm_label": "zustand"
@@ -556,7 +565,7 @@
       "label": "devDependencies",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L35",
+      "source_location": "L36",
       "id": "navia_platform_package_devdependencies",
       "community": 1,
       "norm_label": "devdependencies"
@@ -565,7 +574,7 @@
       "label": "@storybook/nextjs-vite",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L36",
+      "source_location": "L37",
       "id": "navia_platform_package_devdependencies_storybook_nextjs_vite",
       "community": 1,
       "norm_label": "@storybook/nextjs-vite"
@@ -574,7 +583,7 @@
       "label": "@tailwindcss/postcss",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L37",
+      "source_location": "L38",
       "id": "navia_platform_package_devdependencies_tailwindcss_postcss",
       "community": 1,
       "norm_label": "@tailwindcss/postcss"
@@ -583,7 +592,7 @@
       "label": "@tanstack/react-query-devtools",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L38",
+      "source_location": "L39",
       "id": "navia_platform_package_devdependencies_tanstack_react_query_devtools",
       "community": 1,
       "norm_label": "@tanstack/react-query-devtools"
@@ -592,7 +601,7 @@
       "label": "@types/node",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L39",
+      "source_location": "L40",
       "id": "navia_platform_package_devdependencies_types_node",
       "community": 1,
       "norm_label": "@types/node"
@@ -601,7 +610,7 @@
       "label": "@types/pg",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L40",
+      "source_location": "L41",
       "id": "navia_platform_package_devdependencies_types_pg",
       "community": 1,
       "norm_label": "@types/pg"
@@ -610,7 +619,7 @@
       "label": "@types/react",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L41",
+      "source_location": "L42",
       "id": "navia_platform_package_devdependencies_types_react",
       "community": 1,
       "norm_label": "@types/react"
@@ -619,7 +628,7 @@
       "label": "@types/react-dom",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L42",
+      "source_location": "L43",
       "id": "navia_platform_package_devdependencies_types_react_dom",
       "community": 1,
       "norm_label": "@types/react-dom"
@@ -628,7 +637,7 @@
       "label": "drizzle-kit",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L43",
+      "source_location": "L44",
       "id": "navia_platform_package_devdependencies_drizzle_kit",
       "community": 1,
       "norm_label": "drizzle-kit"
@@ -637,7 +646,7 @@
       "label": "eslint",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L44",
+      "source_location": "L45",
       "id": "navia_platform_package_devdependencies_eslint",
       "community": 1,
       "norm_label": "eslint"
@@ -646,7 +655,7 @@
       "label": "eslint-config-next",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L45",
+      "source_location": "L46",
       "id": "navia_platform_package_devdependencies_eslint_config_next",
       "community": 1,
       "norm_label": "eslint-config-next"
@@ -655,7 +664,7 @@
       "label": "eslint-plugin-storybook",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L46",
+      "source_location": "L47",
       "id": "navia_platform_package_devdependencies_eslint_plugin_storybook",
       "community": 1,
       "norm_label": "eslint-plugin-storybook"
@@ -664,7 +673,7 @@
       "label": "storybook",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L47",
+      "source_location": "L48",
       "id": "navia_platform_package_devdependencies_storybook",
       "community": 1,
       "norm_label": "storybook"
@@ -673,7 +682,7 @@
       "label": "tailwindcss",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L48",
+      "source_location": "L49",
       "id": "navia_platform_package_devdependencies_tailwindcss",
       "community": 1,
       "norm_label": "tailwindcss"
@@ -682,7 +691,7 @@
       "label": "tailwindcss-easing",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L49",
+      "source_location": "L50",
       "id": "navia_platform_package_devdependencies_tailwindcss_easing",
       "community": 1,
       "norm_label": "tailwindcss-easing"
@@ -691,7 +700,7 @@
       "label": "typescript",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L50",
+      "source_location": "L51",
       "id": "navia_platform_package_devdependencies_typescript",
       "community": 1,
       "norm_label": "typescript"
@@ -700,7 +709,7 @@
       "label": "vite",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L51",
+      "source_location": "L52",
       "id": "navia_platform_package_devdependencies_vite",
       "community": 1,
       "norm_label": "vite"
@@ -783,7 +792,7 @@
       "source_file": "lib/auth/auth-roles.ts",
       "source_location": "L21",
       "id": "auth_auth_roles_userrole",
-      "community": 5,
+      "community": 11,
       "norm_label": "userrole"
     },
     {
@@ -810,7 +819,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L1",
       "id": "lib_auth_actions_ts",
-      "community": 5,
+      "community": 11,
       "norm_label": "actions.ts"
     },
     {
@@ -819,7 +828,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L7",
       "id": "auth_actions_signin",
-      "community": 5,
+      "community": 11,
       "norm_label": "signin()"
     },
     {
@@ -828,7 +837,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L22",
       "id": "auth_actions_register",
-      "community": 12,
+      "community": 11,
       "norm_label": "register()"
     },
     {
@@ -1125,7 +1134,7 @@
       "source_file": "components/common/Drawer.tsx",
       "source_location": "L1",
       "id": "components_common_drawer_tsx",
-      "community": 7,
+      "community": 5,
       "norm_label": "drawer.tsx"
     },
     {
@@ -1134,7 +1143,7 @@
       "source_file": "components/common/Drawer.tsx",
       "source_location": "L8",
       "id": "common_drawer_navigationdrawer",
-      "community": 7,
+      "community": 5,
       "norm_label": "navigationdrawer()"
     },
     {
@@ -1143,7 +1152,7 @@
       "source_file": "app/page.tsx",
       "source_location": "L1",
       "id": "app_page_tsx",
-      "community": 20,
+      "community": 11,
       "norm_label": "page.tsx"
     },
     {
@@ -1152,7 +1161,7 @@
       "source_file": "app/page.tsx",
       "source_location": "L3",
       "id": "app_page_page",
-      "community": 20,
+      "community": 11,
       "norm_label": "page()"
     },
     {
@@ -1654,10 +1663,19 @@
       "label": "SocialStoryViewer()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "id": "components_socialstoryviewer_socialstoryviewer",
       "community": 21,
       "norm_label": "socialstoryviewer()"
+    },
+    {
+      "label": "StoryPage()",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
+      "source_location": "L85",
+      "id": "components_socialstoryviewer_storypage",
+      "community": 21,
+      "norm_label": "storypage()"
     },
     {
       "label": "page.tsx",
@@ -1701,7 +1719,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L1",
       "id": "app_unprotected_register_page_tsx",
-      "community": 5,
+      "community": 11,
       "norm_label": "page.tsx"
     },
     {
@@ -1710,7 +1728,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L11",
       "id": "register_page_user_roles",
-      "community": 5,
+      "community": 11,
       "norm_label": "user_roles"
     },
     {
@@ -1719,7 +1737,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L13",
       "id": "register_page_registerformschema",
-      "community": 5,
+      "community": 11,
       "norm_label": "registerformschema"
     },
     {
@@ -1728,7 +1746,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L27",
       "id": "register_page_page",
-      "community": 5,
+      "community": 11,
       "norm_label": "page()"
     },
     {
@@ -2078,7 +2096,7 @@
       "file_type": "code",
       "source_file": "components/common/Drawer.tsx",
       "source_location": "L4",
-      "community": 7,
+      "community": 5,
       "norm_label": "exampledrawer()",
       "id": "common_drawer_exampledrawer"
     },
@@ -2087,7 +2105,7 @@
       "file_type": "code",
       "source_file": "components/common/Drawer.tsx",
       "source_location": "L4",
-      "community": 7,
+      "community": 5,
       "norm_label": "drawer()",
       "id": "common_drawer_drawer"
     },
@@ -2096,7 +2114,7 @@
       "file_type": "code",
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L25",
-      "community": 5,
+      "community": 11,
       "norm_label": "registerformvalues",
       "id": "register_page_registerformvalues"
     },
@@ -2132,7 +2150,7 @@
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
       "source_location": "L12",
-      "community": 5,
+      "community": 11,
       "norm_label": "usertypeenum",
       "id": "schema_auth_schema_usertypeenum"
     },
@@ -2141,7 +2159,7 @@
       "file_type": "code",
       "source_file": "app/page.tsx",
       "source_location": "L9",
-      "community": 20,
+      "community": 11,
       "norm_label": "loginformschema",
       "id": "app_page_loginformschema"
     },
@@ -2168,7 +2186,7 @@
       "file_type": "code",
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L7",
-      "community": 5,
+      "community": 11,
       "norm_label": "togglefield()",
       "id": "register_page_togglefield"
     },
@@ -2195,7 +2213,7 @@
       "file_type": "code",
       "source_file": "lib/auth/actions.ts",
       "source_location": "L15",
-      "community": 5,
+      "community": 11,
       "norm_label": "usertype",
       "id": "auth_actions_usertype"
     }
@@ -2740,6 +2758,16 @@
       "confidence_score": 1.0,
       "source": "navia_platform_package_dependencies",
       "target": "navia_platform_package_dependencies_tanstack_react_query"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_platform_package_dependencies",
+      "target": "navia_platform_package_dependencies_vuvandinh203_react_flipbook"
     },
     {
       "relation": "contains",
@@ -5149,6 +5177,17 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstoryviewer_tsx",
+      "target": "components_socialstorygenerator_storypage"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
       "source_location": "L2",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -5175,6 +5214,16 @@
       "confidence_score": 1.0,
       "source": "app_protected_therapist_activity_components_socialstoryviewer_tsx",
       "target": "components_socialstoryviewer_socialstoryviewer"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
+      "source_location": "L71",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstoryviewer_tsx",
+      "target": "components_socialstoryviewer_storypage"
     },
     {
       "relation": "imports_from",
@@ -5550,5 +5599,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c32ad7ca427178aeb02170c0fe96d67b93d4968e"
+  "built_at_commit": "fdffa863d5973d279387b47f6fd9dd502b521665"
 }
