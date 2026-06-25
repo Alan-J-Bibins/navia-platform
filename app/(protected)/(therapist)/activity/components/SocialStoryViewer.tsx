@@ -6,7 +6,7 @@ import { ReactFlipBook } from '@vuvandinh203/react-flipbook';
 import { Button } from "@base-ui/react";
 
 export default function SocialStoryViewer({ story }: { story: SocialStorySchema }) {
-    const [activePage, setActivePage] = useState(0); // 0-indexed
+    const [activePage, setActivePage] = useState(0);
     const flipBookRef = useRef(null);
     const totalPages = story.pages.length;
 
@@ -40,8 +40,8 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
                         <button
                             key={index}
                             onClick={() => goToPage(index)} // FIX 1: Pass 0-based index directly
-                            className={`px-3 py-1.5 rounded-2xl border border-merino-300 text-sm font-medium transition-colors text-nowrap
-                                ${activePage === index ? 'bg-everglade-600 text-merino-100' : 'text-everglade-800 hover:bg-merino-200'}`}
+                            className={`px-3 py-1.5 rounded-2xl border text-sm font-medium transition-colors text-nowrap
+                                ${activePage === index ? 'bg-gin-300 text-gin-800 border-gin-500' : 'text-everglade-800 hover:bg-merino-200 border-merino-300 '}`}
                         >
                             Page {index + 1} {/* Kept 1-indexed purely for UI presentation */}
                         </button>
@@ -57,7 +57,7 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
                     <ReactFlipBook
                         ref={flipBookRef}
                         width={600}
-                        usePortrait={false}
+                        usePortrait={true}
                         flippingTime={850}
                         drawShadow={true}
                         maxShadowOpacity={0.2}
@@ -66,7 +66,7 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
                         currentPage={activePage}
                         onPageChange={(page) => setActivePage(page)}
                         showCover={false}
-                        showPageCorners={false}
+                        showPageCorners={true}
                     >
                         {story.pages.map((page, index) => (
                             <div key={index} className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex items-center flex-col justify-center">
