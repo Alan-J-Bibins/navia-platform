@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { fetchActivity } from "../../actions";
-import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import { SocialStorySchema } from "../components/SocialStoryGenerator";
 import SocialStoryViewer from "../components/SocialStoryViewer";
+import SocialStoryEvaluator from "../components/SocialStoryEvaluator";
 
 export default async function Page({
     params,
@@ -13,18 +12,13 @@ export default async function Page({
     const activity = await fetchActivity(id);
     const story = activity?.content as SocialStorySchema;
     return (
-        <>
-            <Link href={"/activity"}>
-                <button type="button" className="button-primary flex items-center gap-1 mb-4">
-                    <ArrowLeftIcon />
-                    Back
-                </button>
-            </Link>
-
+        <div className="flex gap-3 h-full overflow-hidden">
             {activity && activity.type === 'social_story' && (
                 <SocialStoryViewer story={story} />
             )}
-
-        </>
+            {activity && activity.type === 'social_story' && (
+                <SocialStoryEvaluator story={story} />
+            )}
+        </div>
     );
 }

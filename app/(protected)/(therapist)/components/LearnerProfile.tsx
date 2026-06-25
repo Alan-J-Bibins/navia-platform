@@ -80,14 +80,16 @@ export default function LearnerProfile({ data }: { data: LearnerWithUser }) {
     )
 }
 
-function AttributeAccordionItem({ Icon, label, children }: { Icon: Icon, label: string, children: ReactNode }) {
+function AttributeAccordionItem({ Icon, label, children }: { Icon?: Icon, label: string, children: ReactNode }) {
     return (
         <Accordion.Item value={label} className="border-gin-500 hover:border-everglade-700 border rounded-2xl transition-all">
             <Accordion.Header>
                 <Accordion.Trigger className="group text-left size-full p-3 text-everglade-700 text-sm font-medium tracking-wide uppercase">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1">
-                            <Icon size={20} />
+                            {Icon && (
+                                <Icon size={20} />
+                            )}
                             {label}
                         </div>
                         <CaretDownIcon size={16} className="group-data-panel-open:rotate-0 -rotate-90 transition-all" />

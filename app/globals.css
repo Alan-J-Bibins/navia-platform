@@ -79,6 +79,8 @@
     --color-everglade-800: #2a4d3e;
     --color-everglade-900: #213e32;
     --color-everglade-950: #10221a;
+
+    --ease-base-ui: cubic-bezier(0.32,0.72,0,1);
 }
 
 body {
@@ -111,4 +113,10 @@ body {
         disabled:cursor-not-allowed
         selection:bg-merino-300/60;
     }
+
+    .markdown > * {
+        all: revert;
+    }
 }
+
+

@@ -18,12 +18,12 @@ export default async function LearnerLayout({
     const userType = session.user.role;
 
     if (userType === 'therapist') return (
-        <div className='flex flex-col w-full'>
-            <NavigationDrawer />
-            <div className='flex-1 w-full h-full'>
-                {children}
-            </div>
+    <div className='flex flex-col w-full h-full'>
+        <NavigationDrawer />
+        <div className='flex-1 w-full overflow-hidden'>
+            {children}
         </div>
-    );
+    </div>
+);
     else redirect('/home');
 }
