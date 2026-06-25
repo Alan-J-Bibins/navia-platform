@@ -44,14 +44,50 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
             setError(null);
 
             try {
+
+                const profilePayload = {
+                    therapistId: learnerData.userId || "",
+                    learnerId: learnerData.id,
+                    name: learnerData.user?.name || "Learner",
+                    age: learnerData.age,
+                    gender: learnerData.gender, // 'male' | 'female' -> maps to GenderEnum
+                    nationality: learnerData.nationality,
+                    avatar: learnerData.user?.image || null,
+
+                    // Pydantic expects lists for these array configurations
+                    primaryLanguage: [learnerData.primaryLanguage],
+                    secondaryLanguage: learnerData.secondaryLanguage ? [learnerData.secondaryLanguage] : [],
+
+                    // Complex profiles stored as jsonb match nicely to Record<string, string>
+                    sensoryProfile: (learnerData.sensoryProfile as Record<string, string>) || {},
+                    sensoryPreferences: (learnerData.sensoryPreferences as Record<string, string>) || {},
+                    sensoryTriggers: (learnerData.sensoryTriggers as Record<string, string>) || {},
+
+                    // Profile mappings
+                    verbalAbility: learnerData.verbalAbility, // matching string values
+                    functionalWordRange: learnerData.functionalWordRange,
+                    communicationModality: [], // Default to empty array if not tracking yet
+
+                    familyMembers: [],
+                    caregivers: [],
+                    interests: [],
+                    reinforcers: [],
+                    preferredFoods: [],
+                    preferredActivities: [],
+                    primaryEnvironment: [],
+                    secondaryEnvironment: []
+                };
+
                 const response = await fetch("http://localhost:8000/activity/social_story/", {
+
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
                         situation: value.prompt,
-                        generate_images: false
+                        generate_images: false,
+                        profile: profilePayload,
                     }),
                 });
 
