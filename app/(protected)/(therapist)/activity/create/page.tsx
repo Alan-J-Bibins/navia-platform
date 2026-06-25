@@ -3,6 +3,7 @@ import { fetchLearners } from "../../actions"
 import LearnerProfile from "../../components/LearnerProfile";
 import Link from "next/link";
 import SocialStoryGenerator from "../components/SocialStoryGenerator";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
     const learners = await fetchLearners();
@@ -19,6 +20,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ [
 
         <main className="flex flex-col gap-3">
             <h1 className="text-merino-500 text-4xl font-medium">Create Social Story</h1>
+            <Link href={"/activity"} className="w-fit">
+                <button type="button" className="button-primary flex items-center gap-1">
+                    <ArrowLeftIcon />
+                    Back
+                </button>
+            </Link>
             {activeLearner && (
                 <main className="flex gap-3">
                     <div className="w-1/4 h-full flex flex-col gap-3">
