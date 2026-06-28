@@ -1,18 +1,18 @@
 "use client";
 import { useRef, useState } from "react";
 import { SocialStorySchema } from "./SocialStoryGenerator";
-import { BookIcon } from "@phosphor-icons/react";
+import { BookIcon, PencilIcon, CheckIcon } from "@phosphor-icons/react";
 import { ReactFlipBook } from '@vuvandinh203/react-flipbook';
 import { Button } from "@base-ui/react";
 
 export default function SocialStoryViewer({ story }: { story: SocialStorySchema }) {
     const [activePage, setActivePage] = useState(0);
+    const [editingSentenceId, setEditingSentenceId] = useState<number | null>(null);
+    const [editedSentences, setEditedSentences] = useState<Map<number, string>>(new Map());
     const flipBookRef = useRef(null);
     const totalPages = story.pages.length;
 
     const goToPage = (pageIndex: number) => {
-        // Only call the imperative flip method. 
-        // Let 'onPageChange' handle setting the state to avoid race conditions.
         flipBookRef.current?.flip(pageIndex);
     };
 
@@ -24,6 +24,41 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
     const decrementActivePage = () => {
         const prevPage = (activePage - 1 + totalPages) % totalPages;
         goToPage(prevPage);
+    };
+
+    const handleEditClick = (sentenceId: number) => {
+        setEditingSentenceId(sentenceId);
+    };
+
+    const handleSentenceSubmit = (sentenceId: number, newText: string) => {
+        setEditedSentences(prev => new Map(prev).set(sentenceId, newText));
+        setEditingSentenceId(null);
+    };
+
+    const handleShowDiff = () => {
+        const diff = Array.from(editedSentences.entries()).map(([sentenceId, newText]) => {
+            let pageNumber = 0;
+            let originalText = '';
+
+            // Find which page contains this sentence
+            for (let i = 0; i < story.pages.length; i++) {
+                const sentence = story.pages[i].sentences.find(s => s.id === sentenceId);
+                if (sentence) {
+                    pageNumber = i + 1; // 1-indexed for display
+                    originalText = sentence.text;
+                    break;
+                }
+            }
+
+            return {
+                sentenceId,
+                page: pageNumber,
+                original: originalText,
+                edited: newText
+            };
+        });
+
+        console.log('Diff:', diff);
     };
 
     return (
@@ -39,11 +74,11 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
                     {Array.from({ length: totalPages }, (_, index) => (
                         <button
                             key={index}
-                            onClick={() => goToPage(index)} // FIX 1: Pass 0-based index directly
+                            onClick={() => goToPage(index)}
                             className={`px-3 py-1.5 rounded-2xl border text-sm font-medium transition-colors text-nowrap
                                 ${activePage === index ? 'bg-gin-300 text-gin-800 border-gin-500' : 'text-everglade-800 hover:bg-merino-200 border-merino-300 '}`}
                         >
-                            Page {index + 1} {/* Kept 1-indexed purely for UI presentation */}
+                            Page {index + 1}
                         </button>
                     ))}
                 </div>
@@ -65,16 +100,51 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
                         size="fixed"
                         currentPage={activePage}
                         onPageChange={(page) => setActivePage(page)}
+                        useMouseEvents={false}
                         showCover={false}
-                        showPageCorners={true}
+                        showPageCorners={false}
                     >
                         {story.pages.map((page, index) => (
                             <div key={index} className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex items-center flex-col justify-center">
                                 <div className="h-72 border border-merino-300 rounded-2xl" />
                                 <div>
-                                    {page.sentences.map((sentence) => (
-                                        <p key={sentence.id}>{sentence.text}</p>
-                                    ))}
+                                    {page.sentences.map((sentence) => {
+                                        const isEditing = editingSentenceId === sentence.id;
+                                        const currentText = editedSentences.get(sentence.id) || sentence.text;
+
+                                        return (
+                                            <div key={sentence.id} className="flex items-center gap-2 group/sentence">
+                                                {isEditing ? (
+                                                    <input
+                                                        type="text"
+                                                        defaultValue={currentText}
+                                                        autoFocus
+                                                        className="px-2 py-1 border border-merino-300 rounded text-sm flex-1"
+                                                        onKeyDown={(e) => {
+                                                            if (e.key === 'Enter') {
+                                                                handleSentenceSubmit(sentence.id, e.currentTarget.value);
+                                                            } else if (e.key === 'Escape') {
+                                                                setEditingSentenceId(null);
+                                                            }
+                                                        }}
+                                                        onBlur={(e) => {
+                                                            handleSentenceSubmit(sentence.id, e.currentTarget.value);
+                                                        }}
+                                                    />
+                                                ) : (
+                                                    <>
+                                                        <p className="flex-1">{currentText}</p>
+                                                        <button
+                                                            onClick={() => handleEditClick(sentence.id)}
+                                                            className="opacity-0 group-hover/sentence:opacity-100 transition-opacity p-1 hover:bg-merino-200 rounded"
+                                                        >
+                                                            <PencilIcon size={16} />
+                                                        </button>
+                                                    </>
+                                                )}
+                                            </div>
+                                        );
+                                    })}
                                 </div>
                             </div>
                         ))}
@@ -86,9 +156,14 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
                     <Button onClick={decrementActivePage} className="button-secondary">
                         Previous
                     </Button>
-                    <Button onClick={incrementActivePage} className="button-secondary">
-                        Next
-                    </Button>
+                    <div className="flex gap-2">
+                        <Button onClick={handleShowDiff} className="button-secondary">
+                            Show Diff
+                        </Button>
+                        <Button onClick={incrementActivePage} className="button-secondary">
+                            Next
+                        </Button>
+                    </div>
                 </div>
             </div>
         </div>

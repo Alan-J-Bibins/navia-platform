@@ -20,7 +20,7 @@ export default async function LearnerLayout({
     if (userType === 'therapist') return (
     <div className='flex flex-col w-full h-full'>
         <NavigationDrawer />
-        <div className='flex-1 w-full overflow-hidden'>
+        <div className='flex-1 w-full'>
             {children}
         </div>
     </div>

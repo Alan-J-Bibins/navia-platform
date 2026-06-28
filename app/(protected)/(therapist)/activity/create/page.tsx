@@ -3,7 +3,7 @@ import { fetchLearners } from "../../actions"
 import LearnerProfile from "../../components/LearnerProfile";
 import Link from "next/link";
 import SocialStoryGenerator from "../components/SocialStoryGenerator";
-import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeftIcon, ShuffleIcon } from "@phosphor-icons/react/dist/ssr";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
     const learners = await fetchLearners();
@@ -13,8 +13,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ [
         learners.find((l) => l.id === learnerId) ?? learners[0];
 
     const activeIndex = learners.findIndex((l) => l.id === activeLearner.id);
-    const prevLearner = activeIndex > 0 ? learners[activeIndex - 1] : null;
-    const nextLearner = activeIndex < learners.length - 1 ? learners[activeIndex + 1] : null;
+    const nextLearner = learners.length > 1 ? learners[(activeIndex + 1) % learners.length] : null;
 
     return (
 
@@ -33,12 +32,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ [
                             data={activeLearner}
                         />
                         <div className="flex items-center gap-3">
-                            <Link href={prevLearner ? `/activity/create?learnerId=${prevLearner.id}` : '#'}>
-                                <Button className="button-secondary" disabled={!prevLearner}>Previous</Button>
-                            </Link>
-                            <div className="flex-1" />
-                            <Link href={nextLearner ? `/activity/create?learnerId=${nextLearner.id}` : '#'}>
-                                <Button className="button-secondary" disabled={!nextLearner}>Next</Button>
+                            <Link
+                                href={nextLearner ? `/activity/create?learnerId=${nextLearner.id}` : '#'}
+                                className="w-full"
+                            >
+                                <Button className="button-secondary w-full flex items-center gap-2 justify-center" disabled={!nextLearner}>
+                                    <ShuffleIcon size={20} />
+                                    Switch Profile
+                                </Button>
                             </Link>
                         </div>
                     </div>

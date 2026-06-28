@@ -159,21 +159,19 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                         e.preventDefault();
                         form.handleSubmit();
                     }}
-                    className="flex items-end gap-2"
+                    className="flex flex-col items-start gap-2"
                 >
-                    <div className="flex-1">
-                        <form.AppField name="prompt">
-                            {(field) => (
-                                <field.AppInput
-                                    label="Scenario / Situation"
-                                    placeholder="e.g., Sitting safely on the bus, washing hands before dinner..."
-                                    disabled={isLoading}
-                                />
-                            )}
-                        </form.AppField>
-                    </div>
+                    <form.AppField name="prompt">
+                        {(field) => (
+                            <field.AppInput
+                                label="Scenario / Situation"
+                                placeholder="e.g., Sitting safely on the bus, washing hands before dinner..."
+                                disabled={isLoading}
+                            />
+                        )}
+                    </form.AppField>
                     <Button
-                        className="button-primary flex items-center gap-1 disabled:opacity-60"
+                        className="button-primary flex items-center justify-center gap-1 disabled:opacity-60 w-full"
                         type="submit"
                         disabled={isLoading}
                     >
@@ -195,20 +193,15 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                     </div>
                 )}
 
-                {createdActivityId && (
-                    <div className="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-2xl">
-                        <CheckCircleIcon size={24} className="text-green-600" />
-                        <div className="flex-1">
-                            <p className="text-sm font-medium text-green-800">Story has been generated!</p>
-                            <Link
-                                href={`/activity/${createdActivityId}`}
-                                className="text-sm text-green-700 hover:text-green-900 underline"
-                            >
-                                Check it out
-                            </Link>
+                {isLoading && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/90 backdrop-blur-sm">
+                        <div className="flex flex-col items-center gap-4">
+                            <CircleNotchIcon size={48} className="animate-spin text-everglade-600" />
+                            <p className="text-sm font-medium text-mineshaft-600">{statusMessage}</p>
                         </div>
                     </div>
                 )}
+
             </div>
         </div>
     );

@@ -12,7 +12,7 @@ export default async function Page({
     const activity = await fetchActivity(id);
     const story = activity?.content as SocialStorySchema;
     return (
-        <div className="flex gap-3 h-full overflow-hidden">
+        <div className="flex gap-3 h-full">
             {activity && activity.type === 'social_story' && (
                 <SocialStoryViewer story={story} />
             )}
