@@ -17,7 +17,8 @@ interface StoryHistoryState {
 type StoryHistoryAction =
     | { type: "EDIT"; pageIndex: number; sentenceId: number; newText: string }
     | { type: "UNDO"; pageIndex: number }
-    | { type: "REDO"; pageIndex: number };
+    | { type: "REDO"; pageIndex: number }
+    | { type: "CLEAR_ALL" };
 
 function storyHistoryReducer(
     state: StoryHistoryState,
@@ -50,6 +51,14 @@ function storyHistoryReducer(
             if (pageHistory.index >= pageHistory.states.length - 1) return state;
             const newPages = [...state.pages];
             newPages[action.pageIndex] = { ...pageHistory, index: pageHistory.index + 1 };
+            return { pages: newPages };
+        }
+        case "CLEAR_ALL": {
+            // Reset all pages to their initial state (keep only first state, reset index to 0)
+            const newPages = state.pages.map((ph) => ({
+                states: [ph.states[0]],
+                index: 0,
+            }));
             return { pages: newPages };
         }
         default:
@@ -100,6 +109,10 @@ export default function SocialStoryContainer({ story }: { story: SocialStorySche
         dispatch({ type: "REDO", pageIndex });
     }, []);
 
+    const handleClearAll = useCallback(() => {
+        dispatch({ type: "CLEAR_ALL" });
+    }, []);
+
     return (
         <>
             <SocialStoryViewer
@@ -110,6 +123,7 @@ export default function SocialStoryContainer({ story }: { story: SocialStorySche
                 onEdit={handleEdit}
                 onUndo={handleUndo}
                 onRedo={handleRedo}
+                onClearAll={handleClearAll}
                 canUndo={canUndo}
                 canRedo={canRedo}
                 hasHistory={hasHistory}

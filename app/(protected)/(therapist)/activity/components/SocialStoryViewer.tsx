@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, useMemo } from "react";
 import { SocialStorySchema } from "./SocialStoryGenerator";
-import { BookIcon, PencilIcon, ArrowUUpLeftIcon, ArrowUUpRightIcon } from "@phosphor-icons/react";
+import { BookIcon, PencilIcon, ArrowUUpLeftIcon, ArrowUUpRightIcon, TrashIcon } from "@phosphor-icons/react";
 import { ReactFlipBook } from "@vuvandinh203/react-flipbook";
 import { Button } from "@base-ui/react";
 
@@ -13,6 +13,7 @@ interface Props {
     onEdit: (pageIndex: number, sentenceId: number, newText: string) => void;
     onUndo: (pageIndex: number) => void;
     onRedo: (pageIndex: number) => void;
+    onClearAll: () => void;
     canUndo: boolean;
     canRedo: boolean;
     hasHistory: boolean;
@@ -34,6 +35,7 @@ export default function SocialStoryViewer({
     onEdit,
     onUndo,
     onRedo,
+    onClearAll,
     canUndo,
     canRedo,
     hasHistory,
@@ -80,9 +82,18 @@ export default function SocialStoryViewer({
                         <h4 className="text-sm uppercase font-medium tracking-wide">Pages</h4>
                     </div>
                     {totalChangeCount > 0 && (
-                        <span className="size-5 rounded-full bg-gin-300/40 flex items-center justify-center text-xs font-bold text-gin-900">
-                            {totalChangeCount}
-                        </span>
+                        <div className="flex items-center gap-2">
+                            <span className="w-5 h-5 rounded-full bg-gin-300 flex items-center justify-center text-xs font-medium text-gin-800">
+                                {totalChangeCount}
+                            </span>
+                            <button
+                                onClick={onClearAll}
+                                className="p-1 hover:bg-merino-200 rounded-full transition-all"
+                                title="Clear all changes"
+                            >
+                                <TrashIcon size={16} className="text-gin-600" />
+                            </button>
+                        </div>
                     )}
                 </div>
                 <div className="flex flex-col gap-1">
@@ -98,7 +109,7 @@ export default function SocialStoryViewer({
                                 {pageChanges[index] && <span className="ml-1 text-gin-600 font-bold">*</span>}
                             </span>
                             {pageChangeCounts[index] > 0 && (
-                                <span className="size-5 rounded-full bg-gin-400/40 flex items-center justify-center text-xs font-bold text-gin-900">
+                                <span className="w-5 h-5 rounded-full bg-gin-300 flex items-center justify-center text-xs font-medium text-gin-800">
                                     {pageChangeCounts[index]}
                                 </span>
                             )}
@@ -159,7 +170,7 @@ export default function SocialStoryViewer({
                                                         <p className="flex-1">{sentence.text}</p>
                                                         <button
                                                             onClick={() => setEditingSentenceId(sentence.id)}
-                                                            className="opacity-0 group-hover/sentence:opacity-100 transition-opacity p-1 hover:bg-merino-200 rounded"
+                                                            className="opacity-0 group-hover/sentence:opacity-100 transition-all p-1 hover:bg-merino-200 rounded-full"
                                                         >
                                                             <PencilIcon size={16} />
                                                         </button>
@@ -175,6 +186,9 @@ export default function SocialStoryViewer({
 
                     {/* ── Controls with per-page undo/redo ── */}
                     <div className="flex items-center justify-between w-full">
+                        <Button onClick={decrementActivePage} className="button-secondary">
+                            Previous
+                        </Button>
                         <div className="flex gap-2 items-center">
                             {hasHistory && (
                                 <>
@@ -187,14 +201,9 @@ export default function SocialStoryViewer({
                                 </>
                             )}
                         </div>
-                        <div className="flex gap-2 items-center">
-                            <Button onClick={decrementActivePage} className="button-secondary">
-                                Previous
-                            </Button>
-                            <Button onClick={incrementActivePage} className="button-secondary">
-                                Next
-                            </Button>
-                        </div>
+                        <Button onClick={incrementActivePage} className="button-secondary">
+                            Next
+                        </Button>
                     </div>
                 </div>
             </div>
