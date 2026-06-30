@@ -2,6 +2,7 @@
 import { getSession } from "@/lib/auth/actions";
 import { db } from "@/lib/db"
 import { activity } from "@/lib/db/schema/schema";
+import { eq } from "drizzle-orm";
 
 export const fetchLearners = async () => {
     const result = await db.query.learner.findMany({
@@ -57,4 +58,12 @@ export const fetchActivities = async () => {
     })
 
     return result;
+}
+
+export const deleteActivity = async (id: string) => {
+    const result = await db.delete(activity)
+        .where(eq(activity.id, id))
+        .returning();
+
+    return result[0];
 }

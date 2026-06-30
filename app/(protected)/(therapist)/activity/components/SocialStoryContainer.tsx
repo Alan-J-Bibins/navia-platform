@@ -3,6 +3,11 @@ import { useReducer, useCallback, useState } from "react";
 import { SocialStorySchema, StoryPage } from "./SocialStoryGenerator";
 import SocialStoryViewer from "./SocialStoryViewer";
 import PageReadabilityEvaluator from "./PageReadabilityEvaluator";
+import SocialStoryEvaluator from "./SocialStoryEvaluator";
+import SocialStoryEditSummary from "./SocialStoryEditSummary";
+import { Disabled } from "@/stories/Button.stories";
+import { deleteActivity } from "../../actions";
+import { redirect } from "next/navigation";
 
 // ── Per-page Undo/Redo state ──────────────────────────────────────
 interface PageHistory {
@@ -54,7 +59,6 @@ function storyHistoryReducer(
             return { pages: newPages };
         }
         case "CLEAR_ALL": {
-            // Reset all pages to their initial state (keep only first state, reset index to 0)
             const newPages = state.pages.map((ph) => ({
                 states: [ph.states[0]],
                 index: 0,
@@ -66,8 +70,15 @@ function storyHistoryReducer(
     }
 }
 
-export default function SocialStoryContainer({ story }: { story: SocialStorySchema }) {
+export default function SocialStoryContainer({
+    story,
+    discardAction
+}: {
+    story: SocialStorySchema,
+    discardAction: () => Promise<void>;
+}) {
     const [activePage, setActivePage] = useState(0);
+    const [isConfirmed, setIsConfirmed] = useState<boolean>(false);
 
     const [state, dispatch] = useReducer(storyHistoryReducer, {
         pages: story.pages.map((page) => ({
@@ -86,15 +97,12 @@ export default function SocialStoryContainer({ story }: { story: SocialStorySche
         pages: state.pages.map((ph) => ph.states[0]),
     };
 
-    // Per-page undo/redo availability
     const currentPageHistory = state.pages[activePage];
     const canUndo = currentPageHistory.index > 0;
     const canRedo = currentPageHistory.index < currentPageHistory.states.length - 1;
     const hasHistory = canUndo || canRedo;
 
-    // Total changes across all pages
     const totalChangeCount = state.pages.reduce((sum, ph) => sum + ph.index, 0);
-    // Per-page changes for ALL pages
     const pageChangeCounts = state.pages.map((ph) => ph.index);
 
     const handleEdit = useCallback((pageIndex: number, sentenceId: number, newText: string) => {
@@ -113,6 +121,10 @@ export default function SocialStoryContainer({ story }: { story: SocialStorySche
         dispatch({ type: "CLEAR_ALL" });
     }, []);
 
+    const handleContinueEdit = useCallback(() => {
+        setIsConfirmed(false);
+    }, []);
+
     return (
         <>
             <SocialStoryViewer
@@ -129,8 +141,24 @@ export default function SocialStoryContainer({ story }: { story: SocialStorySche
                 hasHistory={hasHistory}
                 totalChangeCount={totalChangeCount}
                 pageChangeCounts={pageChangeCounts}
+                isConfirmed={isConfirmed}
+                setIsConfirmed={(value: boolean) => setIsConfirmed(value)}
             />
-            <PageReadabilityEvaluator page={currentStory.pages[activePage]} />
+            {isConfirmed ? (
+                <div className="col-span-2 w-full flex gap-3 flex-col">
+                    <SocialStoryEvaluator story={story} />
+                    <SocialStoryEditSummary
+                        originalStory={originalStory}
+                        currentStory={currentStory}
+                        totalChangeCount={totalChangeCount}
+                        onDiscard={discardAction}
+                        onContinueEdit={handleContinueEdit}
+                        onPublish={() => { }}
+                    />
+                </div>
+            ) : (
+                <PageReadabilityEvaluator page={currentStory.pages[activePage]} />
+            )}
         </>
     );
 }

@@ -1,8 +1,9 @@
-import { fetchActivity } from "../../actions";
+import { deleteActivity, fetchActivity } from "../../actions";
 import { SocialStorySchema } from "../components/SocialStoryGenerator";
 import SocialStoryContainer from "../components/SocialStoryContainer";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
+import { redirect } from "next/navigation";
 
 export default async function Page({
     params,
@@ -13,18 +14,28 @@ export default async function Page({
     const activity = await fetchActivity(id);
     const story = activity?.content as SocialStorySchema;
 
+    const discardAction = async () => {
+        "use server";
+        console.log("BUTTON CALLED");
+        await deleteActivity(id);
+        redirect('/activity');
+    };
+
     return (
-        <div className="grid grid-cols-[max-content_1fr_max-content] grid-rows-[max-content_1fr] gap-3 h-full w-full">
+        <div className="grid grid-cols-[max-content_1fr_1fr_max-content] grid-rows-[max-content_1fr] gap-3 h-full w-full">
             <Link href={'/activity'} className="w-fit">
                 <button className="button-secondary flex items-center gap-1">
                     <ArrowLeftIcon size={20} />
                     Back
                 </button>
             </Link>
-            <h1 className="text-4xl text-center font-medium text-merino-500">{story.title}</h1>
+            <h1 className="text-4xl text-center font-medium col-span-2 text-merino-500">{story.title}</h1>
             <div />
             {activity && activity.type === 'social_story' && (
-                <SocialStoryContainer story={story} />
+                <SocialStoryContainer
+                    story={story}
+                    discardAction={discardAction}
+                />
             )}
         </div>
     );

@@ -1,42 +1,27 @@
 "use client";
-import { ScrollArea } from '@base-ui/react';
-import { Dialog } from '@base-ui/react/dialog';
-import { InfoIcon, XIcon } from '@phosphor-icons/react';
+import { Button, ScrollArea } from '@base-ui/react';
+import Dialog from '@/components/common/Dialog';
+import { InfoIcon } from '@phosphor-icons/react';
 import Markdown from 'react-markdown';
 
 export default function EvaluationCriteriaDialog() {
 
     return (
-        <Dialog.Root>
-            <Dialog.Trigger className="flex items-center gap-1 text-sm border-b border-b-transparent text-mineshaft-700
-            transition-all hover:border-b-mineshaft-700">
-                <InfoIcon />
-                Evaluation Criteria
-            </Dialog.Trigger>
-            <Dialog.Portal>
-                <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black/10 transition-all duration-350 backdrop-blur-xs ease-base-ui
-                data-ending-style:opacity-0 data-starting-style:opacity-0" />
-                <Dialog.Popup className="fixed top-1/2 left-1/2 -mt-8 flex max-w-1/2
-                -translate-x-1/2 -translate-y-1/2 flex-col gap-4 bg-pampas-50  p-3 border border-merino-300 rounded-2xl 
-                shadow-md shadow-black/10 transition-all duration-450
-                ease-base-ui data-ending-style:scale-75 data-ending-style:opacity-0 data-ending-style:blur-2xl
-                data-starting-style:scale-75 data-starting-style:opacity-0 data-starting-style:blur-2xl">
-                    <div className="flex flex-col gap-1">
-                        <div className='flex justify-between items-center'>
-                            <Dialog.Title className="text-sm uppercase text-everglade-600 font-medium tracking-wide">Evaluation Criteria</Dialog.Title>
-                            <Dialog.Close className="hover:bg-merino-200 p-1 rounded-2xl transition-colors">
-                                <XIcon />
-                            </Dialog.Close>
-                        </div>
-                        <Dialog.Description className="text-sm">How do we evaluate a Social Story?</Dialog.Description>
-
-                        <div className='h-96 w-full'>
-                            <CriteriaText />
-                        </div>
-                    </div>
-                </Dialog.Popup>
-            </Dialog.Portal>
-        </Dialog.Root>
+        <Dialog
+            title="Evaluation Criteria"
+            description="How do we evaluate a Social Story?"
+            trigger={
+                <Button className="flex items-center gap-1 text-sm border-b border-b-transparent text-mineshaft-700
+            transition-all hover:border-b-mineshaft-700"
+                >
+                    <InfoIcon />
+                    Evaluation Criteria
+                </Button>
+            }>
+            <div className='h-96 w-full'>
+                <CriteriaText />
+            </div>
+        </Dialog >
     )
 }
 

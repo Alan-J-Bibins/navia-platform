@@ -38,8 +38,7 @@ export default function SocialStoryEvaluator({ story }: { story: SocialStorySche
     };
 
     return (
-        <div className={`p-3 flex flex-col gap-3 rounded-2xl border-merino-300 bg-merino-100 border h-fit max-h-[600]
-            ${toggleSection ? 'w-1/2' : 'w-52'} transition-width duration-200`}>
+        <div className={`p-3 flex flex-col gap-3 rounded-2xl border-merino-300 bg-merino-100 border h-fit col-span-2`}>
             <h1 className="text-everglade-600 text-sm font-medium tracking-wide uppercase text-nowrap">Story Judge</h1>
 
             {toggleSection && data && (
