@@ -270,7 +270,7 @@
       "source_file": "package.json",
       "source_location": "L1",
       "id": "package_json",
-      "community": 1,
+      "community": 11,
       "norm_label": "package.json"
     },
     {
@@ -279,7 +279,7 @@
       "source_file": "package.json",
       "source_location": "L2",
       "id": "navia_platform_package_name",
-      "community": 1,
+      "community": 11,
       "norm_label": "name"
     },
     {
@@ -288,7 +288,7 @@
       "source_file": "package.json",
       "source_location": "L3",
       "id": "navia_platform_package_version",
-      "community": 1,
+      "community": 11,
       "norm_label": "version"
     },
     {
@@ -297,7 +297,7 @@
       "source_file": "package.json",
       "source_location": "L4",
       "id": "navia_platform_package_private",
-      "community": 1,
+      "community": 11,
       "norm_label": "private"
     },
     {
@@ -306,7 +306,7 @@
       "source_file": "package.json",
       "source_location": "L5",
       "id": "navia_platform_package_scripts",
-      "community": 1,
+      "community": 11,
       "norm_label": "scripts"
     },
     {
@@ -315,7 +315,7 @@
       "source_file": "package.json",
       "source_location": "L6",
       "id": "navia_platform_package_scripts_dev",
-      "community": 1,
+      "community": 11,
       "norm_label": "dev"
     },
     {
@@ -324,7 +324,7 @@
       "source_file": "package.json",
       "source_location": "L7",
       "id": "navia_platform_package_scripts_build",
-      "community": 1,
+      "community": 11,
       "norm_label": "build"
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "package.json",
       "source_location": "L8",
       "id": "navia_platform_package_scripts_start",
-      "community": 1,
+      "community": 11,
       "norm_label": "start"
     },
     {
@@ -342,7 +342,7 @@
       "source_file": "package.json",
       "source_location": "L9",
       "id": "navia_platform_package_scripts_lint",
-      "community": 1,
+      "community": 11,
       "norm_label": "lint"
     },
     {
@@ -351,7 +351,7 @@
       "source_file": "package.json",
       "source_location": "L10",
       "id": "navia_platform_package_scripts_format",
-      "community": 1,
+      "community": 11,
       "norm_label": "format"
     },
     {
@@ -360,7 +360,7 @@
       "source_file": "package.json",
       "source_location": "L11",
       "id": "navia_platform_package_scripts_storybook",
-      "community": 1,
+      "community": 11,
       "norm_label": "storybook"
     },
     {
@@ -369,7 +369,7 @@
       "source_file": "package.json",
       "source_location": "L12",
       "id": "navia_platform_package_scripts_build_storybook",
-      "community": 1,
+      "community": 11,
       "norm_label": "build-storybook"
     },
     {
@@ -445,10 +445,28 @@
       "norm_label": "better-auth"
     },
     {
-      "label": "dotenv",
+      "label": "compromise",
       "file_type": "code",
       "source_file": "package.json",
       "source_location": "L22",
+      "id": "navia_platform_package_dependencies_compromise",
+      "community": 2,
+      "norm_label": "compromise"
+    },
+    {
+      "label": "compromise-sentences",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "id": "navia_platform_package_dependencies_compromise_sentences",
+      "community": 2,
+      "norm_label": "compromise-sentences"
+    },
+    {
+      "label": "dotenv",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L24",
       "id": "navia_platform_package_dependencies_dotenv",
       "community": 2,
       "norm_label": "dotenv"
@@ -457,7 +475,7 @@
       "label": "drizzle-cuid2",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L23",
+      "source_location": "L25",
       "id": "navia_platform_package_dependencies_drizzle_cuid2",
       "community": 2,
       "norm_label": "drizzle-cuid2"
@@ -466,7 +484,7 @@
       "label": "drizzle-orm",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L24",
+      "source_location": "L26",
       "id": "navia_platform_package_dependencies_drizzle_orm",
       "community": 2,
       "norm_label": "drizzle-orm"
@@ -475,7 +493,7 @@
       "label": "next",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L25",
+      "source_location": "L27",
       "id": "navia_platform_package_dependencies_next",
       "community": 2,
       "norm_label": "next"
@@ -484,7 +502,7 @@
       "label": "pg",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L26",
+      "source_location": "L28",
       "id": "navia_platform_package_dependencies_pg",
       "community": 2,
       "norm_label": "pg"
@@ -493,7 +511,7 @@
       "label": "prettier",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L27",
+      "source_location": "L29",
       "id": "navia_platform_package_dependencies_prettier",
       "community": 2,
       "norm_label": "prettier"
@@ -502,7 +520,7 @@
       "label": "react",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L28",
+      "source_location": "L30",
       "id": "navia_platform_package_dependencies_react",
       "community": 2,
       "norm_label": "react"
@@ -511,7 +529,7 @@
       "label": "react-dom",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L29",
+      "source_location": "L31",
       "id": "navia_platform_package_dependencies_react_dom",
       "community": 2,
       "norm_label": "react-dom"
@@ -520,7 +538,7 @@
       "label": "react-markdown",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L30",
+      "source_location": "L32",
       "id": "navia_platform_package_dependencies_react_markdown",
       "community": 2,
       "norm_label": "react-markdown"
@@ -529,7 +547,7 @@
       "label": "sonner",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L31",
+      "source_location": "L33",
       "id": "navia_platform_package_dependencies_sonner",
       "community": 2,
       "norm_label": "sonner"
@@ -538,7 +556,7 @@
       "label": "tailwind-merge",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L32",
+      "source_location": "L34",
       "id": "navia_platform_package_dependencies_tailwind_merge",
       "community": 2,
       "norm_label": "tailwind-merge"
@@ -547,7 +565,7 @@
       "label": "tailwindcss-motion",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L33",
+      "source_location": "L35",
       "id": "navia_platform_package_dependencies_tailwindcss_motion",
       "community": 2,
       "norm_label": "tailwindcss-motion"
@@ -556,7 +574,7 @@
       "label": "zod",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L34",
+      "source_location": "L36",
       "id": "navia_platform_package_dependencies_zod",
       "community": 2,
       "norm_label": "zod"
@@ -565,7 +583,7 @@
       "label": "zustand",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L35",
+      "source_location": "L37",
       "id": "navia_platform_package_dependencies_zustand",
       "community": 2,
       "norm_label": "zustand"
@@ -574,7 +592,7 @@
       "label": "devDependencies",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L37",
+      "source_location": "L39",
       "id": "navia_platform_package_devdependencies",
       "community": 1,
       "norm_label": "devdependencies"
@@ -583,7 +601,7 @@
       "label": "@storybook/nextjs-vite",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L38",
+      "source_location": "L40",
       "id": "navia_platform_package_devdependencies_storybook_nextjs_vite",
       "community": 1,
       "norm_label": "@storybook/nextjs-vite"
@@ -592,7 +610,7 @@
       "label": "@tailwindcss/postcss",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L39",
+      "source_location": "L41",
       "id": "navia_platform_package_devdependencies_tailwindcss_postcss",
       "community": 1,
       "norm_label": "@tailwindcss/postcss"
@@ -601,7 +619,7 @@
       "label": "@tanstack/react-query-devtools",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L40",
+      "source_location": "L42",
       "id": "navia_platform_package_devdependencies_tanstack_react_query_devtools",
       "community": 1,
       "norm_label": "@tanstack/react-query-devtools"
@@ -610,7 +628,7 @@
       "label": "@types/node",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L41",
+      "source_location": "L43",
       "id": "navia_platform_package_devdependencies_types_node",
       "community": 1,
       "norm_label": "@types/node"
@@ -619,7 +637,7 @@
       "label": "@types/pg",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L42",
+      "source_location": "L44",
       "id": "navia_platform_package_devdependencies_types_pg",
       "community": 1,
       "norm_label": "@types/pg"
@@ -628,7 +646,7 @@
       "label": "@types/react",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L43",
+      "source_location": "L45",
       "id": "navia_platform_package_devdependencies_types_react",
       "community": 1,
       "norm_label": "@types/react"
@@ -637,7 +655,7 @@
       "label": "@types/react-dom",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L44",
+      "source_location": "L46",
       "id": "navia_platform_package_devdependencies_types_react_dom",
       "community": 1,
       "norm_label": "@types/react-dom"
@@ -646,7 +664,7 @@
       "label": "drizzle-kit",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L45",
+      "source_location": "L47",
       "id": "navia_platform_package_devdependencies_drizzle_kit",
       "community": 1,
       "norm_label": "drizzle-kit"
@@ -655,7 +673,7 @@
       "label": "eslint",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L46",
+      "source_location": "L48",
       "id": "navia_platform_package_devdependencies_eslint",
       "community": 1,
       "norm_label": "eslint"
@@ -664,7 +682,7 @@
       "label": "eslint-config-next",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L47",
+      "source_location": "L49",
       "id": "navia_platform_package_devdependencies_eslint_config_next",
       "community": 1,
       "norm_label": "eslint-config-next"
@@ -673,7 +691,7 @@
       "label": "eslint-plugin-storybook",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L48",
+      "source_location": "L50",
       "id": "navia_platform_package_devdependencies_eslint_plugin_storybook",
       "community": 1,
       "norm_label": "eslint-plugin-storybook"
@@ -682,7 +700,7 @@
       "label": "storybook",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L49",
+      "source_location": "L51",
       "id": "navia_platform_package_devdependencies_storybook",
       "community": 1,
       "norm_label": "storybook"
@@ -691,7 +709,7 @@
       "label": "tailwindcss",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L50",
+      "source_location": "L52",
       "id": "navia_platform_package_devdependencies_tailwindcss",
       "community": 1,
       "norm_label": "tailwindcss"
@@ -700,7 +718,7 @@
       "label": "tailwindcss-easing",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L51",
+      "source_location": "L53",
       "id": "navia_platform_package_devdependencies_tailwindcss_easing",
       "community": 1,
       "norm_label": "tailwindcss-easing"
@@ -709,7 +727,7 @@
       "label": "typescript",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L52",
+      "source_location": "L54",
       "id": "navia_platform_package_devdependencies_typescript",
       "community": 1,
       "norm_label": "typescript"
@@ -718,7 +736,7 @@
       "label": "vite",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L53",
+      "source_location": "L55",
       "id": "navia_platform_package_devdependencies_vite",
       "community": 1,
       "norm_label": "vite"
@@ -729,7 +747,7 @@
       "source_file": "lib/utils.ts",
       "source_location": "L1",
       "id": "lib_utils_ts",
-      "community": 4,
+      "community": 21,
       "norm_label": "utils.ts"
     },
     {
@@ -738,7 +756,7 @@
       "source_file": "lib/utils.ts",
       "source_location": "L1",
       "id": "lib_utils_formatdatetime",
-      "community": 4,
+      "community": 21,
       "norm_label": "formatdatetime()"
     },
     {
@@ -864,7 +882,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L49",
       "id": "auth_actions_getuser",
-      "community": 12,
+      "community": 23,
       "norm_label": "getuser()"
     },
     {
@@ -873,7 +891,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L58",
       "id": "auth_actions_getsession",
-      "community": 12,
+      "community": 21,
       "norm_label": "getsession()"
     },
     {
@@ -1161,7 +1179,7 @@
       "source_file": "components/common/ScrollArea.tsx",
       "source_location": "L1",
       "id": "components_common_scrollarea_tsx",
-      "community": 19,
+      "community": 4,
       "norm_label": "scrollarea.tsx"
     },
     {
@@ -1170,7 +1188,7 @@
       "source_file": "components/common/ScrollArea.tsx",
       "source_location": "L4",
       "id": "common_scrollarea_scrollarea",
-      "community": 19,
+      "community": 4,
       "norm_label": "scrollarea()"
     },
     {
@@ -1368,7 +1386,7 @@
       "source_file": "app/(protected)/(therapist)/types.ts",
       "source_location": "L1",
       "id": "app_protected_therapist_types_ts",
-      "community": 19,
+      "community": 4,
       "norm_label": "types.ts"
     },
     {
@@ -1377,7 +1395,7 @@
       "source_file": "app/(protected)/(therapist)/types.ts",
       "source_location": "L1",
       "id": "therapist_types_qualitativematrix",
-      "community": 19,
+      "community": 4,
       "norm_label": "qualitativematrix"
     },
     {
@@ -1386,7 +1404,7 @@
       "source_file": "app/(protected)/(therapist)/types.ts",
       "source_location": "L8",
       "id": "therapist_types_tier1result",
-      "community": 19,
+      "community": 4,
       "norm_label": "tier1result"
     },
     {
@@ -1395,7 +1413,7 @@
       "source_file": "app/(protected)/(therapist)/types.ts",
       "source_location": "L18",
       "id": "therapist_types_tier2result",
-      "community": 19,
+      "community": 4,
       "norm_label": "tier2result"
     },
     {
@@ -1404,7 +1422,7 @@
       "source_file": "app/(protected)/(therapist)/types.ts",
       "source_location": "L29",
       "id": "therapist_types_tier3result",
-      "community": 19,
+      "community": 4,
       "norm_label": "tier3result"
     },
     {
@@ -1413,8 +1431,26 @@
       "source_file": "app/(protected)/(therapist)/types.ts",
       "source_location": "L36",
       "id": "therapist_types_evaluationreportresponse",
-      "community": 19,
+      "community": 4,
       "norm_label": "evaluationreportresponse"
+    },
+    {
+      "label": "utils.ts",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/utils.ts",
+      "source_location": "L1",
+      "id": "app_protected_therapist_utils_ts",
+      "community": 21,
+      "norm_label": "utils.ts"
+    },
+    {
+      "label": "analyzePageReadability()",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/utils.ts",
+      "source_location": "L4",
+      "id": "therapist_utils_analyzepagereadability",
+      "community": 21,
+      "norm_label": "analyzepagereadability()"
     },
     {
       "label": "layout.tsx",
@@ -1440,7 +1476,7 @@
       "source_file": "app/(protected)/(therapist)/actions.ts",
       "source_location": "L1",
       "id": "app_protected_therapist_actions_ts",
-      "community": 12,
+      "community": 21,
       "norm_label": "actions.ts"
     },
     {
@@ -1449,7 +1485,7 @@
       "source_file": "app/(protected)/(therapist)/actions.ts",
       "source_location": "L6",
       "id": "therapist_actions_fetchlearners",
-      "community": 4,
+      "community": 21,
       "norm_label": "fetchlearners()"
     },
     {
@@ -1458,7 +1494,7 @@
       "source_file": "app/(protected)/(therapist)/actions.ts",
       "source_location": "L17",
       "id": "therapist_actions_learnerwithuser",
-      "community": 4,
+      "community": 21,
       "norm_label": "learnerwithuser"
     },
     {
@@ -1476,7 +1512,7 @@
       "source_file": "app/(protected)/(therapist)/actions.ts",
       "source_location": "L32",
       "id": "therapist_actions_createactivity",
-      "community": 12,
+      "community": 21,
       "norm_label": "createactivity()"
     },
     {
@@ -1503,7 +1539,7 @@
       "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
       "source_location": "L1",
       "id": "app_protected_therapist_components_learnerprofile_tsx",
-      "community": 4,
+      "community": 21,
       "norm_label": "learnerprofile.tsx"
     },
     {
@@ -1512,7 +1548,7 @@
       "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
       "source_location": "L8",
       "id": "components_learnerprofile_learnerprofile",
-      "community": 4,
+      "community": 21,
       "norm_label": "learnerprofile()"
     },
     {
@@ -1521,7 +1557,7 @@
       "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
       "source_location": "L83",
       "id": "components_learnerprofile_attributeaccordionitem",
-      "community": 4,
+      "community": 21,
       "norm_label": "attributeaccordionitem()"
     },
     {
@@ -1530,7 +1566,7 @@
       "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
       "source_location": "L115",
       "id": "components_learnerprofile_keyvaluetable",
-      "community": 4,
+      "community": 21,
       "norm_label": "keyvaluetable()"
     },
     {
@@ -1539,7 +1575,7 @@
       "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
       "source_location": "L132",
       "id": "components_learnerprofile_learneravatar",
-      "community": 4,
+      "community": 21,
       "norm_label": "learneravatar()"
     },
     {
@@ -1548,7 +1584,7 @@
       "source_file": "app/(protected)/(therapist)/learners/page.tsx",
       "source_location": "L1",
       "id": "app_protected_therapist_learners_page_tsx",
-      "community": 4,
+      "community": 21,
       "norm_label": "page.tsx"
     },
     {
@@ -1557,7 +1593,7 @@
       "source_file": "app/(protected)/(therapist)/learners/page.tsx",
       "source_location": "L6",
       "id": "learners_page_page",
-      "community": 4,
+      "community": 21,
       "norm_label": "page()"
     },
     {
@@ -1566,7 +1602,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L1",
       "id": "app_protected_therapist_learners_create_page_tsx",
-      "community": 11,
+      "community": 23,
       "norm_label": "page.tsx"
     },
     {
@@ -1575,7 +1611,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L12",
       "id": "create_page_verbal_abilities",
-      "community": 11,
+      "community": 23,
       "norm_label": "verbal_abilities"
     },
     {
@@ -1584,7 +1620,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L13",
       "id": "create_page_functional_word_ranges",
-      "community": 11,
+      "community": 23,
       "norm_label": "functional_word_ranges"
     },
     {
@@ -1593,7 +1629,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L15",
       "id": "create_page_createlearnerschema",
-      "community": 11,
+      "community": 23,
       "norm_label": "createlearnerschema"
     },
     {
@@ -1602,7 +1638,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L39",
       "id": "app_protected_therapist_learners_create_page_tsx_create_page_page",
-      "community": 11,
+      "community": 23,
       "norm_label": "page()"
     },
     {
@@ -1629,7 +1665,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/actions.ts",
       "source_location": "L8",
       "id": "create_actions_registerlearner",
-      "community": 11,
+      "community": 23,
       "norm_label": "registerlearner()"
     },
     {
@@ -1656,7 +1692,7 @@
       "source_file": "app/(protected)/(therapist)/activity/create/page.tsx",
       "source_location": "L1",
       "id": "app_protected_therapist_activity_create_page_tsx",
-      "community": 4,
+      "community": 21,
       "norm_label": "page.tsx"
     },
     {
@@ -1665,7 +1701,7 @@
       "source_file": "app/(protected)/(therapist)/activity/create/page.tsx",
       "source_location": "L8",
       "id": "app_protected_therapist_activity_create_page_tsx_create_page_page",
-      "community": 4,
+      "community": 21,
       "norm_label": "page()"
     },
     {
@@ -1674,7 +1710,7 @@
       "source_file": "app/(protected)/(therapist)/activity/components/EvaluationCriteriaDialog.tsx",
       "source_location": "L1",
       "id": "app_protected_therapist_activity_components_evaluationcriteriadialog_tsx",
-      "community": 19,
+      "community": 4,
       "norm_label": "evaluationcriteriadialog.tsx"
     },
     {
@@ -1683,7 +1719,7 @@
       "source_file": "app/(protected)/(therapist)/activity/components/EvaluationCriteriaDialog.tsx",
       "source_location": "L7",
       "id": "components_evaluationcriteriadialog_evaluationcriteriadialog",
-      "community": 19,
+      "community": 4,
       "norm_label": "evaluationcriteriadialog()"
     },
     {
@@ -1692,7 +1728,7 @@
       "source_file": "app/(protected)/(therapist)/activity/components/EvaluationCriteriaDialog.tsx",
       "source_location": "L43",
       "id": "components_evaluationcriteriadialog_criteriatext",
-      "community": 19,
+      "community": 4,
       "norm_label": "criteriatext()"
     },
     {
@@ -1759,30 +1795,66 @@
       "norm_label": "socialstorygenerator()"
     },
     {
+      "label": "PageReadabilityEvaluator.tsx",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L1",
+      "id": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx",
+      "community": 21,
+      "norm_label": "pagereadabilityevaluator.tsx"
+    },
+    {
+      "label": "PageReadabilityEvaluator()",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L4",
+      "id": "components_pagereadabilityevaluator_pagereadabilityevaluator",
+      "community": 21,
+      "norm_label": "pagereadabilityevaluator()"
+    },
+    {
+      "label": "SocialStoryContainer.tsx",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
+      "source_location": "L1",
+      "id": "app_protected_therapist_activity_components_socialstorycontainer_tsx",
+      "community": 21,
+      "norm_label": "socialstorycontainer.tsx"
+    },
+    {
+      "label": "SocialStoryContainer()",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
+      "source_location": "L8",
+      "id": "components_socialstorycontainer_socialstorycontainer",
+      "community": 21,
+      "norm_label": "socialstorycontainer()"
+    },
+    {
       "label": "SocialStoryEvaluator.tsx",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryEvaluator.tsx",
       "source_location": "L1",
       "id": "app_protected_therapist_activity_components_socialstoryevaluator_tsx",
-      "community": 19,
+      "community": 4,
       "norm_label": "socialstoryevaluator.tsx"
     },
     {
       "label": "SocialStoryEvaluator()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryEvaluator.tsx",
-      "source_location": "L12",
+      "source_location": "L11",
       "id": "components_socialstoryevaluator_socialstoryevaluator",
-      "community": 19,
+      "community": 4,
       "norm_label": "socialstoryevaluator()"
     },
     {
       "label": "TierAccordion()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryEvaluator.tsx",
-      "source_location": "L127",
+      "source_location": "L126",
       "id": "components_socialstoryevaluator_tieraccordion",
-      "community": 19,
+      "community": 4,
       "norm_label": "tieraccordion()"
     },
     {
@@ -1816,7 +1888,7 @@
       "label": "Page()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/[id]/page.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "id": "id_page_page",
       "community": 21,
       "norm_label": "page()"
@@ -2200,11 +2272,20 @@
       "norm_label": "deploy on vercel"
     },
     {
+      "label": "analyzePageReadability()",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L11",
+      "community": 21,
+      "norm_label": "analyzepagereadability()",
+      "id": "components_pagereadabilityevaluator_analyzepagereadability"
+    },
+    {
       "label": "EvaluationDrawer()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryEvaluator.tsx",
       "source_location": "L55",
-      "community": 19,
+      "community": 4,
       "norm_label": "evaluationdrawer()",
       "id": "components_socialstoryevaluator_evaluationdrawer"
     },
@@ -2213,7 +2294,7 @@
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryEvaluator.tsx",
       "source_location": "L32",
-      "community": 19,
+      "community": 4,
       "norm_label": "evaluationresults()",
       "id": "components_socialstoryevaluator_evaluationresults"
     },
@@ -2231,7 +2312,7 @@
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L39",
-      "community": 11,
+      "community": 23,
       "norm_label": "page()",
       "id": "create_page_page"
     },
@@ -2240,7 +2321,7 @@
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/actions.ts",
       "source_location": "L49",
-      "community": 12,
+      "community": 21,
       "norm_label": "fetchacitivites()",
       "id": "therapist_actions_fetchacitivites"
     },
@@ -2751,6 +2832,26 @@
       "confidence_score": 1.0,
       "source": "navia_platform_package_dependencies",
       "target": "navia_platform_package_dependencies_better_auth"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_platform_package_dependencies",
+      "target": "navia_platform_package_dependencies_compromise"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "navia_platform_package_dependencies",
+      "target": "navia_platform_package_dependencies_compromise_sentences"
     },
     {
       "relation": "contains",
@@ -4807,6 +4908,49 @@
       "target": "therapist_types_evaluationreportresponse"
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx",
+      "target": "app_protected_therapist_utils_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/utils.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_utils_ts",
+      "target": "therapist_utils_analyzepagereadability"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx",
+      "target": "therapist_utils_analyzepagereadability",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "components_pagereadabilityevaluator_pagereadabilityevaluator",
+      "target": "therapist_utils_analyzepagereadability"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/layout.tsx",
@@ -5401,6 +5545,28 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx",
+      "target": "app_protected_therapist_activity_components_socialstorygenerator_tsx"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstorycontainer_tsx",
+      "target": "app_protected_therapist_activity_components_socialstorygenerator_tsx"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryEvaluator.tsx",
       "source_location": "L3",
       "weight": 1.0,
@@ -5474,12 +5640,34 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx",
+      "target": "components_socialstorygenerator_storypage"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
       "source_location": "L3",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "app_protected_therapist_activity_components_socialstoryviewer_tsx",
       "target": "components_socialstorygenerator_storypage"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstorycontainer_tsx",
+      "target": "components_socialstorygenerator_socialstoryschema"
     },
     {
       "relation": "imports",
@@ -5513,6 +5701,80 @@
       "confidence_score": 1.0,
       "source": "app_protected_therapist_activity_id_page_tsx",
       "target": "components_socialstorygenerator_socialstoryschema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx",
+      "target": "components_pagereadabilityevaluator_analyzepagereadability"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx",
+      "target": "components_pagereadabilityevaluator_pagereadabilityevaluator"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstorycontainer_tsx",
+      "target": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstorycontainer_tsx",
+      "target": "app_protected_therapist_activity_components_socialstoryevaluator_tsx"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstorycontainer_tsx",
+      "target": "app_protected_therapist_activity_components_socialstoryviewer_tsx"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstorycontainer_tsx",
+      "target": "components_socialstorycontainer_socialstorycontainer"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/[id]/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_id_page_tsx",
+      "target": "app_protected_therapist_activity_components_socialstorycontainer_tsx"
     },
     {
       "relation": "contains",
@@ -5959,5 +6221,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a120a656a29788846cc0ecb68044b1547b25b70c"
+  "built_at_commit": "fe9ffaf3de6186d6005af9ef780811ce342dbd2c"
 }

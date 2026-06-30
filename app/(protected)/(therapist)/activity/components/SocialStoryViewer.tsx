@@ -5,8 +5,7 @@ import { BookIcon, PencilIcon, CheckIcon } from "@phosphor-icons/react";
 import { ReactFlipBook } from '@vuvandinh203/react-flipbook';
 import { Button } from "@base-ui/react";
 
-export default function SocialStoryViewer({ story }: { story: SocialStorySchema }) {
-    const [activePage, setActivePage] = useState(0);
+export default function SocialStoryViewer({ story, activePage, setActivePage }: { story: SocialStorySchema, activePage:number, setActivePage: (page:number) => void }) {
     const [editingSentenceId, setEditingSentenceId] = useState<number | null>(null);
     const [editedSentences, setEditedSentences] = useState<Map<number, string>>(new Map());
     const flipBookRef = useRef(null);
@@ -62,9 +61,8 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
     };
 
     return (
-        <div className="flex h-full w-full gap-3">
-            {/* Sidebar Page Selector */}
-            <div className="flex flex-col gap-3 p-3 border h-fit border-merino-300 bg-merino-100 rounded-2xl">
+        <>
+            <div className="flex flex-col gap-3 p-3 border h-fit border-merino-300 bg-merino-100 rounded-2xl w-fit">
                 <div className="text-everglade-600 flex items-center gap-1">
                     <BookIcon size={20} />
                     <h4 className="text-sm uppercase font-medium tracking-wide">Pages</h4>
@@ -84,11 +82,8 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
                 </div>
             </div>
 
-            {/* Flipbook Viewer Container */}
             <div className="flex flex-col justify-start items-center gap-3 w-full group h-fit">
                 <div className="flex flex-col items-center justify-start gap-3 w-fit px-12">
-                    <h1 className="text-4xl text-center font-medium text-merino-500">{story.title}</h1>
-
                     <ReactFlipBook
                         ref={flipBookRef}
                         width={600}
@@ -149,23 +144,21 @@ export default function SocialStoryViewer({ story }: { story: SocialStorySchema 
                             </div>
                         ))}
                     </ReactFlipBook>
-                </div>
-
-                {/* Navigation Buttons */}
-                <div className="flex items-center justify-between w-full px-70">
-                    <Button onClick={decrementActivePage} className="button-secondary">
-                        Previous
-                    </Button>
-                    <div className="flex gap-2">
-                        <Button onClick={handleShowDiff} className="button-secondary">
-                            Show Diff
+                    <div className="flex items-center justify-between w-full">
+                        <Button onClick={decrementActivePage} className="button-secondary">
+                            Previous
                         </Button>
-                        <Button onClick={incrementActivePage} className="button-secondary">
-                            Next
-                        </Button>
+                        <div className="flex gap-2">
+                            <Button onClick={handleShowDiff} className="button-secondary">
+                                Show Diff
+                            </Button>
+                            <Button onClick={incrementActivePage} className="button-secondary">
+                                Next
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </>
     );
 }

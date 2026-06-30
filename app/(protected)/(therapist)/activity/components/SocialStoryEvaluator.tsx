@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import EvaluationCriteriaDialog from "./EvaluationCriteriaDialog";
 import { ReactNode, useState } from "react";
 import { EvaluationReportResponse } from "../../types";
-import ScrollArea from "@/components/common/ScrollArea";
 
 export default function SocialStoryEvaluator({ story }: { story: SocialStorySchema }) {
     const [toggleSection, setToggleSection] = useState(false);
