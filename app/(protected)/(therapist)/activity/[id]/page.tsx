@@ -1,4 +1,4 @@
-import { deleteActivity, fetchActivity } from "../../actions";
+import { deleteActivity, fetchActivity, updateActivity } from "../../actions";
 import { SocialStorySchema } from "../components/SocialStoryGenerator";
 import SocialStoryContainer from "../components/SocialStoryContainer";
 import Link from "next/link";
@@ -21,6 +21,13 @@ export default async function Page({
         redirect('/activity');
     };
 
+    const publishAction = async (story: SocialStorySchema) => {
+        "use server";
+        console.log("PUBLISHING");
+        await updateActivity(id, story);
+        redirect('/activity');
+    }
+
     return (
         <div className="grid grid-cols-[max-content_1fr_1fr_max-content] grid-rows-[max-content_1fr] gap-3 h-full w-full">
             <Link href={'/activity'} className="w-fit">
@@ -35,6 +42,7 @@ export default async function Page({
                 <SocialStoryContainer
                     story={story}
                     discardAction={discardAction}
+                    publishAction={publishAction}
                 />
             )}
         </div>

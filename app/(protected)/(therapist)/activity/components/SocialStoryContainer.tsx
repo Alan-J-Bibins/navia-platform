@@ -5,9 +5,7 @@ import SocialStoryViewer from "./SocialStoryViewer";
 import PageReadabilityEvaluator from "./PageReadabilityEvaluator";
 import SocialStoryEvaluator from "./SocialStoryEvaluator";
 import SocialStoryEditSummary from "./SocialStoryEditSummary";
-import { Disabled } from "@/stories/Button.stories";
-import { deleteActivity } from "../../actions";
-import { redirect } from "next/navigation";
+import SocialStoryActions from "./SocialStoryActions";
 
 // ── Per-page Undo/Redo state ──────────────────────────────────────
 interface PageHistory {
@@ -72,10 +70,12 @@ function storyHistoryReducer(
 
 export default function SocialStoryContainer({
     story,
-    discardAction
+    discardAction,
+    publishAction
 }: {
     story: SocialStorySchema,
     discardAction: () => Promise<void>;
+    publishAction: (story: SocialStorySchema) => Promise<void>;
 }) {
     const [activePage, setActivePage] = useState(0);
     const [isConfirmed, setIsConfirmed] = useState<boolean>(false);
@@ -123,6 +123,7 @@ export default function SocialStoryContainer({
 
     const handleContinueEdit = useCallback(() => {
         setIsConfirmed(false);
+        setActivePage(0);
     }, []);
 
     return (
@@ -151,9 +152,11 @@ export default function SocialStoryContainer({
                         originalStory={originalStory}
                         currentStory={currentStory}
                         totalChangeCount={totalChangeCount}
-                        onDiscard={discardAction}
+                    />
+                    <SocialStoryActions
                         onContinueEdit={handleContinueEdit}
-                        onPublish={() => { }}
+                        onDiscard={discardAction}
+                        onSaveStory={() => publishAction(currentStory)}
                     />
                 </div>
             ) : (

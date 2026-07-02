@@ -67,3 +67,9 @@ export const deleteActivity = async (id: string) => {
 
     return result[0];
 }
+
+export const updateActivity = async (id: string, content: unknown) => {
+    const result = await db.update(activity).set({ content: content }).where(eq(activity.id, id)).returning();
+
+    return result[0];
+}

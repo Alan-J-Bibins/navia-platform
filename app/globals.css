@@ -106,6 +106,13 @@ body {
         disabled:opacity-40 disabled:cursor-not-allowed;
     }
 
+    .button-destructive {
+        @apply bg-pampas-100 border border-red-600/40 rounded-2xl px-4 py-2 text-red-600 shadow transition-all field-sizing-content 
+        enabled:cursor-pointer 
+        enabled:hover:bg-pampas-50 enabled:hover:border-red-600 enabled:hover:shadow-lg
+        disabled:opacity-40 disabled:cursor-not-allowed;
+    }
+
     .input-alphanumeric-field {
         @apply border border-merino-300 bg-merino-100 text-merino-500 rounded-2xl px-4 py-2 transition-all 
         placeholder:text-mineshaft-500/80

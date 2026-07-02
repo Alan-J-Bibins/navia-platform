@@ -1,16 +1,16 @@
-# Graph Report - navia-platform  (2026-06-30)
+# Graph Report - navia-platform  (2026-07-02)
 
 ## Corpus Check
-- 58 files · ~11,172 words
+- 59 files · ~11,238 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 287 nodes · 390 edges · 23 communities (16 shown, 7 thin omitted)
+- 290 nodes · 394 edges · 22 communities (15 shown, 7 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ac4d853d`
+- Built from commit: `4d2f870b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -35,7 +35,6 @@
 - [[_COMMUNITY_Community 20|Community 20]]
 - [[_COMMUNITY_Community 21|Community 21]]
 - [[_COMMUNITY_Community 23|Community 23]]
-- [[_COMMUNITY_Community 24|Community 24]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
@@ -50,10 +49,10 @@
 10. `db` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `registerLearner()` --calls--> `register()`  [EXTRACTED]
-  app/(protected)/(therapist)/learners/create/actions.ts → lib/auth/actions.ts
 - `LearnerProfile()` --calls--> `formatDateTime()`  [EXTRACTED]
   app/(protected)/(therapist)/components/LearnerProfile.tsx → lib/utils.ts
+- `registerLearner()` --calls--> `register()`  [EXTRACTED]
+  app/(protected)/(therapist)/learners/create/actions.ts → lib/auth/actions.ts
 - `createActivity()` --calls--> `getSession()`  [EXTRACTED]
   app/(protected)/(therapist)/actions.ts → lib/auth/actions.ts
 - `SocialStorySentenceField()` --calls--> `useSocialStoryGenerationState`  [EXTRACTED]
@@ -64,7 +63,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (23 total, 7 thin omitted)
+## Communities (22 total, 7 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.10
@@ -87,12 +86,8 @@ Cohesion: 0.11
 Nodes (5): EvaluationReportResponse, QualitativeMatrix, Tier1Result, Tier2Result, Tier3Result
 
 ### Community 5 - "Community 5"
-Cohesion: 0.12
-Nodes (10): { POST, GET }, signOut(), authClient, ac, roles, statement, ac, auth (+2 more)
-
-### Community 7 - "Community 7"
-Cohesion: 0.16
-Nodes (9): registerLearner(), createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, AppInput(), AppSelect(), TextField(), { fieldContext, formContext, useFieldContext } (+1 more)
+Cohesion: 0.08
+Nodes (19): { POST, GET }, getUser(), signIn(), signOut(), userType, authClient, ac, roles (+11 more)
 
 ### Community 9 - "Community 9"
 Cohesion: 0.33
@@ -107,16 +102,16 @@ Cohesion: 0.17
 Nodes (11): name, private, scripts, build, build-storybook, dev, format, lint (+3 more)
 
 ### Community 12 - "Community 12"
-Cohesion: 0.17
-Nodes (6): loginFormSchema, CheckboxProps, Checked, Default, meta, Story
+Cohesion: 0.12
+Nodes (11): loginFormSchema, CheckboxProps, AppInput(), AppSelect(), TextField(), { fieldContext, formContext, useFieldContext }, { useAppForm, withForm, withFieldGroup }, Checked (+3 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.08
-Nodes (27): register(), signIn(), userType, UserRole, VerbalAbilityEnum, db, loginFormSchema, registerFormSchema (+19 more)
+Cohesion: 0.09
+Nodes (23): register(), registerLearner(), VerbalAbilityEnum, createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, db, account (+15 more)
 
 ### Community 21 - "Community 21"
 Cohesion: 0.15
-Nodes (13): Page(), getSession(), getUser(), LearnerProfile(), Page(), Page(), formatDateTime(), createActivity() (+5 more)
+Nodes (13): Page(), getSession(), LearnerProfile(), Page(), Page(), formatDateTime(), createActivity(), deleteActivity() (+5 more)
 
 ### Community 23 - "Community 23"
 Cohesion: 0.08
@@ -131,7 +126,7 @@ Nodes (18): Page(), PageReadabilityEvaluator(), PageHistory, StoryHistoryAction,
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `Community 2` to `Community 11`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `Community 1` to `Community 11`?**
   _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Why does `SocialStorySchema` connect `Community 23` to `Community 4`, `Community 21`?**

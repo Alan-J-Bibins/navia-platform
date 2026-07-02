@@ -819,7 +819,7 @@
       "source_file": "lib/auth/auth-roles.ts",
       "source_location": "L21",
       "id": "auth_auth_roles_userrole",
-      "community": 20,
+      "community": 5,
       "norm_label": "userrole"
     },
     {
@@ -846,7 +846,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L1",
       "id": "lib_auth_actions_ts",
-      "community": 20,
+      "community": 5,
       "norm_label": "actions.ts"
     },
     {
@@ -855,7 +855,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L7",
       "id": "auth_actions_signin",
-      "community": 20,
+      "community": 5,
       "norm_label": "signin()"
     },
     {
@@ -882,7 +882,7 @@
       "source_file": "lib/auth/actions.ts",
       "source_location": "L49",
       "id": "auth_actions_getuser",
-      "community": 21,
+      "community": 5,
       "norm_label": "getuser()"
     },
     {
@@ -1080,7 +1080,7 @@
       "source_file": "lib/form/index.ts",
       "source_location": "L1",
       "id": "lib_form_index_ts",
-      "community": 7,
+      "community": 12,
       "norm_label": "index.ts"
     },
     {
@@ -1089,7 +1089,7 @@
       "source_file": "lib/form/index.ts",
       "source_location": "L5",
       "id": "form_index_fieldcontext_formcontext_usefieldcontext",
-      "community": 7,
+      "community": 12,
       "norm_label": "{ fieldcontext, formcontext, usefieldcontext }"
     },
     {
@@ -1098,7 +1098,7 @@
       "source_file": "lib/form/index.ts",
       "source_location": "L9",
       "id": "form_index_useappform_withform_withfieldgroup",
-      "community": 7,
+      "community": 12,
       "norm_label": "{ useappform, withform, withfieldgroup }"
     },
     {
@@ -1107,7 +1107,7 @@
       "source_file": "lib/form/components.tsx",
       "source_location": "L1",
       "id": "lib_form_components_tsx",
-      "community": 7,
+      "community": 12,
       "norm_label": "components.tsx"
     },
     {
@@ -1116,7 +1116,7 @@
       "source_file": "lib/form/components.tsx",
       "source_location": "L6",
       "id": "form_components_appinput",
-      "community": 7,
+      "community": 12,
       "norm_label": "appinput()"
     },
     {
@@ -1125,7 +1125,7 @@
       "source_file": "lib/form/components.tsx",
       "source_location": "L39",
       "id": "form_components_appselect",
-      "community": 7,
+      "community": 12,
       "norm_label": "appselect()"
     },
     {
@@ -1233,7 +1233,7 @@
       "source_file": "app/providers.tsx",
       "source_location": "L1",
       "id": "app_providers_tsx",
-      "community": 24,
+      "community": 7,
       "norm_label": "providers.tsx"
     },
     {
@@ -1242,7 +1242,7 @@
       "source_file": "app/providers.tsx",
       "source_location": "L7",
       "id": "app_providers_providers",
-      "community": 24,
+      "community": 7,
       "norm_label": "providers()"
     },
     {
@@ -1251,7 +1251,7 @@
       "source_file": "app/layout.tsx",
       "source_location": "L1",
       "id": "app_layout_tsx",
-      "community": 24,
+      "community": 7,
       "norm_label": "layout.tsx"
     },
     {
@@ -1260,7 +1260,7 @@
       "source_file": "app/layout.tsx",
       "source_location": "L7",
       "id": "app_layout_manrope",
-      "community": 24,
+      "community": 7,
       "norm_label": "manrope"
     },
     {
@@ -1269,7 +1269,7 @@
       "source_file": "app/layout.tsx",
       "source_location": "L11",
       "id": "app_layout_metadata",
-      "community": 24,
+      "community": 7,
       "norm_label": "metadata"
     },
     {
@@ -1278,7 +1278,7 @@
       "source_file": "app/layout.tsx",
       "source_location": "L15",
       "id": "app_layout_rootlayout",
-      "community": 24,
+      "community": 7,
       "norm_label": "rootlayout()"
     },
     {
@@ -1561,6 +1561,15 @@
       "norm_label": "deleteactivity()"
     },
     {
+      "label": "updateActivity()",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/actions.ts",
+      "source_location": "L71",
+      "id": "therapist_actions_updateactivity",
+      "community": 21,
+      "norm_label": "updateactivity()"
+    },
+    {
       "label": "LearnerProfile.tsx",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/components/LearnerProfile.tsx",
@@ -1629,7 +1638,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L1",
       "id": "app_protected_therapist_learners_create_page_tsx",
-      "community": 7,
+      "community": 20,
       "norm_label": "page.tsx"
     },
     {
@@ -1638,7 +1647,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L12",
       "id": "create_page_verbal_abilities",
-      "community": 7,
+      "community": 20,
       "norm_label": "verbal_abilities"
     },
     {
@@ -1647,7 +1656,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L13",
       "id": "create_page_functional_word_ranges",
-      "community": 7,
+      "community": 20,
       "norm_label": "functional_word_ranges"
     },
     {
@@ -1656,7 +1665,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L15",
       "id": "create_page_createlearnerschema",
-      "community": 7,
+      "community": 20,
       "norm_label": "createlearnerschema"
     },
     {
@@ -1665,7 +1674,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L39",
       "id": "app_protected_therapist_learners_create_page_tsx_create_page_page",
-      "community": 7,
+      "community": 20,
       "norm_label": "page()"
     },
     {
@@ -1692,7 +1701,7 @@
       "source_file": "app/(protected)/(therapist)/learners/create/actions.ts",
       "source_location": "L8",
       "id": "create_actions_registerlearner",
-      "community": 7,
+      "community": 20,
       "norm_label": "registerlearner()"
     },
     {
@@ -1807,7 +1816,7 @@
       "label": "SocialStoryEditSummary()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryEditSummary.tsx",
-      "source_location": "L24",
+      "source_location": "L21",
       "id": "components_socialstoryeditsummary_socialstoryeditsummary",
       "community": 23,
       "norm_label": "socialstoryeditsummary()"
@@ -1897,7 +1906,7 @@
       "label": "PageHistory",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
-      "source_location": "L13",
+      "source_location": "L11",
       "id": "components_socialstorycontainer_pagehistory",
       "community": 23,
       "norm_label": "pagehistory"
@@ -1906,7 +1915,7 @@
       "label": "StoryHistoryState",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
-      "source_location": "L18",
+      "source_location": "L16",
       "id": "components_socialstorycontainer_storyhistorystate",
       "community": 23,
       "norm_label": "storyhistorystate"
@@ -1915,7 +1924,7 @@
       "label": "StoryHistoryAction",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
-      "source_location": "L22",
+      "source_location": "L20",
       "id": "components_socialstorycontainer_storyhistoryaction",
       "community": 23,
       "norm_label": "storyhistoryaction"
@@ -1924,7 +1933,7 @@
       "label": "storyHistoryReducer()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
-      "source_location": "L28",
+      "source_location": "L26",
       "id": "components_socialstorycontainer_storyhistoryreducer",
       "community": 23,
       "norm_label": "storyhistoryreducer()"
@@ -1933,10 +1942,28 @@
       "label": "SocialStoryContainer()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
-      "source_location": "L73",
+      "source_location": "L71",
       "id": "components_socialstorycontainer_socialstorycontainer",
       "community": 23,
       "norm_label": "socialstorycontainer()"
+    },
+    {
+      "label": "SocialStoryActions.tsx",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryActions.tsx",
+      "source_location": "L1",
+      "id": "app_protected_therapist_activity_components_socialstoryactions_tsx",
+      "community": 23,
+      "norm_label": "socialstoryactions.tsx"
+    },
+    {
+      "label": "SocialStoryActions()",
+      "file_type": "code",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryActions.tsx",
+      "source_location": "L4",
+      "id": "components_socialstoryactions_socialstoryactions",
+      "community": 23,
+      "norm_label": "socialstoryactions()"
     },
     {
       "label": "SocialStoryEvaluator.tsx",
@@ -2043,7 +2070,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L1",
       "id": "app_unprotected_register_page_tsx",
-      "community": 20,
+      "community": 5,
       "norm_label": "page.tsx"
     },
     {
@@ -2052,7 +2079,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L11",
       "id": "register_page_user_roles",
-      "community": 20,
+      "community": 5,
       "norm_label": "user_roles"
     },
     {
@@ -2061,7 +2088,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L13",
       "id": "register_page_registerformschema",
-      "community": 20,
+      "community": 5,
       "norm_label": "registerformschema"
     },
     {
@@ -2070,7 +2097,7 @@
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L27",
       "id": "register_page_page",
-      "community": 20,
+      "community": 5,
       "norm_label": "page()"
     },
     {
@@ -2079,7 +2106,7 @@
       "source_file": "app/(unprotected)/login/page.tsx",
       "source_location": "L1",
       "id": "app_unprotected_login_page_tsx",
-      "community": 20,
+      "community": 5,
       "norm_label": "page.tsx"
     },
     {
@@ -2088,7 +2115,7 @@
       "source_file": "app/(unprotected)/login/page.tsx",
       "source_location": "L11",
       "id": "login_page_loginformschema",
-      "community": 20,
+      "community": 5,
       "norm_label": "loginformschema"
     },
     {
@@ -2097,7 +2124,7 @@
       "source_file": "app/(unprotected)/login/page.tsx",
       "source_location": "L16",
       "id": "login_page_page",
-      "community": 20,
+      "community": 5,
       "norm_label": "page()"
     },
     {
@@ -2447,7 +2474,7 @@
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/learners/create/page.tsx",
       "source_location": "L39",
-      "community": 7,
+      "community": 20,
       "norm_label": "page()",
       "id": "create_page_page"
     },
@@ -2483,7 +2510,7 @@
       "file_type": "code",
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L25",
-      "community": 20,
+      "community": 5,
       "norm_label": "registerformvalues",
       "id": "register_page_registerformvalues"
     },
@@ -2519,7 +2546,7 @@
       "file_type": "code",
       "source_file": "lib/db/schema/auth-schema.ts",
       "source_location": "L12",
-      "community": 20,
+      "community": 5,
       "norm_label": "usertypeenum",
       "id": "schema_auth_schema_usertypeenum"
     },
@@ -2537,7 +2564,7 @@
       "file_type": "code",
       "source_file": "lib/form/components.tsx",
       "source_location": "L4",
-      "community": 7,
+      "community": 12,
       "norm_label": "textfield()",
       "id": "form_components_textfield"
     },
@@ -2546,7 +2573,7 @@
       "file_type": "code",
       "source_file": "lib/form/components.tsx",
       "source_location": "L28",
-      "community": 7,
+      "community": 12,
       "norm_label": "togglefield()",
       "id": "form_components_togglefield"
     },
@@ -2555,7 +2582,7 @@
       "file_type": "code",
       "source_file": "app/(unprotected)/register/page.tsx",
       "source_location": "L7",
-      "community": 20,
+      "community": 5,
       "norm_label": "togglefield()",
       "id": "register_page_togglefield"
     },
@@ -2582,7 +2609,7 @@
       "file_type": "code",
       "source_file": "lib/auth/actions.ts",
       "source_location": "L15",
-      "community": 20,
+      "community": 5,
       "norm_label": "usertype",
       "id": "auth_actions_usertype"
     }
@@ -5218,6 +5245,16 @@
       "target": "therapist_actions_learnerwithuser"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/actions.ts",
+      "source_location": "L71",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_actions_ts",
+      "target": "therapist_actions_updateactivity"
+    },
+    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -5458,6 +5495,17 @@
       "confidence_score": 1.0,
       "source": "app_protected_therapist_activity_id_page_tsx",
       "target": "therapist_actions_deleteactivity"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/[id]/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_id_page_tsx",
+      "target": "therapist_actions_updateactivity"
     },
     {
       "relation": "imports_from",
@@ -6086,6 +6134,17 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstorycontainer_tsx",
+      "target": "app_protected_therapist_activity_components_socialstoryactions_tsx"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx",
       "source_location": "L1",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -6185,6 +6244,16 @@
       "confidence_score": 1.0,
       "source": "app_protected_therapist_activity_id_page_tsx",
       "target": "app_protected_therapist_activity_components_socialstorycontainer_tsx"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryActions.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstoryactions_tsx",
+      "target": "components_socialstoryactions_socialstoryactions"
     },
     {
       "relation": "contains",
@@ -6651,5 +6720,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ac4d853d127a7ef33b4751548eec20b3142f316f"
+  "built_at_commit": "4d2f870b8969d6077cbb60f2ccfd30fc434e00ee"
 }

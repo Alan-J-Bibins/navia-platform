@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useMemo } from "react";
+import { useRef, useState, useMemo, useEffect } from "react";
 import { SocialStorySchema } from "./SocialStoryGenerator";
 import { BookIcon, PencilIcon, ArrowUUpLeftIcon, ArrowUUpRightIcon, TrashIcon, ChecksIcon, ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import { ReactFlipBook } from "@vuvandinh203/react-flipbook";
@@ -75,7 +75,6 @@ export default function SocialStoryViewer({
         }
         setEditingSentenceId(null);
     };
-
 
     if (!isConfirmed)
         return (
@@ -192,7 +191,7 @@ export default function SocialStoryViewer({
 
                         {/* ── Controls with per-page undo/redo ── */}
                         <div className="flex items-center justify-between w-full">
-                            <Button onClick={decrementActivePage} disabled={activePage === 0} className="button-secondary" title="Previous">
+                            <Button onClick={decrementActivePage} disabled={activePage === 0} className="button-secondary" title="Previous" suppressHydrationWarning>
                                 <ArrowLeftIcon size={20} />
                             </Button>
                             <div className="flex gap-2 items-center">
@@ -236,13 +235,13 @@ export default function SocialStoryViewer({
                 <div className="grid grid-cols-4 w-full h-full">
                     {story.pages.map((page) => {
                         return (
-                            <div key={page.page_number} className="p-3">
+                            <div key={page.page_number} className="p-3 text-sm">
                                 <div className="border border-merino-300 rounded-2xl w-full h-30" />
                                 {page.sentences.map((sentence) => {
                                     return (
-                                        <span key={sentence.id}>
+                                        <p key={sentence.id}>
                                             {sentence.text}
-                                        </span>
+                                        </p>
                                     );
                                 })}
                             </div>

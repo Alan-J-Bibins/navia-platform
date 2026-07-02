@@ -1,7 +1,7 @@
 "use client";
 import { useMemo } from "react";
 import { SocialStorySchema } from "./SocialStoryGenerator";
-import { PencilIcon, TrashIcon, CheckCircleIcon, ListIcon, XIcon } from "@phosphor-icons/react";
+import { ListIcon } from "@phosphor-icons/react";
 import Dialog from "@/components/common/Dialog";
 import { Button } from "@base-ui/react";
 
@@ -16,18 +16,12 @@ interface Props {
     originalStory: SocialStorySchema;
     currentStory: SocialStorySchema;
     totalChangeCount: number;
-    onDiscard: () => Promise<void>;
-    onContinueEdit: () => void;
-    onPublish: (story: SocialStorySchema) => void;
 }
 
 export default function SocialStoryEditSummary({
     originalStory,
     currentStory,
     totalChangeCount,
-    onDiscard,
-    onContinueEdit,
-    onPublish,
 }: Props) {
     // Compute list of changes
     const changes = useMemo(() => {
@@ -55,12 +49,9 @@ export default function SocialStoryEditSummary({
         <div className="flex flex-col gap-3 p-4 border border-merino-300 bg-merino-100 rounded-2xl">
             {/* Header with total changes */}
             <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    <PencilIcon size={20} className="text-everglade-600" />
-                    <h4 className="text-sm uppercase font-medium tracking-wide text-everglade-600">
-                        Edit Summary
-                    </h4>
-                </div>
+                <h4 className="title">
+                    Edit Summary
+                </h4>
                 <span className="text-sm text-mineshaft-600">
                     {totalChangeCount} change{totalChangeCount !== 1 ? "s" : ""} made
                 </span>
@@ -68,8 +59,11 @@ export default function SocialStoryEditSummary({
 
             <Dialog
                 trigger={
-                    <Button>
-                        <ListIcon size={16} />
+                    <Button
+                        disabled={totalChangeCount === 0}
+                        className="button-primary flex items-center gap-1 justify-center"
+                    >
+                        <ListIcon size={20} />
                         View all changes
                     </Button>
                 }
@@ -106,21 +100,6 @@ export default function SocialStoryEditSummary({
                 </div>
             </Dialog>
 
-            {/* Action buttons */}
-            <div className="flex gap-2 pt-2 border-t border-merino-200">
-                <Button type="submit" onClick={onDiscard} className="button-secondary flex items-center gap-2">
-                    <TrashIcon size={18} />
-                    Discard Story
-                </Button>
-                <button onClick={onContinueEdit} className="button-secondary flex items-center gap-2">
-                    <PencilIcon size={18} />
-                    Continue Editing
-                </button>
-                <button onClick={onPublish} className="button-primary flex items-center gap-2 ml-auto">
-                    <CheckCircleIcon size={18} />
-                    Publish Story
-                </button>
-            </div>
         </div>
     );
 }
