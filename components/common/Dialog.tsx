@@ -3,11 +3,23 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { XIcon } from '@phosphor-icons/react';
 import { cloneElement, isValidElement, ReactElement, ReactNode } from 'react';
 
-export default function Dialog({ title, trigger, description, children }: { title: string, trigger: ReactNode, description?: string, children: ReactNode }) {
+export default function Dialog({ title,
+    trigger,
+    description,
+    children,
+    disabled = false
+}: {
+    title: string,
+    trigger: ReactNode,
+    description?: string,
+    children: ReactNode,
+    disabled?: boolean
+}) {
 
     return (
         <DialogPrimitive.Root>
             <DialogPrimitive.Trigger
+                disabled={disabled}
                 render={(props) => {
                     if (isValidElement(trigger)) {
                         return cloneElement(trigger as ReactElement, props);

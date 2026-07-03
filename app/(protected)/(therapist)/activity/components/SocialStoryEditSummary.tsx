@@ -57,10 +57,11 @@ export default function SocialStoryEditSummary({
                 </span>
             </div>
 
+
             <Dialog
+                disabled={totalChangeCount === 0}
                 trigger={
                     <Button
-                        disabled={totalChangeCount === 0}
                         className="button-primary flex items-center gap-1 justify-center"
                     >
                         <ListIcon size={20} />
