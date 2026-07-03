@@ -3,14 +3,13 @@ import { useState } from "react";
 import { useAppForm } from "@/lib/form";
 import { LearnerWithUser, createActivity } from "../../actions";
 import { Button } from "@base-ui/react";
-import { SparkleIcon, CircleNotchIcon, CheckCircleIcon } from "@phosphor-icons/react";
-import Link from "next/link";
+import { SparkleIcon, CircleNotchIcon } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 
 export interface SentenceItem {
     id: number;
     text: string;
-    type: "Descriptive" | "Perspective" | "Affirming" | "Coaching";
+    type: "Descriptive" | "Coaching";
 }
 
 export interface StoryPage {
@@ -28,7 +27,6 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
     const [isLoading, setIsLoading] = useState(false);
     const [statusMessage, setStatusMessage] = useState("");
     const [error, setError] = useState<string | null>(null);
-    const [createdActivityId, setCreatedActivityId] = useState<string | null>(null);
     const router = useRouter();
 
     const form = useAppForm({
@@ -40,7 +38,6 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
 
             setIsLoading(true);
             setStatusMessage("Connecting to generation engine...");
-            setCreatedActivityId(null);
             setError(null);
 
             try {
@@ -138,11 +135,10 @@ export default function SocialStoryGenerator({ learnerData }: { learnerData: Lea
                 if (generatedStory) {
                     setStatusMessage("Saving story to database...");
                     const activity = await createActivity(generatedStory.title, generatedStory);
-                    setCreatedActivityId(activity.id);
                     router.push(`/activity/${activity.id}`);
                 }
-            } catch (err: any) {
-                setError(err.message || "Network request failure encountered.");
+            } catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "Network request failure encountered.");
             } finally {
                 setIsLoading(false);
                 setStatusMessage("");
