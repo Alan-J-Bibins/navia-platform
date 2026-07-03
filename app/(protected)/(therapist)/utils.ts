@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import nlp from 'compromise';
 
 export function analyzePageReadability(text: string) {

@@ -1,7 +1,10 @@
-"use server";
-import { register } from "@/lib/auth/actions";
-import { db } from "@/lib/db";
-import { learner, verbalAbility as verbalAbilityEnum } from "@/lib/db/schema/schema";
+'use server';
+import { register } from '@/lib/auth/actions';
+import { db } from '@/lib/db';
+import {
+    learner,
+    verbalAbility as verbalAbilityEnum,
+} from '@/lib/db/schema/schema';
 
 type VerbalAbilityEnum = (typeof verbalAbilityEnum.enumValues)[number];
 
@@ -30,7 +33,6 @@ export const registerLearner = async ({
     functionalWordRange: '0' | '1-20' | '21-100' | '100+';
     verbalAbility?: VerbalAbilityEnum | null;
 }) => {
-
     const createdUser = await register({
         email,
         name,

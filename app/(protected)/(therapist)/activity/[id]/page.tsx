@@ -1,32 +1,32 @@
-import { deleteActivity, fetchActivity, updateActivity } from "../../actions";
-import { SocialStorySchema } from "../components/SocialStoryGenerator";
-import SocialStoryContainer from "../components/SocialStoryContainer";
-import Link from "next/link";
-import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
-import { redirect } from "next/navigation";
+import { deleteActivity, fetchActivity, updateActivity } from '../../actions';
+import { SocialStorySchema } from '../components/SocialStoryGenerator';
+import SocialStoryContainer from '../components/SocialStoryContainer';
+import Link from 'next/link';
+import { ArrowLeftIcon } from '@phosphor-icons/react/dist/ssr';
+import { redirect } from 'next/navigation';
 
 export default async function Page({
     params,
 }: {
-    params: Promise<{ id: string }>
+    params: Promise<{ id: string }>;
 }) {
-    const { id } = await params
+    const { id } = await params;
     const activity = await fetchActivity(id);
     const story = activity?.content as SocialStorySchema;
 
     const discardAction = async () => {
-        "use server";
-        console.log("BUTTON CALLED");
+        'use server';
+        console.log('BUTTON CALLED');
         await deleteActivity(id);
         redirect('/activity');
     };
 
     const publishAction = async (story: SocialStorySchema) => {
-        "use server";
-        console.log("PUBLISHING");
+        'use server';
+        console.log('PUBLISHING');
         await updateActivity(id, story);
         redirect('/activity');
-    }
+    };
 
     return (
         <div className="grid grid-cols-[max-content_1fr_1fr_max-content] grid-rows-[max-content_1fr] gap-3 h-full w-full">
@@ -36,7 +36,9 @@ export default async function Page({
                     Back
                 </button>
             </Link>
-            <h1 className="text-4xl text-center font-medium col-span-2 text-merino-500">{story.title}</h1>
+            <h1 className="text-4xl text-center font-medium col-span-2 text-merino-500">
+                {story.title}
+            </h1>
             <div />
             {activity && activity.type === 'social_story' && (
                 <SocialStoryContainer

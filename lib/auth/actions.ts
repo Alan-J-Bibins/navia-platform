@@ -52,11 +52,11 @@ export const getUser = async ({ id }: { id: string }) => {
             id: id,
         },
         headers: await headers(),
-    })
-}
+    });
+};
 
 export const getSession = async () => {
     return await auth.api.getSession({
         headers: await headers(),
     });
-}
+};

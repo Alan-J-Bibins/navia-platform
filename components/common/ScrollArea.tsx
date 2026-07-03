@@ -1,5 +1,5 @@
-import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react";
-import { ReactNode } from "react";
+import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react';
+import { ReactNode } from 'react';
 
 export default function ScrollArea({ children }: { children: ReactNode }) {
     return (
@@ -13,7 +13,5 @@ export default function ScrollArea({ children }: { children: ReactNode }) {
                 <ScrollAreaPrimitive.Thumb className="w-full bg-neutral-950" />
             </ScrollAreaPrimitive.Scrollbar>
         </ScrollAreaPrimitive.Root>
-
-    )
+    );
 }
-

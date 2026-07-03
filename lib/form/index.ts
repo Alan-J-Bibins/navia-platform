@@ -11,7 +11,7 @@ export const { useAppForm, withForm, withFieldGroup } = createFormHook({
     formContext,
     fieldComponents: {
         AppInput, // Registered field-level UI
-        AppSelect
+        AppSelect,
     },
     formComponents: {},
 });

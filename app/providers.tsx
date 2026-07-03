@@ -21,7 +21,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             <Drawer.Provider>
                 <div className="relative w-full min-h-screen overflow-hidden bg-black select-none">
                     <Drawer.IndentBackground className="absolute inset-0 bg-everglade-500" />
-                    <Drawer.Indent 
+                    <Drawer.Indent
                         className="relative min-h-screen w-full bg-pampas-50 transition-all px-6
                         duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] origin-top will-change-transform 
                         data-active:scale-[calc(0.98+(0.02*var(--drawer-swipe-progress)))] 
@@ -30,7 +30,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
                     >
                         {children}
                     </Drawer.Indent>
-                    
                 </div>
             </Drawer.Provider>
         </QueryClientProvider>

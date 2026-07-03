@@ -11,23 +11,28 @@ import z from 'zod';
 const loginFormSchema = z.object({
     email: z.email(),
     password: z.string(),
-})
+});
 
 export default function Page() {
     const router = useRouter();
     const mutation = useMutation({
-        mutationFn: async ({ email, password }: { email: string; password: string }) => {
+        mutationFn: async ({
+            email,
+            password,
+        }: {
+            email: string;
+            password: string;
+        }) => {
             await signIn({ email, password });
         },
         onSuccess: () => {
             toast.success('Signed in successfully');
-            router.push('/activity')
+            router.push('/activity');
         },
         onError: (error) => {
             toast.error(String(error));
         },
     });
-
 
     const form = useAppForm({
         defaultValues: {
@@ -35,7 +40,7 @@ export default function Page() {
             password: '',
         },
         validators: {
-            onSubmit: loginFormSchema
+            onSubmit: loginFormSchema,
         },
         onSubmit: async ({ value }) => {
             mutation.mutate({ email: value.email, password: value.password });
@@ -57,7 +62,7 @@ export default function Page() {
                         <field.AppInput
                             label="Email Address"
                             type="email"
-                            placeholder='Enter email address...'
+                            placeholder="Enter email address..."
                             required
                         />
                     )}
@@ -67,7 +72,7 @@ export default function Page() {
                         <field.AppInput
                             label="Password"
                             type="password"
-                            placeholder='Enter password...'
+                            placeholder="Enter password..."
                             required
                         />
                     )}
@@ -83,7 +88,12 @@ export default function Page() {
                 </form.AppForm>
                 <span className="text-athensgray-600 text-center">
                     Don&apos;t have an account?&nbsp;
-                    <Link href="/register" className='font-bold hover:underline'>Create account</Link>
+                    <Link
+                        href="/register"
+                        className="font-bold hover:underline"
+                    >
+                        Create account
+                    </Link>
                 </span>
             </form>
         </main>

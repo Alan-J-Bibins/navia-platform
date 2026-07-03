@@ -1,11 +1,11 @@
-"use client";
-import { useReducer, useCallback, useState } from "react";
-import { SocialStorySchema, StoryPage } from "./SocialStoryGenerator";
-import SocialStoryViewer from "./SocialStoryViewer";
-import PageReadabilityEvaluator from "./PageReadabilityEvaluator";
-import SocialStoryEvaluator from "./SocialStoryEvaluator";
-import SocialStoryEditSummary from "./SocialStoryEditSummary";
-import SocialStoryActions from "./SocialStoryActions";
+'use client';
+import { useReducer, useCallback, useState } from 'react';
+import { SocialStorySchema, StoryPage } from './SocialStoryGenerator';
+import SocialStoryViewer from './SocialStoryViewer';
+import PageReadabilityEvaluator from './PageReadabilityEvaluator';
+import SocialStoryEvaluator from './SocialStoryEvaluator';
+import SocialStoryEditSummary from './SocialStoryEditSummary';
+import SocialStoryActions from './SocialStoryActions';
 
 // ── Per-page Undo/Redo state ──────────────────────────────────────
 interface PageHistory {
@@ -18,45 +18,60 @@ interface StoryHistoryState {
 }
 
 type StoryHistoryAction =
-    | { type: "EDIT"; pageIndex: number; sentenceId: number; newText: string }
-    | { type: "UNDO"; pageIndex: number }
-    | { type: "REDO"; pageIndex: number }
-    | { type: "CLEAR_ALL" };
+    | { type: 'EDIT'; pageIndex: number; sentenceId: number; newText: string }
+    | { type: 'UNDO'; pageIndex: number }
+    | { type: 'REDO'; pageIndex: number }
+    | { type: 'CLEAR_ALL' };
 
 function storyHistoryReducer(
     state: StoryHistoryState,
     action: StoryHistoryAction,
 ): StoryHistoryState {
     switch (action.type) {
-        case "EDIT": {
+        case 'EDIT': {
             const pageHistory = state.pages[action.pageIndex];
             const currentState = pageHistory.states[pageHistory.index];
             const nextState = structuredClone(currentState) as StoryPage;
-            const sentence = nextState.sentences.find((s) => s.id === action.sentenceId);
+            const sentence = nextState.sentences.find(
+                (s) => s.id === action.sentenceId,
+            );
             if (sentence) {
                 sentence.text = action.newText;
             }
-            const truncated = pageHistory.states.slice(0, pageHistory.index + 1);
+            const truncated = pageHistory.states.slice(
+                0,
+                pageHistory.index + 1,
+            );
             truncated.push(nextState);
             const newPages = [...state.pages];
-            newPages[action.pageIndex] = { states: truncated, index: truncated.length - 1 };
+            newPages[action.pageIndex] = {
+                states: truncated,
+                index: truncated.length - 1,
+            };
             return { pages: newPages };
         }
-        case "UNDO": {
+        case 'UNDO': {
             const pageHistory = state.pages[action.pageIndex];
             if (pageHistory.index <= 0) return state;
             const newPages = [...state.pages];
-            newPages[action.pageIndex] = { ...pageHistory, index: pageHistory.index - 1 };
+            newPages[action.pageIndex] = {
+                ...pageHistory,
+                index: pageHistory.index - 1,
+            };
             return { pages: newPages };
         }
-        case "REDO": {
+        case 'REDO': {
             const pageHistory = state.pages[action.pageIndex];
-            if (pageHistory.index >= pageHistory.states.length - 1) return state;
+            if (pageHistory.index >= pageHistory.states.length - 1)
+                return state;
             const newPages = [...state.pages];
-            newPages[action.pageIndex] = { ...pageHistory, index: pageHistory.index + 1 };
+            newPages[action.pageIndex] = {
+                ...pageHistory,
+                index: pageHistory.index + 1,
+            };
             return { pages: newPages };
         }
-        case "CLEAR_ALL": {
+        case 'CLEAR_ALL': {
             const newPages = state.pages.map((ph) => ({
                 states: [ph.states[0]],
                 index: 0,
@@ -71,9 +86,9 @@ function storyHistoryReducer(
 export default function SocialStoryContainer({
     story,
     discardAction,
-    publishAction
+    publishAction,
 }: {
-    story: SocialStorySchema,
+    story: SocialStorySchema;
     discardAction: () => Promise<void>;
     publishAction: (story: SocialStorySchema) => Promise<void>;
 }) {
@@ -99,26 +114,30 @@ export default function SocialStoryContainer({
 
     const currentPageHistory = state.pages[activePage];
     const canUndo = currentPageHistory.index > 0;
-    const canRedo = currentPageHistory.index < currentPageHistory.states.length - 1;
+    const canRedo =
+        currentPageHistory.index < currentPageHistory.states.length - 1;
     const hasHistory = canUndo || canRedo;
 
     const totalChangeCount = state.pages.reduce((sum, ph) => sum + ph.index, 0);
     const pageChangeCounts = state.pages.map((ph) => ph.index);
 
-    const handleEdit = useCallback((pageIndex: number, sentenceId: number, newText: string) => {
-        dispatch({ type: "EDIT", pageIndex, sentenceId, newText });
-    }, []);
+    const handleEdit = useCallback(
+        (pageIndex: number, sentenceId: number, newText: string) => {
+            dispatch({ type: 'EDIT', pageIndex, sentenceId, newText });
+        },
+        [],
+    );
 
     const handleUndo = useCallback((pageIndex: number) => {
-        dispatch({ type: "UNDO", pageIndex });
+        dispatch({ type: 'UNDO', pageIndex });
     }, []);
 
     const handleRedo = useCallback((pageIndex: number) => {
-        dispatch({ type: "REDO", pageIndex });
+        dispatch({ type: 'REDO', pageIndex });
     }, []);
 
     const handleClearAll = useCallback(() => {
-        dispatch({ type: "CLEAR_ALL" });
+        dispatch({ type: 'CLEAR_ALL' });
     }, []);
 
     const handleContinueEdit = useCallback(() => {
@@ -160,7 +179,9 @@ export default function SocialStoryContainer({
                     />
                 </div>
             ) : (
-                <PageReadabilityEvaluator page={currentStory.pages[activePage]} />
+                <PageReadabilityEvaluator
+                    page={currentStory.pages[activePage]}
+                />
             )}
         </>
     );

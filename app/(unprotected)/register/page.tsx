@@ -8,25 +8,23 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import z from 'zod';
 
-const USER_ROLES = ["therapist", "learner"] as const;
+const USER_ROLES = ['therapist', 'learner'] as const;
 
-const registerFormSchema = z.object({
-    email: z.email("Invalid email address"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
-    confirmPassword: z.string(),
-    name: z.string().min(1, "Name is required"),
-    type: z.enum(USER_ROLES),
-}).refine(
-    (data) => data.password === data.confirmPassword,
-    {
-        message: "Passwords do not match",
-        path: ["confirmPassword"],
-    }
-);
+const registerFormSchema = z
+    .object({
+        email: z.email('Invalid email address'),
+        password: z.string().min(8, 'Password must be at least 8 characters'),
+        confirmPassword: z.string(),
+        name: z.string().min(1, 'Name is required'),
+        type: z.enum(USER_ROLES),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+        message: 'Passwords do not match',
+        path: ['confirmPassword'],
+    });
 
 export default function Page() {
-    const [userType, setUserType] =
-        useState<UserRole>('learner');
+    const [userType, setUserType] = useState<UserRole>('learner');
 
     const router = useRouter();
 
@@ -35,12 +33,12 @@ export default function Page() {
             email,
             password,
             name,
-            type
+            type,
         }: {
-            email: string,
-            password: string,
-            name: string,
-            type: UserRole
+            email: string;
+            password: string;
+            name: string;
+            type: UserRole;
         }) => {
             await register({
                 email: email,
@@ -67,10 +65,15 @@ export default function Page() {
             type: 'learner' as UserRole,
         },
         validators: {
-            onSubmit: registerFormSchema
+            onSubmit: registerFormSchema,
         },
         onSubmit: async ({ value }) => {
-            mutation.mutate({ email: value.email, password: value.password, name: value.name, type: value.type });
+            mutation.mutate({
+                email: value.email,
+                password: value.password,
+                name: value.name,
+                type: value.type,
+            });
         },
     });
 

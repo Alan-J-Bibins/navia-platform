@@ -1,28 +1,29 @@
-"use client";
+'use client';
 import { Button, ScrollArea } from '@base-ui/react';
 import Dialog from '@/components/common/Dialog';
 import { InfoIcon } from '@phosphor-icons/react';
 import Markdown from 'react-markdown';
 
 export default function EvaluationCriteriaDialog() {
-
     return (
         <Dialog
             title="Evaluation Criteria"
             description="How do we evaluate a Social Story?"
             trigger={
-                <Button className="flex items-center gap-1 text-sm border-b border-b-transparent text-mineshaft-700
+                <Button
+                    className="flex items-center gap-1 text-sm border-b border-b-transparent text-mineshaft-700
             transition-all hover:border-b-mineshaft-700"
                 >
                     <InfoIcon />
                     Evaluation Criteria
                 </Button>
-            }>
-            <div className='h-96 w-full'>
+            }
+        >
+            <div className="h-96 w-full">
                 <CriteriaText />
             </div>
-        </Dialog >
-    )
+        </Dialog>
+    );
 }
 
 function CriteriaText() {

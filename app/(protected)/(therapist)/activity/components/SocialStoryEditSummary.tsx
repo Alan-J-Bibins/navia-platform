@@ -1,9 +1,9 @@
-"use client";
-import { useMemo } from "react";
-import { SocialStorySchema } from "./SocialStoryGenerator";
-import { ListIcon } from "@phosphor-icons/react";
-import Dialog from "@/components/common/Dialog";
-import { Button } from "@base-ui/react";
+'use client';
+import { useMemo } from 'react';
+import { SocialStorySchema } from './SocialStoryGenerator';
+import { ListIcon } from '@phosphor-icons/react';
+import Dialog from '@/components/common/Dialog';
+import { Button } from '@base-ui/react';
 
 interface Change {
     pageIndex: number;
@@ -49,21 +49,17 @@ export default function SocialStoryEditSummary({
         <div className="flex flex-col gap-3 p-4 border border-merino-300 bg-merino-100 rounded-2xl">
             {/* Header with total changes */}
             <div className="flex items-center justify-between">
-                <h4 className="title">
-                    Edit Summary
-                </h4>
+                <h4 className="title">Edit Summary</h4>
                 <span className="text-sm text-mineshaft-600">
-                    {totalChangeCount} change{totalChangeCount !== 1 ? "s" : ""} made
+                    {totalChangeCount} change{totalChangeCount !== 1 ? 's' : ''}{' '}
+                    made
                 </span>
             </div>
-
 
             <Dialog
                 disabled={totalChangeCount === 0}
                 trigger={
-                    <Button
-                        className="button-primary flex items-center gap-1 justify-center"
-                    >
+                    <Button className="button-primary flex items-center gap-1 justify-center">
                         <ListIcon size={20} />
                         View all changes
                     </Button>
@@ -84,13 +80,17 @@ export default function SocialStoryEditSummary({
                             </div>
                             <div className="flex flex-col gap-1">
                                 <div className="flex items-start gap-2">
-                                    <span className="text-xs text-red-600 font-medium mt-0.5">−</span>
+                                    <span className="text-xs text-red-600 font-medium mt-0.5">
+                                        −
+                                    </span>
                                     <p className="text-sm text-mineshaft-600 line-through opacity-70">
                                         {change.originalText}
                                     </p>
                                 </div>
                                 <div className="flex items-start gap-2">
-                                    <span className="text-xs text-green-600 font-medium mt-0.5">+</span>
+                                    <span className="text-xs text-green-600 font-medium mt-0.5">
+                                        +
+                                    </span>
                                     <p className="text-sm text-mineshaft-800">
                                         {change.editedText}
                                     </p>
@@ -100,7 +100,6 @@ export default function SocialStoryEditSummary({
                     ))}
                 </div>
             </Dialog>
-
         </div>
     );
 }

@@ -1,9 +1,18 @@
-"use client";
-import { useRef, useState, useMemo, useEffect } from "react";
-import { SocialStorySchema } from "./SocialStoryGenerator";
-import { BookIcon, PencilIcon, ArrowUUpLeftIcon, ArrowUUpRightIcon, TrashIcon, ChecksIcon, ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
-import { ReactFlipBook } from "@vuvandinh203/react-flipbook";
-import { Button } from "@base-ui/react";
+'use client';
+import { useRef, useState, useMemo, useEffect } from 'react';
+import { SocialStorySchema } from './SocialStoryGenerator';
+import {
+    BookIcon,
+    PencilIcon,
+    ArrowUUpLeftIcon,
+    ArrowUUpRightIcon,
+    TrashIcon,
+    ChecksIcon,
+    ArrowLeftIcon,
+    ArrowRightIcon,
+} from '@phosphor-icons/react';
+import { ReactFlipBook } from '@vuvandinh203/react-flipbook';
+import { Button } from '@base-ui/react';
 
 interface Props {
     story: SocialStorySchema;
@@ -24,9 +33,15 @@ interface Props {
 }
 
 // Helper: check if a page has any changes
-function hasPageChanges(currentPage: { sentences: { text: string }[] }, originalPage: { sentences: { text: string }[] }): boolean {
-    if (currentPage.sentences.length !== originalPage.sentences.length) return true;
-    return currentPage.sentences.some((s, i) => s.text !== originalPage.sentences[i].text);
+function hasPageChanges(
+    currentPage: { sentences: { text: string }[] },
+    originalPage: { sentences: { text: string }[] },
+): boolean {
+    if (currentPage.sentences.length !== originalPage.sentences.length)
+        return true;
+    return currentPage.sentences.some(
+        (s, i) => s.text !== originalPage.sentences[i].text,
+    );
 }
 
 export default function SocialStoryViewer({
@@ -44,15 +59,19 @@ export default function SocialStoryViewer({
     totalChangeCount,
     pageChangeCounts,
     isConfirmed,
-    setIsConfirmed
+    setIsConfirmed,
 }: Props) {
-    const [editingSentenceId, setEditingSentenceId] = useState<number | null>(null);
+    const [editingSentenceId, setEditingSentenceId] = useState<number | null>(
+        null,
+    );
     const flipBookRef = useRef(null);
     const totalPages = story.pages.length;
 
     // Derive per-page change status (no extra state)
     const pageChanges = useMemo(() => {
-        return story.pages.map((page, i) => hasPageChanges(page, originalStory.pages[i]));
+        return story.pages.map((page, i) =>
+            hasPageChanges(page, originalStory.pages[i]),
+        );
     }, [story, originalStory]);
 
     const goToPage = (pageIndex: number) => {
@@ -67,9 +86,15 @@ export default function SocialStoryViewer({
         goToPage((activePage - 1 + totalPages) % totalPages);
     };
 
-    const handleSentenceSubmit = (pageIndex: number, sentenceId: number, newText: string) => {
+    const handleSentenceSubmit = (
+        pageIndex: number,
+        sentenceId: number,
+        newText: string,
+    ) => {
         const page = story.pages[pageIndex];
-        const originalSentence = page.sentences.find((s) => s.id === sentenceId);
+        const originalSentence = page.sentences.find(
+            (s) => s.id === sentenceId,
+        );
         if (originalSentence && newText !== originalSentence.text) {
             onEdit(pageIndex, sentenceId, newText);
         }
@@ -84,7 +109,9 @@ export default function SocialStoryViewer({
                     <div className="text-everglade-600 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1">
                             <BookIcon size={20} />
-                            <h4 className="text-sm uppercase font-medium tracking-wide">Pages</h4>
+                            <h4 className="text-sm uppercase font-medium tracking-wide">
+                                Pages
+                            </h4>
                         </div>
                         {totalChangeCount > 0 && (
                             <div className="flex items-center gap-2">
@@ -96,7 +123,10 @@ export default function SocialStoryViewer({
                                     className="p-1 hover:bg-merino-200 rounded-full transition-all"
                                     title="Clear all changes"
                                 >
-                                    <TrashIcon size={16} className="text-gin-600" />
+                                    <TrashIcon
+                                        size={16}
+                                        className="text-gin-600"
+                                    />
                                 </button>
                             </div>
                         )}
@@ -107,11 +137,15 @@ export default function SocialStoryViewer({
                                 key={index}
                                 onClick={() => goToPage(index)}
                                 className={`px-3 py-1.5 rounded-2xl border text-sm font-medium transition-colors text-nowrap flex items-center justify-between gap-2
-                                ${activePage === index ? "bg-gin-300 text-gin-800 border-gin-500" : "text-everglade-800 hover:bg-merino-200 border-merino-300"}`}
+                                ${activePage === index ? 'bg-gin-300 text-gin-800 border-gin-500' : 'text-everglade-800 hover:bg-merino-200 border-merino-300'}`}
                             >
                                 <span>
                                     Page {index + 1}
-                                    {pageChanges[index] && <span className="ml-1 text-gin-600 font-bold">*</span>}
+                                    {pageChanges[index] && (
+                                        <span className="ml-1 text-gin-600 font-bold">
+                                            *
+                                        </span>
+                                    )}
                                 </span>
                                 {pageChangeCounts[index] > 0 && (
                                     <span className="w-5 h-5 rounded-full bg-gin-300 flex items-center justify-center text-xs font-medium text-gin-800">
@@ -149,35 +183,70 @@ export default function SocialStoryViewer({
                                     <div className="h-72 border border-merino-300 rounded-2xl" />
                                     <div>
                                         {page.sentences.map((sentence) => {
-                                            const isEditing = editingSentenceId === sentence.id;
+                                            const isEditing =
+                                                editingSentenceId ===
+                                                sentence.id;
 
                                             return (
-                                                <div key={sentence.id} className="flex items-center gap-2 group/sentence">
+                                                <div
+                                                    key={sentence.id}
+                                                    className="flex items-center gap-2 group/sentence"
+                                                >
                                                     {isEditing ? (
                                                         <input
                                                             type="text"
-                                                            defaultValue={sentence.text}
+                                                            defaultValue={
+                                                                sentence.text
+                                                            }
                                                             autoFocus
                                                             className="px-2 py-1 border border-merino-300 rounded text-sm flex-1"
                                                             onKeyDown={(e) => {
-                                                                if (e.key === "Enter") {
-                                                                    handleSentenceSubmit(pageIndex, sentence.id, e.currentTarget.value);
-                                                                } else if (e.key === "Escape") {
-                                                                    setEditingSentenceId(null);
+                                                                if (
+                                                                    e.key ===
+                                                                    'Enter'
+                                                                ) {
+                                                                    handleSentenceSubmit(
+                                                                        pageIndex,
+                                                                        sentence.id,
+                                                                        e
+                                                                            .currentTarget
+                                                                            .value,
+                                                                    );
+                                                                } else if (
+                                                                    e.key ===
+                                                                    'Escape'
+                                                                ) {
+                                                                    setEditingSentenceId(
+                                                                        null,
+                                                                    );
                                                                 }
                                                             }}
                                                             onBlur={(e) => {
-                                                                handleSentenceSubmit(pageIndex, sentence.id, e.currentTarget.value);
+                                                                handleSentenceSubmit(
+                                                                    pageIndex,
+                                                                    sentence.id,
+                                                                    e
+                                                                        .currentTarget
+                                                                        .value,
+                                                                );
                                                             }}
                                                         />
                                                     ) : (
                                                         <>
-                                                            <p className="flex-1">{sentence.text}</p>
+                                                            <p className="flex-1">
+                                                                {sentence.text}
+                                                            </p>
                                                             <button
-                                                                onClick={() => setEditingSentenceId(sentence.id)}
+                                                                onClick={() =>
+                                                                    setEditingSentenceId(
+                                                                        sentence.id,
+                                                                    )
+                                                                }
                                                                 className="opacity-0 group-hover/sentence:opacity-100 transition-all p-1 hover:bg-merino-200 rounded-full"
                                                             >
-                                                                <PencilIcon size={16} />
+                                                                <PencilIcon
+                                                                    size={16}
+                                                                />
                                                             </button>
                                                         </>
                                                     )}
@@ -191,23 +260,43 @@ export default function SocialStoryViewer({
 
                         {/* ── Controls with per-page undo/redo ── */}
                         <div className="flex items-center justify-between w-full">
-                            <Button onClick={decrementActivePage} disabled={activePage === 0} className="button-secondary" title="Previous" suppressHydrationWarning>
+                            <Button
+                                onClick={decrementActivePage}
+                                disabled={activePage === 0}
+                                className="button-secondary"
+                                title="Previous"
+                                suppressHydrationWarning
+                            >
                                 <ArrowLeftIcon size={20} />
                             </Button>
                             <div className="flex gap-2 items-center">
                                 {hasHistory && (
                                     <>
-                                        <Button onClick={() => onUndo(activePage)} disabled={!canUndo} className="button-secondary" title="Undo">
+                                        <Button
+                                            onClick={() => onUndo(activePage)}
+                                            disabled={!canUndo}
+                                            className="button-secondary"
+                                            title="Undo"
+                                        >
                                             <ArrowUUpLeftIcon size={18} />
                                         </Button>
-                                        <Button onClick={() => onRedo(activePage)} disabled={!canRedo} className="button-secondary" title="Redo">
+                                        <Button
+                                            onClick={() => onRedo(activePage)}
+                                            disabled={!canRedo}
+                                            className="button-secondary"
+                                            title="Redo"
+                                        >
                                             <ArrowUUpRightIcon size={18} />
                                         </Button>
                                     </>
                                 )}
                             </div>
                             {activePage < story.pages.length - 1 ? (
-                                <Button onClick={incrementActivePage} className="button-secondary" title="Next">
+                                <Button
+                                    onClick={incrementActivePage}
+                                    className="button-secondary"
+                                    title="Next"
+                                >
                                     <ArrowRightIcon size={20} />
                                 </Button>
                             ) : (
@@ -216,8 +305,10 @@ export default function SocialStoryViewer({
                                     className="button-primary flex items-center delay-75 hover:gap-1 gap-0 group/button"
                                 >
                                     <ChecksIcon size={20} />
-                                    <span className="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out
-                                    group-hover/button:max-w-40 text-sm">
+                                    <span
+                                        className="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out
+                                    group-hover/button:max-w-40 text-sm"
+                                    >
                                         Confirm
                                     </span>
                                 </Button>
@@ -239,9 +330,7 @@ export default function SocialStoryViewer({
                                 <div className="border border-merino-300 rounded-2xl w-full h-30" />
                                 {page.sentences.map((sentence) => {
                                     return (
-                                        <p key={sentence.id}>
-                                            {sentence.text}
-                                        </p>
+                                        <p key={sentence.id}>{sentence.text}</p>
                                     );
                                 })}
                             </div>

@@ -22,9 +22,13 @@ export default function RootLayout({
             <body className="min-h-full flex flex-col">
                 <div className="flex-1 flex flex-col root gap-6 overflow-hidden">
                     <Providers>
-                        <div className='flex items-center justify-between py-6'>
-                            <h1 className='uppercase text-everglade-600 font-medium text-2xl tracking-wider'>Social Story Demo</h1>
-                            <h2 className='text-everglade-600 text-5xl font-bold'>NAVIA</h2>
+                        <div className="flex items-center justify-between py-6">
+                            <h1 className="uppercase text-everglade-600 font-medium text-2xl tracking-wider">
+                                Social Story Demo
+                            </h1>
+                            <h2 className="text-everglade-600 text-5xl font-bold">
+                                NAVIA
+                            </h2>
                         </div>
                         {children}
                     </Providers>

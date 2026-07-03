@@ -12,7 +12,7 @@ export const auth = betterAuth({
         admin({
             ac: ac,
             roles: roles,
-            adminRoles: ['therapist']
+            adminRoles: ['therapist'],
         }),
         nextCookies(),
     ],

@@ -11,7 +11,10 @@ export function AppInput({
 
     return (
         <div className="flex flex-col gap-1 w-full">
-            <label htmlFor={field.name} className="uppercase tracking-wide font-medium text-sm text-everglade-700">
+            <label
+                htmlFor={field.name}
+                className="uppercase tracking-wide font-medium text-sm text-everglade-700"
+            >
                 {label}
             </label>
             <input
@@ -24,12 +27,18 @@ export function AppInput({
             />
             {field.state.meta.errors.length > 0 && (
                 <span className="text-xs text-red-500 w-full">
-                    {field.state.meta.errors.map((error) => {
-                        if (typeof error === 'object' && error !== null && 'message' in error) {
-                            return (error as { message: string }).message;
-                        }
-                        return String(error);
-                    }).join(', ')}
+                    {field.state.meta.errors
+                        .map((error) => {
+                            if (
+                                typeof error === 'object' &&
+                                error !== null &&
+                                'message' in error
+                            ) {
+                                return (error as { message: string }).message;
+                            }
+                            return String(error);
+                        })
+                        .join(', ')}
                 </span>
             )}
         </div>
@@ -42,7 +51,7 @@ export function AppSelect({
     ...props
 }: Omit<ComponentPropsWithoutRef<typeof Select.Root>, 'children'> & {
     label: string;
-    options: { label: string; value: string }[]
+    options: { label: string; value: string }[];
 }) {
     const field = useFieldContext<string | null>(); // Support initial null states if necessary
 
@@ -71,11 +80,13 @@ export function AppSelect({
                         alignItemWithTrigger={false}
                         className="w-[var(--anchor-width)] "
                     >
-                        <Select.Popup className="bg-merino-100 border border-merino-300 rounded-2xl shadow-lg p-1 z-50
+                        <Select.Popup
+                            className="bg-merino-100 border border-merino-300 rounded-2xl shadow-lg p-1 z-50
                         data-starting-style:scale-y-75 data-starting-style:opacity-0 data-starting-style:-translate-y-2
                         data-ending-style:scale-y-75 data-ending-style:opacity-0 scale-100 origin-top
                         transition-all ease-out
-                        ">
+                        "
+                        >
                             <Select.List>
                                 {options.map((option) => (
                                     <Select.Item
@@ -84,7 +95,9 @@ export function AppSelect({
                                         className="flex items-center gap-2 px-3 py-2 text-sm rounded-xl cursor-pointer transition-all
                                         hover:bg-merino-50 focus:bg-merino-50 outline-none select-none"
                                     >
-                                        <Select.ItemText>{option.label}</Select.ItemText>
+                                        <Select.ItemText>
+                                            {option.label}
+                                        </Select.ItemText>
                                     </Select.Item>
                                 ))}
                             </Select.List>
@@ -95,12 +108,18 @@ export function AppSelect({
 
             {field.state.meta.errors.length > 0 && (
                 <span className="text-xs text-red-500 w-full">
-                    {field.state.meta.errors.map((error) => {
-                        if (typeof error === 'object' && error !== null && 'message' in error) {
-                            return (error as { message: string }).message;
-                        }
-                        return String(error);
-                    }).join(', ')}
+                    {field.state.meta.errors
+                        .map((error) => {
+                            if (
+                                typeof error === 'object' &&
+                                error !== null &&
+                                'message' in error
+                            ) {
+                                return (error as { message: string }).message;
+                            }
+                            return String(error);
+                        })
+                        .join(', ')}
                 </span>
             )}
         </div>

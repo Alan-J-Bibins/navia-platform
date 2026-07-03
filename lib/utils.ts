@@ -1,6 +1,11 @@
-export function formatDateTime(dateString: string): { date: string, time: string } {
+export function formatDateTime(dateString: string): {
+    date: string;
+    time: string;
+} {
     try {
-        const date = new Date(dateString.endsWith('Z') ? dateString : dateString + 'Z');
+        const date = new Date(
+            dateString.endsWith('Z') ? dateString : dateString + 'Z',
+        );
         if (isNaN(date.getTime())) {
             return { date: 'Invalid date', time: '' };
         }
@@ -23,4 +28,3 @@ export function formatDateTime(dateString: string): { date: string, time: string
         return { date: 'Invalid date', time: '' };
     }
 }
-
