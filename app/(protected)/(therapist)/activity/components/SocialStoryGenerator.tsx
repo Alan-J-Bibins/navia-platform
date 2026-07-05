@@ -9,7 +9,6 @@ import { useRouter } from 'next/navigation';
 export interface SentenceItem {
     id: number;
     text: string;
-    type: 'Descriptive' | 'Coaching';
 }
 
 export interface StoryPage {

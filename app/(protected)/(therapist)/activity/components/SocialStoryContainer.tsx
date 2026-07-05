@@ -1,11 +1,13 @@
 'use client';
-import { useReducer, useCallback, useState } from 'react';
+import { useReducer, useCallback, useState, useEffect, useRef } from 'react';
 import { SocialStorySchema, StoryPage } from './SocialStoryGenerator';
 import SocialStoryViewer from './SocialStoryViewer';
 import PageReadabilityEvaluator from './PageReadabilityEvaluator';
-import SocialStoryEvaluator from './SocialStoryEvaluator';
 import SocialStoryEditSummary from './SocialStoryEditSummary';
 import SocialStoryActions from './SocialStoryActions';
+import SocialStoryEvaluator from './SocialStoryEvaluator';
+import { EvaluationMetrics } from '../../types';
+import { useMutation } from '@tanstack/react-query';
 
 // ── Per-page Undo/Redo state ──────────────────────────────────────
 interface PageHistory {
@@ -18,7 +20,7 @@ interface StoryHistoryState {
 }
 
 type StoryHistoryAction =
-    | { type: 'EDIT'; pageIndex: number; sentenceId: number; newText: string }
+    | { type: 'EDIT_PAGE'; pageIndex: number; newText: string }
     | { type: 'UNDO'; pageIndex: number }
     | { type: 'REDO'; pageIndex: number }
     | { type: 'CLEAR_ALL' };
@@ -28,21 +30,34 @@ function storyHistoryReducer(
     action: StoryHistoryAction,
 ): StoryHistoryState {
     switch (action.type) {
-        case 'EDIT': {
+        case 'EDIT_PAGE': {
             const pageHistory = state.pages[action.pageIndex];
             const currentState = pageHistory.states[pageHistory.index];
-            const nextState = structuredClone(currentState) as StoryPage;
-            const sentence = nextState.sentences.find(
-                (s) => s.id === action.sentenceId,
-            );
-            if (sentence) {
-                sentence.text = action.newText;
-            }
-            const truncated = pageHistory.states.slice(
-                0,
-                pageHistory.index + 1,
-            );
-            truncated.push(nextState);
+            const nextPage = structuredClone(currentState) as StoryPage;
+
+            // Split the new text into sentences
+            const newSentences = action.newText
+                .split(/(?<=[.!?])\s+/)
+                .map(s => s.trim())
+                .filter(s => s.length > 0);
+
+            // Reconcile sentences with existing IDs
+            const maxId = Math.max(...nextPage.sentences.map(s => s.id), 0);
+            let nextId = maxId + 1;
+
+            nextPage.sentences = newSentences.map((text, index) => {
+                // Try to match with existing sentence
+                const existing = nextPage.sentences[index];
+                if (existing && existing.text === text) {
+                    return existing; // Keep same ID if text unchanged
+                }
+                // Create new sentence with new ID
+                return { id: nextId++, text };
+            });
+
+            const truncated = pageHistory.states.slice(0, pageHistory.index + 1);
+            truncated.push(nextPage);
+
             const newPages = [...state.pages];
             newPages[action.pageIndex] = {
                 states: truncated,
@@ -94,6 +109,7 @@ export default function SocialStoryContainer({
 }) {
     const [activePage, setActivePage] = useState(0);
     const [isConfirmed, setIsConfirmed] = useState<boolean>(false);
+    const abortControllerRef = useRef<AbortController | null>(null);
 
     const [state, dispatch] = useReducer(storyHistoryReducer, {
         pages: story.pages.map((page) => ({
@@ -122,8 +138,8 @@ export default function SocialStoryContainer({
     const pageChangeCounts = state.pages.map((ph) => ph.index);
 
     const handleEdit = useCallback(
-        (pageIndex: number, sentenceId: number, newText: string) => {
-            dispatch({ type: 'EDIT', pageIndex, sentenceId, newText });
+        (pageIndex: number, newText: string) => {
+            dispatch({ type: 'EDIT_PAGE', pageIndex, newText });
         },
         [],
     );
@@ -144,6 +160,72 @@ export default function SocialStoryContainer({
         setIsConfirmed(false);
         setActivePage(0);
     }, []);
+
+    const evaluateMutation = useMutation({
+        mutationFn: async ({ story, signal }: { story: SocialStorySchema; signal?: AbortSignal }) => {
+            const response = await fetch('/api/evaluate-social-story', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ story }),
+                signal,
+            });
+
+            // Check content type before parsing
+            const contentType = response.headers.get('content-type');
+            if (!contentType || !contentType.includes('application/json')) {
+                const text = await response.text();
+                console.error('Non-JSON response:', text);
+                throw new Error(`Server returned non-JSON response: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Evaluation failed');
+            }
+
+            return data;
+        },
+    });
+
+    const handleEvaluate = useCallback(() => {
+        // Cancel any existing request
+        if (abortControllerRef.current) {
+            abortControllerRef.current.abort();
+        }
+
+        // Create new abort controller
+        const controller = new AbortController();
+        abortControllerRef.current = controller;
+
+        evaluateMutation.mutate({
+            story: currentStory,
+            signal: controller.signal,
+        });
+    }, [currentStory, evaluateMutation]);
+
+    const handleCancel = useCallback(() => {
+        if (abortControllerRef.current) {
+            abortControllerRef.current.abort();
+            abortControllerRef.current = null;
+        }
+    }, []);
+
+    useEffect(() => {
+        if (isConfirmed) {
+            handleEvaluate();
+        }
+    }, [isConfirmed]);
+
+    // Cleanup on unmount
+    useEffect(() => {
+        return () => {
+            if (abortControllerRef.current) {
+                abortControllerRef.current.abort();
+            }
+        };
+    }, []);
+
 
     return (
         <>
@@ -166,7 +248,15 @@ export default function SocialStoryContainer({
             />
             {isConfirmed ? (
                 <div className="col-span-2 w-full flex gap-3 flex-col">
-                    <SocialStoryEvaluator story={story} />
+                    {/* <SocialStoryEvaluator story={story} /> */}
+                    <SocialStoryEvaluator
+                        metrics={evaluateMutation.data}
+                        isLoading={evaluateMutation.isPending}
+                        isError={evaluateMutation.isError}
+                        error={evaluateMutation.error}
+                        onEvaluate={handleEvaluate}
+                        onCancel={handleCancel}
+                    />
                     <SocialStoryEditSummary
                         originalStory={originalStory}
                         currentStory={currentStory}

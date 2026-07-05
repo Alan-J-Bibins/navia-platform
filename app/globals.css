@@ -125,7 +125,15 @@ body {
         all: revert;
     }
 
+    .box {
+        @apply border border-merino-300 bg-merino-100 rounded-2xl p-3;
+    }
+
     .title {
         @apply text-everglade-600 text-sm font-medium tracking-wide uppercase;
+    }
+    
+    .skeleton {
+        @apply animate-pulse duration-300 bg-pampas-800/20 rounded-2xl;
     }
 }

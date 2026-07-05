@@ -40,3 +40,14 @@ export type EvaluationReportResponse = {
     /** True if all *evaluated* tiers passed. Disabled tiers are excluded. */
     overall_passed: boolean;
 };
+
+export type EvaluationMetrics = {
+    second_person_pronouns: boolean;
+    absolute_constraints: boolean;
+    sentence_ratio_criteria: boolean;
+    passed_all_guardrails: boolean;
+    goal_alignment: number | null;
+    structural_cohesion: number | null;
+    celebratory_framing: number | null;
+    contextual_rationale: number | null;
+}

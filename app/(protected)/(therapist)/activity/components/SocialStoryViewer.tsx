@@ -1,6 +1,6 @@
 'use client';
-import { useRef, useState, useMemo, useEffect } from 'react';
-import { SocialStorySchema } from './SocialStoryGenerator';
+import { useRef, useState, useMemo } from 'react';
+import { SocialStorySchema, StoryPage } from './SocialStoryGenerator';
 import {
     BookIcon,
     PencilIcon,
@@ -19,7 +19,7 @@ interface Props {
     originalStory: SocialStorySchema;
     activePage: number;
     setActivePage: (page: number) => void;
-    onEdit: (pageIndex: number, sentenceId: number, newText: string) => void;
+    onEdit: (pageIndex: number, newText: string) => void;
     onUndo: (pageIndex: number) => void;
     onRedo: (pageIndex: number) => void;
     onClearAll: () => void;
@@ -61,9 +61,8 @@ export default function SocialStoryViewer({
     isConfirmed,
     setIsConfirmed,
 }: Props) {
-    const [editingSentenceId, setEditingSentenceId] = useState<number | null>(
-        null,
-    );
+    const [editingPage, setEditingPage] = useState<number | null>(null);
+    const [editText, setEditText] = useState<string>('');
     const flipBookRef = useRef(null);
     const totalPages = story.pages.length;
 
@@ -86,19 +85,26 @@ export default function SocialStoryViewer({
         goToPage((activePage - 1 + totalPages) % totalPages);
     };
 
-    const handleSentenceSubmit = (
-        pageIndex: number,
-        sentenceId: number,
-        newText: string,
-    ) => {
+    const handleStartEdit = (pageIndex: number) => {
         const page = story.pages[pageIndex];
-        const originalSentence = page.sentences.find(
-            (s) => s.id === sentenceId,
-        );
-        if (originalSentence && newText !== originalSentence.text) {
-            onEdit(pageIndex, sentenceId, newText);
+        const fullText = page.sentences.map(s => s.text).join('\n');
+        setEditText(fullText);
+        setEditingPage(pageIndex);
+    };
+
+    const handleSaveEdit = (text?: string) => {
+        if (editingPage !== null) {
+            const textToSave = text ?? editText;
+            onEdit(editingPage, textToSave);
+            setEditingPage(null);
+            setEditText('');
         }
-        setEditingSentenceId(null);
+    };
+
+
+    const handleCancelEdit = () => {
+        setEditingPage(null);
+        setEditText('');
     };
 
     if (!isConfirmed)
@@ -175,87 +181,42 @@ export default function SocialStoryViewer({
                             showCover={false}
                             showPageCorners={false}
                         >
-                            {story.pages.map((page, pageIndex) => (
-                                <div
-                                    key={pageIndex}
-                                    className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex items-center flex-col justify-center"
-                                >
-                                    <div className="h-72 border border-merino-300 rounded-2xl" />
-                                    <div>
-                                        {page.sentences.map((sentence) => {
-                                            const isEditing =
-                                                editingSentenceId ===
-                                                sentence.id;
+                            {story.pages.map((page, pageIndex) => {
+                                const isEditing = editingPage === pageIndex;
 
-                                            return (
-                                                <div
-                                                    key={sentence.id}
-                                                    className="flex items-center gap-2 group/sentence"
-                                                >
-                                                    {isEditing ? (
-                                                        <input
-                                                            type="text"
-                                                            defaultValue={
-                                                                sentence.text
-                                                            }
-                                                            autoFocus
-                                                            className="px-2 py-1 border border-merino-300 rounded text-sm flex-1"
-                                                            onKeyDown={(e) => {
-                                                                if (
-                                                                    e.key ===
-                                                                    'Enter'
-                                                                ) {
-                                                                    handleSentenceSubmit(
-                                                                        pageIndex,
-                                                                        sentence.id,
-                                                                        e
-                                                                            .currentTarget
-                                                                            .value,
-                                                                    );
-                                                                } else if (
-                                                                    e.key ===
-                                                                    'Escape'
-                                                                ) {
-                                                                    setEditingSentenceId(
-                                                                        null,
-                                                                    );
-                                                                }
-                                                            }}
-                                                            onBlur={(e) => {
-                                                                handleSentenceSubmit(
-                                                                    pageIndex,
-                                                                    sentence.id,
-                                                                    e
-                                                                        .currentTarget
-                                                                        .value,
-                                                                );
-                                                            }}
-                                                        />
-                                                    ) : (
-                                                        <>
-                                                            <p className="flex-1">
-                                                                {sentence.text}
-                                                            </p>
-                                                            <button
-                                                                onClick={() =>
-                                                                    setEditingSentenceId(
-                                                                        sentence.id,
-                                                                    )
-                                                                }
-                                                                className="opacity-0 group-hover/sentence:opacity-100 transition-all p-1 hover:bg-merino-200 rounded-full"
-                                                            >
-                                                                <PencilIcon
-                                                                    size={16}
-                                                                />
-                                                            </button>
-                                                        </>
-                                                    )}
+                                return (
+                                    <div
+                                        key={pageIndex}
+                                        className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex items-center flex-col justify-center"
+                                    >
+                                        <div className="h-72 border border-merino-300 rounded-2xl" />
+                                        <div className='text-xl w-full'>
+                                            {isEditing ? (
+                                                <PageEditor
+                                                    initialText={editText}
+                                                    onSave={(text) => {
+                                                        handleSaveEdit(text);
+                                                    }}
+                                                    onCancel={handleCancelEdit}
+                                                />
+
+                                            ) : (
+                                                <div className="relative group/page">
+                                                    {page.sentences.map((sentence) => (
+                                                        <p key={sentence.id} className="flex-1">{sentence.text}</p>
+                                                    ))}
+                                                    <button
+                                                        onClick={() => handleStartEdit(pageIndex)}
+                                                        className="absolute top-0 right-0 opacity-0 group-hover/page:opacity-100 transition-all p-1 hover:bg-merino-200 rounded-full"
+                                                    >
+                                                        <PencilIcon size={16} />
+                                                    </button>
                                                 </div>
-                                            );
-                                        })}
+                                            )}
+                                        </div>
                                     </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </ReactFlipBook>
 
                         {/* ── Controls with per-page undo/redo ── */}
@@ -340,3 +301,41 @@ export default function SocialStoryViewer({
             </div>
         );
 }
+
+function PageEditor({
+    initialText,
+    onSave,
+    onCancel,
+}: {
+    initialText: string;
+    onSave: (text: string) => void;
+    onCancel: () => void;
+}) {
+    const [text, setText] = useState(initialText);
+
+    return (
+        <div className="flex flex-col gap-2">
+            <textarea
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                className="w-full h-48 px-3 py-2 border border-merino-300 rounded text-sm resize-none"
+                autoFocus
+            />
+            <div className="flex gap-2 justify-end">
+                <Button
+                    onClick={onCancel}
+                    className="button-secondary text-xs px-3 py-1"
+                >
+                    Cancel
+                </Button>
+                <Button
+                    onClick={() => onSave(text)}
+                    className="button-primary text-xs px-3 py-1"
+                >
+                    Save
+                </Button>
+            </div>
+        </div>
+    );
+}
+

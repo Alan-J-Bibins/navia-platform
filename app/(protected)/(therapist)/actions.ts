@@ -3,6 +3,8 @@ import { getSession } from '@/lib/auth/actions';
 import { db } from '@/lib/db';
 import { activity } from '@/lib/db/schema/schema';
 import { eq } from 'drizzle-orm';
+import { SocialStorySchema } from './activity/components/SocialStoryGenerator';
+import { EvaluationMetrics } from './types';
 
 export const fetchLearners = async () => {
     const result = await db.query.learner.findMany({
@@ -81,3 +83,24 @@ export const updateActivity = async (id: string, content: unknown) => {
 
     return result[0];
 };
+
+
+export async function evaluateSocialStory(
+    story: SocialStorySchema,
+    signal?: AbortSignal
+): Promise<EvaluationMetrics> {
+    const apiUrl = process.env.NAVIA_API_URL || 'http://localhost:8000';
+
+    const response = await fetch(`${apiUrl}/activity/social_story/evaluate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ story }),
+        signal
+    });
+
+    if (!response.ok) {
+        throw new Error(`Evaluation failed: ${response.statusText}`);
+    }
+
+    return response.json();
+}
