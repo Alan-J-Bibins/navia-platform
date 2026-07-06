@@ -2,6 +2,7 @@ import { ComponentPropsWithoutRef } from 'react';
 import { useFieldContext } from './index';
 import { Select } from '@base-ui/react';
 import { CaretUpDownIcon } from '@phosphor-icons/react';
+import Checkbox from '@/components/common/Checkbox';
 
 export function AppInput({
     label,
@@ -106,6 +107,48 @@ export function AppSelect({
                 </Select.Portal>
             </Select.Root>
 
+            {field.state.meta.errors.length > 0 && (
+                <span className="text-xs text-red-500 w-full">
+                    {field.state.meta.errors
+                        .map((error) => {
+                            if (
+                                typeof error === 'object' &&
+                                error !== null &&
+                                'message' in error
+                            ) {
+                                return (error as { message: string }).message;
+                            }
+                            return String(error);
+                        })
+                        .join(', ')}
+                </span>
+            )}
+        </div>
+    );
+}
+
+export function AppCheckbox({
+    label,
+    ...checkboxProps
+}: Omit<ComponentPropsWithoutRef<typeof Checkbox>, 'checked' | 'onCheckedChange'> & {
+    label: string;
+}) {
+    const field = useFieldContext<boolean>();
+
+    return (
+        <div className="flex items-center gap-2 w-full">
+            <Checkbox
+                name={field.name}
+                checked={field.state.value}
+                onCheckedChange={(checked) => field.handleChange(checked as boolean)}
+                {...checkboxProps}
+            />
+            <label
+                htmlFor={field.name}
+                className="uppercase tracking-wide font-medium text-sm text-everglade-700 cursor-pointer"
+            >
+                {label}
+            </label>
             {field.state.meta.errors.length > 0 && (
                 <span className="text-xs text-red-500 w-full">
                     {field.state.meta.errors

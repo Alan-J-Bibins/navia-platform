@@ -1,26 +1,11 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAppForm } from '@/lib/form';
 import { LearnerWithUser, createActivity } from '../../actions';
 import { Button } from '@base-ui/react';
 import { SparkleIcon, CircleNotchIcon } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
-
-export interface SentenceItem {
-    id: number;
-    text: string;
-}
-
-export interface StoryPage {
-    page_number: number;
-    sentences: SentenceItem[];
-}
-
-export interface SocialStorySchema {
-    title: string;
-    pages: StoryPage[];
-    target_age: number;
-}
+import { SocialStorySchema } from '@/app/(protected)/types';
 
 export default function SocialStoryGenerator({
     learnerData,
@@ -31,10 +16,12 @@ export default function SocialStoryGenerator({
     const [statusMessage, setStatusMessage] = useState('');
     const [error, setError] = useState<string | null>(null);
     const router = useRouter();
+    const abortController = useRef<AbortController | null>(null);
 
     const form = useAppForm({
         defaultValues: {
             prompt: '',
+            generateImages: true,
         },
         onSubmit: async ({ value }) => {
             if (!value.prompt.trim()) return;
@@ -91,6 +78,8 @@ export default function SocialStoryGenerator({
                     secondaryEnvironment: [],
                 };
 
+                abortController.current = new AbortController();
+
                 const response = await fetch(
                     'http://localhost:8000/activity/social_story/',
                     {
@@ -145,7 +134,7 @@ export default function SocialStoryGenerator({
                             } else if (rawData.type === 'error') {
                                 setError(
                                     rawData.message ||
-                                        'An error occurred during generation.',
+                                    'An error occurred during generation.',
                                 );
                             }
                         } catch (e) {
@@ -164,7 +153,7 @@ export default function SocialStoryGenerator({
                         generatedStory.title,
                         generatedStory,
                     );
-                    router.push(`/activity/${activity.id}`);
+                    router.push(`/activity/${activity.id}?generateImages=${value.generateImages}`);
                 }
             } catch (err: unknown) {
                 setError(
@@ -178,6 +167,12 @@ export default function SocialStoryGenerator({
             }
         },
     });
+
+    useEffect(() => {
+        return () => {
+            abortController.current?.abort();
+        };
+    }, []);
 
     return (
         <div className="flex flex-col gap-4 w-full">
@@ -199,6 +194,12 @@ export default function SocialStoryGenerator({
                                 placeholder="e.g., Sitting safely on the bus, washing hands before dinner..."
                                 disabled={isLoading}
                             />
+                        )}
+                    </form.AppField>
+
+                    <form.AppField name='generateImages'>
+                        {(field) => (
+                            <field.AppCheckbox label='Generate Images?' />
                         )}
                     </form.AppField>
                     <Button

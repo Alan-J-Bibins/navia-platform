@@ -1,6 +1,6 @@
 'use client';
 import { UserCircleDashedIcon } from '@phosphor-icons/react';
-import { SocialStorySchema } from './SocialStoryGenerator';
+import { SocialStorySchema } from '@/app/(protected)/types';
 
 export default function SocialStoryCard({
     story,

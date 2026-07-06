@@ -1,5 +1,5 @@
 import { analyzePageReadability } from '../../utils';
-import { StoryPage } from './SocialStoryGenerator';
+import { StoryPage } from '@/app/(protected)/types';
 
 export default function PageReadabilityEvaluator({
     page,

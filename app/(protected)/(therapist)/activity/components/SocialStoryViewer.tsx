@@ -1,341 +1,236 @@
 'use client';
 import { useRef, useState, useMemo } from 'react';
-import { SocialStorySchema, StoryPage } from './SocialStoryGenerator';
 import {
-    BookIcon,
-    PencilIcon,
-    ArrowUUpLeftIcon,
-    ArrowUUpRightIcon,
-    TrashIcon,
-    ChecksIcon,
-    ArrowLeftIcon,
-    ArrowRightIcon,
+    BookIcon, PencilIcon, ArrowUUpLeftIcon, ArrowUUpRightIcon,
+    TrashIcon, ChecksIcon, ArrowLeftIcon, ArrowRightIcon,
 } from '@phosphor-icons/react';
 import { ReactFlipBook } from '@vuvandinh203/react-flipbook';
 import { Button } from '@base-ui/react';
+import StoryPageImage from './StoryPageImage';
+import { useSocialStoryStore } from '../../stores/useSocialStoryStore';
 
-interface Props {
-    story: SocialStorySchema;
-    originalStory: SocialStorySchema;
-    activePage: number;
-    setActivePage: (page: number) => void;
-    onEdit: (pageIndex: number, newText: string) => void;
-    onUndo: (pageIndex: number) => void;
-    onRedo: (pageIndex: number) => void;
-    onClearAll: () => void;
-    canUndo: boolean;
-    canRedo: boolean;
-    hasHistory: boolean;
-    totalChangeCount: number;
-    pageChangeCounts: number[];
-    isConfirmed: boolean;
-    setIsConfirmed: (value: boolean) => void;
-}
-
-// Helper: check if a page has any changes
+// Helper
 function hasPageChanges(
-    currentPage: { sentences: { text: string }[] },
-    originalPage: { sentences: { text: string }[] },
+    current: { sentences: { text: string }[] },
+    original: { sentences: { text: string }[] },
 ): boolean {
-    if (currentPage.sentences.length !== originalPage.sentences.length)
-        return true;
-    return currentPage.sentences.some(
-        (s, i) => s.text !== originalPage.sentences[i].text,
-    );
+    if (current.sentences.length !== original.sentences.length) return true;
+    return current.sentences.some((s, i) => s.text !== original[i].text);
 }
 
-export default function SocialStoryViewer({
-    story,
-    originalStory,
-    activePage,
-    setActivePage,
-    onEdit,
-    onUndo,
-    onRedo,
-    onClearAll,
-    canUndo,
-    canRedo,
-    hasHistory,
-    totalChangeCount,
-    pageChangeCounts,
-    isConfirmed,
-    setIsConfirmed,
-}: Props) {
+export default function SocialStoryViewer() {
     const [editingPage, setEditingPage] = useState<number | null>(null);
-    const [editText, setEditText] = useState<string>('');
+    const [editText, setEditText] = useState('');
     const flipBookRef = useRef(null);
+
+    // ── Store selectors (replaces 14 props) ────────────────────────
+    const story = useSocialStoryStore(s => s.getCurrentStory());
+    const originalPages = useSocialStoryStore(s => s.getOriginalPages());
+    const activePage = useSocialStoryStore(s => s.activePage);
+    const phase = useSocialStoryStore(s => s.phase);
+    const setActivePage = useSocialStoryStore(s => s.setActivePage);
+    const editPage = useSocialStoryStore(s => s.editPage);
+    const undo = useSocialStoryStore(s => s.undo);
+    const redo = useSocialStoryStore(s => s.redo);
+    const clearAll = useSocialStoryStore(s => s.clearAll);
+    const setPhase = useSocialStoryStore(s => s.setPhase);
+    const canUndo = useSocialStoryStore(s => s.getCanUndo());
+    const canRedo = useSocialStoryStore(s => s.getCanRedo());
+    const totalChangeCount = useSocialStoryStore(s => s.getTotalChangeCount());
+    const pageChangeCounts = useSocialStoryStore(s => s.getPageChangeCounts());
+
+    const isConfirmed = phase === 'confirmed';
     const totalPages = story.pages.length;
+    const hasHistory = canUndo || canRedo;
 
-    // Derive per-page change status (no extra state)
-    const pageChanges = useMemo(() => {
-        return story.pages.map((page, i) =>
-            hasPageChanges(page, originalStory.pages[i]),
-        );
-    }, [story, originalStory]);
+    const pageChanges = useMemo(
+        () => story.pages.map((page, i) => hasPageChanges(page, originalPages[i])),
+        [story, originalPages],
+    );
 
-    const goToPage = (pageIndex: number) => {
-        flipBookRef.current?.flip(pageIndex);
-    };
-
-    const incrementActivePage = () => {
-        goToPage((activePage + 1) % totalPages);
-    };
-
-    const decrementActivePage = () => {
-        goToPage((activePage - 1 + totalPages) % totalPages);
-    };
-
+    // ── Local edit handlers (these stay local — they're UI-only) ───
     const handleStartEdit = (pageIndex: number) => {
-        const page = story.pages[pageIndex];
-        const fullText = page.sentences.map(s => s.text).join('\n');
+        const fullText = story.pages[pageIndex].sentences.map(s => s.text).join('\n');
         setEditText(fullText);
         setEditingPage(pageIndex);
     };
 
     const handleSaveEdit = (text?: string) => {
         if (editingPage !== null) {
-            const textToSave = text ?? editText;
-            onEdit(editingPage, textToSave);
+            editPage(editingPage, text ?? editText);
             setEditingPage(null);
             setEditText('');
         }
     };
-
 
     const handleCancelEdit = () => {
         setEditingPage(null);
         setEditText('');
     };
 
-    if (!isConfirmed)
-        return (
-            <>
-                {/* ── Page nav with asterisks ── */}
-                <div className="flex flex-col gap-3 p-3 border h-fit border-merino-300 bg-merino-100 rounded-2xl w-fit">
-                    <div className="text-everglade-600 flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1">
-                            <BookIcon size={20} />
-                            <h4 className="text-sm uppercase font-medium tracking-wide">
-                                Pages
-                            </h4>
-                        </div>
-                        {totalChangeCount > 0 && (
-                            <div className="flex items-center gap-2">
-                                <span className="w-5 h-5 rounded-full bg-gin-300 flex items-center justify-center text-xs font-medium text-gin-800">
-                                    {totalChangeCount}
-                                </span>
-                                <button
-                                    onClick={onClearAll}
-                                    className="p-1 hover:bg-merino-200 rounded-full transition-all"
-                                    title="Clear all changes"
-                                >
-                                    <TrashIcon
-                                        size={16}
-                                        className="text-gin-600"
-                                    />
-                                </button>
-                            </div>
-                        )}
-                    </div>
-                    <div className="flex flex-col gap-1">
-                        {Array.from({ length: totalPages }, (_, index) => (
-                            <button
-                                key={index}
-                                onClick={() => goToPage(index)}
-                                className={`px-3 py-1.5 rounded-2xl border text-sm font-medium transition-colors text-nowrap flex items-center justify-between gap-2
-                                ${activePage === index ? 'bg-gin-300 text-gin-800 border-gin-500' : 'text-everglade-800 hover:bg-merino-200 border-merino-300'}`}
-                            >
-                                <span>
-                                    Page {index + 1}
-                                    {pageChanges[index] && (
-                                        <span className="ml-1 text-gin-600 font-bold">
-                                            *
-                                        </span>
-                                    )}
-                                </span>
-                                {pageChangeCounts[index] > 0 && (
-                                    <span className="w-5 h-5 rounded-full bg-gin-300 flex items-center justify-center text-xs font-medium text-gin-800">
-                                        {pageChangeCounts[index]}
-                                    </span>
-                                )}
-                            </button>
-                        ))}
-                    </div>
-                </div>
+    const goToPage = (pageIndex: number) => flipBookRef.current?.flip(pageIndex);
 
-                {/* ── Flip book ── */}
-                <div className="flex flex-col justify-start items-center gap-3 w-full group h-fit col-span-2">
-                    <div className="flex flex-col items-center justify-start gap-3 w-fit px-12">
-                        <ReactFlipBook
-                            ref={flipBookRef}
-                            width={600}
-                            usePortrait={true}
-                            flippingTime={850}
-                            drawShadow={true}
-                            maxShadowOpacity={0.2}
-                            height={450}
-                            size="fixed"
-                            currentPage={activePage}
-                            onPageChange={(page) => setActivePage(page)}
-                            useMouseEvents={false}
-                            showCover={false}
-                            showPageCorners={false}
-                        >
-                            {story.pages.map((page, pageIndex) => {
-                                const isEditing = editingPage === pageIndex;
-
-                                return (
-                                    <div
-                                        key={pageIndex}
-                                        className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex items-center flex-col justify-center"
-                                    >
-                                        <div className="h-72 border border-merino-300 rounded-2xl" />
-                                        <div className='text-xl w-full'>
-                                            {isEditing ? (
-                                                <PageEditor
-                                                    initialText={editText}
-                                                    onSave={(text) => {
-                                                        handleSaveEdit(text);
-                                                    }}
-                                                    onCancel={handleCancelEdit}
-                                                />
-
-                                            ) : (
-                                                <div className="relative group/page">
-                                                    {page.sentences.map((sentence) => (
-                                                        <p key={sentence.id} className="flex-1">{sentence.text}</p>
-                                                    ))}
-                                                    <button
-                                                        onClick={() => handleStartEdit(pageIndex)}
-                                                        className="absolute top-0 right-0 opacity-0 group-hover/page:opacity-100 transition-all p-1 hover:bg-merino-200 rounded-full"
-                                                    >
-                                                        <PencilIcon size={16} />
-                                                    </button>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </ReactFlipBook>
-
-                        {/* ── Controls with per-page undo/redo ── */}
-                        <div className="flex items-center justify-between w-full">
-                            <Button
-                                onClick={decrementActivePage}
-                                disabled={activePage === 0}
-                                className="button-secondary"
-                                title="Previous"
-                                suppressHydrationWarning
-                            >
-                                <ArrowLeftIcon size={20} />
-                            </Button>
-                            <div className="flex gap-2 items-center">
-                                {hasHistory && (
-                                    <>
-                                        <Button
-                                            onClick={() => onUndo(activePage)}
-                                            disabled={!canUndo}
-                                            className="button-secondary"
-                                            title="Undo"
-                                        >
-                                            <ArrowUUpLeftIcon size={18} />
-                                        </Button>
-                                        <Button
-                                            onClick={() => onRedo(activePage)}
-                                            disabled={!canRedo}
-                                            className="button-secondary"
-                                            title="Redo"
-                                        >
-                                            <ArrowUUpRightIcon size={18} />
-                                        </Button>
-                                    </>
-                                )}
-                            </div>
-                            {activePage < story.pages.length - 1 ? (
-                                <Button
-                                    onClick={incrementActivePage}
-                                    className="button-secondary"
-                                    title="Next"
-                                >
-                                    <ArrowRightIcon size={20} />
-                                </Button>
-                            ) : (
-                                <Button
-                                    onClick={() => setIsConfirmed(true)}
-                                    className="button-primary flex items-center delay-75 hover:gap-1 gap-0 group/button"
-                                >
-                                    <ChecksIcon size={20} />
-                                    <span
-                                        className="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out
-                                    group-hover/button:max-w-40 text-sm"
-                                    >
-                                        Confirm
-                                    </span>
-                                </Button>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            </>
-        );
-    else
+    // ── Confirmed overview (read-only grid) ────────────────────────
+    if (isConfirmed) {
         return (
             <div className="p-3 rounded-2xl border border-merino-300 bg-merino-100 w-full h-full col-span-2">
                 <h1 className="title">Social Story Overview</h1>
-
                 <div className="grid grid-cols-4 w-full h-full">
-                    {story.pages.map((page) => {
-                        return (
-                            <div key={page.page_number} className="p-3 text-sm">
-                                <div className="border border-merino-300 rounded-2xl w-full h-30" />
-                                {page.sentences.map((sentence) => {
-                                    return (
-                                        <p key={sentence.id}>{sentence.text}</p>
-                                    );
-                                })}
-                            </div>
-                        );
-                    })}
+                    {story.pages.map((page) => (
+                        <div key={page.page_number} className="p-3 text-sm">
+                            <div className="border border-merino-300 rounded-2xl w-full h-30" />
+                            {page.sentences.map((sentence) => (
+                                <p key={sentence.id}>{sentence.text}</p>
+                            ))}
+                        </div>
+                    ))}
                 </div>
             </div>
         );
+    }
+
+    // ── Editing view ───────────────────────────────────────────────
+    return (
+        <>
+            {/* Page nav */}
+            <div className="flex flex-col gap-3 p-3 border h-fit border-merino-300 bg-merino-100 rounded-2xl w-fit">
+                <div className="text-everglade-600 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1">
+                        <BookIcon size={20} />
+                        <h4 className="text-sm uppercase font-medium tracking-wide">Pages</h4>
+                    </div>
+                    {totalChangeCount > 0 && (
+                        <div className="flex items-center gap-2">
+                            <span className="w-5 h-5 rounded-full bg-gin-300 flex items-center justify-center text-xs font-medium text-gin-800">
+                                {totalChangeCount}
+                            </span>
+                            <button onClick={clearAll} className="p-1 hover:bg-merino-200 rounded-full transition-all" title="Clear all changes">
+                                <TrashIcon size={16} className="text-gin-600" />
+                            </button>
+                        </div>
+                    )}
+                </div>
+                <div className="flex flex-col gap-1">
+                    {Array.from({ length: totalPages }, (_, index) => (
+                        <button
+                            key={index}
+                            onClick={() => goToPage(index)}
+                            className={`px-3 py-1.5 rounded-2xl border text-sm font-medium transition-colors text-nowrap flex items-center justify-between gap-2
+                            ${activePage === index ? 'bg-gin-300 text-gin-800 border-gin-500' : 'text-everglade-800 hover:bg-merino-200 border-merino-300'}`}
+                        >
+                            <span>
+                                Page {index + 1}
+                                {pageChanges[index] && <span className="ml-1 text-gin-600 font-bold">*</span>}
+                            </span>
+                            {pageChangeCounts[index] > 0 && (
+                                <span className="w-5 h-5 rounded-full bg-gin-300 flex items-center justify-center text-xs font-medium text-gin-800">
+                                    {pageChangeCounts[index]}
+                                </span>
+                            )}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
+            {/* Flip book */}
+            <div className="flex flex-col justify-start items-center gap-3 w-full group h-fit col-span-2">
+                <div className="flex flex-col items-center justify-start gap-3 w-fit px-12">
+                    <ReactFlipBook
+                        ref={flipBookRef}
+                        width={600}
+                        usePortrait={true}
+                        flippingTime={850}
+                        drawShadow={true}
+                        maxShadowOpacity={0.2}
+                        height={450}
+                        size="fixed"
+                        currentPage={activePage}
+                        onPageChange={(page) => setActivePage(page)}
+                        useMouseEvents={false}
+                        showCover={false}
+                        showPageCorners={false}
+                    >
+                        {story.pages.map((page, pageIndex) => {
+                            const isEditing = editingPage === pageIndex;
+                            return (
+                                <div key={pageIndex} className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex items-center flex-col justify-center">
+                                    <StoryPageImage
+                                        pageIndex={pageIndex}
+                                        imageSrc={page.image_path}
+                                        initialPrompt={page.visual_prompt ?? ''}
+                                    />
+                                    <div className="text-xl w-full">
+                                        {isEditing ? (
+                                            <PageEditor
+                                                initialText={editText}
+                                                onSave={(text) => handleSaveEdit(text)}
+                                                onCancel={handleCancelEdit}
+                                            />
+                                        ) : (
+                                            <div className="relative group/page">
+                                                {page.sentences.map((sentence) => (
+                                                    <p key={sentence.id} className="flex-1">{sentence.text}</p>
+                                                ))}
+                                                <button
+                                                    onClick={() => handleStartEdit(pageIndex)}
+                                                    className="absolute top-0 right-0 opacity-0 group-hover/page:opacity-100 transition-all p-1 hover:bg-merino-200 rounded-full"
+                                                >
+                                                    <PencilIcon size={16} />
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </ReactFlipBook>
+
+                    {/* Controls */}
+                    <div className="flex items-center justify-between w-full">
+                        <Button onClick={() => goToPage((activePage - 1 + totalPages) % totalPages)} disabled={activePage === 0} className="button-secondary" title="Previous" suppressHydrationWarning>
+                            <ArrowLeftIcon size={20} />
+                        </Button>
+                        <div className="flex gap-2 items-center">
+                            {hasHistory && (
+                                <>
+                                    <Button onClick={() => undo(activePage)} disabled={!canUndo} className="button-secondary" title="Undo">
+                                        <ArrowUUpLeftIcon size={18} />
+                                    </Button>
+                                    <Button onClick={() => redo(activePage)} disabled={!canRedo} className="button-secondary" title="Redo">
+                                        <ArrowUUpRightIcon size={18} />
+                                    </Button>
+                                </>
+                            )}
+                        </div>
+                        {activePage < totalPages - 1 ? (
+                            <Button onClick={() => goToPage((activePage + 1) % totalPages)} className="button-secondary" title="Next">
+                                <ArrowRightIcon size={20} />
+                            </Button>
+                        ) : (
+                            <Button onClick={() => setPhase('confirmed')} className="button-primary flex items-center delay-75 hover:gap-1 gap-0 group/button">
+                                <ChecksIcon size={20} />
+                                <span className="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out group-hover/button:max-w-40 text-sm">
+                                    Confirm
+                                </span>
+                            </Button>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </>
+    );
 }
 
-function PageEditor({
-    initialText,
-    onSave,
-    onCancel,
-}: {
-    initialText: string;
-    onSave: (text: string) => void;
-    onCancel: () => void;
-}) {
+// PageEditor stays the same (local UI state only)
+function PageEditor({ initialText, onSave, onCancel }: { initialText: string; onSave: (text: string) => void; onCancel: () => void }) {
     const [text, setText] = useState(initialText);
-
     return (
         <div className="flex flex-col gap-2">
-            <textarea
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                className="w-full h-48 px-3 py-2 border border-merino-300 rounded text-sm resize-none"
-                autoFocus
-            />
+            <textarea value={text} onChange={(e) => setText(e.target.value)} className="w-full h-22 px-3 py-2 border border-merino-300 rounded text-sm resize-none" autoFocus />
             <div className="flex gap-2 justify-end">
-                <Button
-                    onClick={onCancel}
-                    className="button-secondary text-xs px-3 py-1"
-                >
-                    Cancel
-                </Button>
-                <Button
-                    onClick={() => onSave(text)}
-                    className="button-primary text-xs px-3 py-1"
-                >
-                    Save
-                </Button>
+                <Button onClick={onCancel} className="button-secondary text-xs px-3 py-1">Cancel</Button>
+                <Button onClick={() => onSave(text)} className="button-primary text-xs px-3 py-1">Save</Button>
             </div>
         </div>
     );
 }
-

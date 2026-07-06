@@ -1,5 +1,5 @@
 import { createFormHookContexts, createFormHook } from '@tanstack/react-form';
-import { AppInput, AppSelect } from './components';
+import { AppCheckbox, AppInput, AppSelect } from './components';
 
 // 1. Generate the foundational contexts
 export const { fieldContext, formContext, useFieldContext } =
@@ -12,6 +12,7 @@ export const { useAppForm, withForm, withFieldGroup } = createFormHook({
     fieldComponents: {
         AppInput, // Registered field-level UI
         AppSelect,
+        AppCheckbox
     },
     formComponents: {},
 });

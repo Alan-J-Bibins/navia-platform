@@ -1,5 +1,5 @@
-import { deleteActivity, evaluateSocialStory, fetchActivity, updateActivity } from '../../actions';
-import { SocialStorySchema } from '../components/SocialStoryGenerator';
+import { deleteActivity, fetchActivity, updateActivity } from '../../actions';
+import { SocialStorySchema } from "@/app/(protected)/types"
 import SocialStoryContainer from '../components/SocialStoryContainer';
 import Link from 'next/link';
 import { ArrowLeftIcon } from '@phosphor-icons/react/dist/ssr';
@@ -7,12 +7,17 @@ import { redirect } from 'next/navigation';
 
 export default async function Page({
     params,
+    searchParams
 }: {
     params: Promise<{ id: string }>;
+    searchParams: Promise<{ generateImages?: string }>;
 }) {
     const { id } = await params;
+    const { generateImages } = await searchParams;
     const activity = await fetchActivity(id);
     const story = activity?.content as SocialStorySchema;
+
+    const shouldGenerateImages = generateImages === 'true'
 
     const discardAction = async () => {
         'use server';
@@ -43,6 +48,7 @@ export default async function Page({
             {activity && activity.type === 'social_story' && (
                 <SocialStoryContainer
                     story={story}
+                    generateImages={shouldGenerateImages}
                     discardAction={discardAction}
                     publishAction={publishAction}
                 />

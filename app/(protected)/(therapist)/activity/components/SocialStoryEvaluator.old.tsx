@@ -1,6 +1,6 @@
 'use client';
 import { Accordion, Button } from '@base-ui/react';
-import { SocialStorySchema } from './SocialStoryGenerator';
+import { SocialStorySchema } from '@/app/(protected)/types';
 import { CaretDownIcon, ExamIcon } from '@phosphor-icons/react';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';

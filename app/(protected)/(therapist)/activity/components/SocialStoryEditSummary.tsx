@@ -1,6 +1,6 @@
 'use client';
 import { useMemo } from 'react';
-import { SocialStorySchema } from './SocialStoryGenerator';
+import { SocialStorySchema } from '@/app/(protected)/types';
 import { ListIcon } from '@phosphor-icons/react';
 import Dialog from '@/components/common/Dialog';
 import { Button } from '@base-ui/react';
