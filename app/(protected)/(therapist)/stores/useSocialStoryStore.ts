@@ -4,28 +4,26 @@ import { SocialStorySchema, StoryPage, SentenceItem } from '@/app/(protected)/ty
 // ── Types ──────────────────────────────────────────────────────────
 type Phase = 'editing' | 'confirmed';
 
+interface ImageGenerationProgress {
+    status: 'idle' | 'generating' | 'complete' | 'error';
+    message: string;
+    percent: number;
+}
+
 interface PageHistory {
     states: StoryPage[];
     index: number;
 }
 
 interface SocialStoryState {
-    // Core
+    // Core state only
     originalStory: SocialStorySchema;
     history: PageHistory[];
     activePage: number;
     phase: Phase;
+    imageProgress: Record<number, ImageGenerationProgress>;
 
-    // ── Derived getters ────────────────────────────────────────────
-    getCurrentPages: () => StoryPage[];
-    getCurrentStory: () => SocialStorySchema;
-    getOriginalPages: () => StoryPage[];
-    getCanUndo: () => boolean;
-    getCanRedo: () => boolean;
-    getTotalChangeCount: () => number;
-    getPageChangeCounts: () => number[];
-
-    // ── Actions ────────────────────────────────────────────────────
+    // Actions only (no getters)
     setActivePage: (page: number) => void;
     setPhase: (phase: Phase) => void;
     editPage: (pageIndex: number, newText: string) => void;
@@ -34,6 +32,8 @@ interface SocialStoryState {
     clearAll: () => void;
     setPageImage: (pageIndex: number, imagePath: string) => void;
     resetToEditing: () => void;
+    setImageProgress: (pageIndex: number, progress: Partial<ImageGenerationProgress>) => void;
+    clearImageProgress: (pageIndex: number) => void;
 }
 
 // ── Helpers ────────────────────────────────────────────────────────
@@ -57,37 +57,12 @@ function reconcileSentences(
 }
 
 // ── Store ──────────────────────────────────────────────────────────
-export const useSocialStoryStore = create<SocialStoryState>((set, get) => ({
+export const useSocialStoryStore = create<SocialStoryState>((set) => ({
     originalStory: { title: '', pages: [], target_age: 0 },
     history: [],
     activePage: 0,
     phase: 'editing',
-
-    // ── Derived ────────────────────────────────────────────────────
-    getCurrentPages: () => get().history.map(ph => ph.states[ph.index]),
-
-    getCurrentStory: () => ({
-        ...get().originalStory,
-        pages: get().history.map(ph => ph.states[ph.index]),
-    }),
-
-    getOriginalPages: () => get().history.map(ph => ph.states[0]),
-
-    getCanUndo: () => {
-        const { history, activePage } = get();
-        return history[activePage].index > 0;
-    },
-
-    getCanRedo: () => {
-        const { history, activePage } = get();
-        const ph = history[activePage];
-        return ph.index < ph.states.length - 1;
-    },
-
-    getTotalChangeCount: () =>
-        get().history.reduce((sum, ph) => sum + ph.index, 0),
-
-    getPageChangeCounts: () => get().history.map(ph => ph.index),
+    imageProgress: {},
 
     // ── Actions ────────────────────────────────────────────────────
     setActivePage: (page) => set({ activePage: page }),
@@ -139,14 +114,42 @@ export const useSocialStoryStore = create<SocialStoryState>((set, get) => ({
         set((state) => {
             const pageHistory = state.history[pageIndex];
             const current = pageHistory.states[pageHistory.index];
-            const nextPage: StoryPage = { ...current, image_path: imagePath };
 
-            const truncated = pageHistory.states.slice(0, pageHistory.index + 1);
-            truncated.push(nextPage);
+            // Update the current page's image_path without creating a new history entry
+            const updatedPage: StoryPage = { ...current, image_path: imagePath };
+
+            // Replace the current state in the history (don't push a new one)
+            const newStates = [...pageHistory.states];
+            newStates[pageHistory.index] = updatedPage;
 
             const newHistory = [...state.history];
-            newHistory[pageIndex] = { states: truncated, index: truncated.length - 1 };
+            newHistory[pageIndex] = { ...pageHistory, states: newStates };
+
             return { history: newHistory };
+        }),
+
+    setImageProgress: (pageIndex, progress) =>
+        set((state) => {
+            const existing = state.imageProgress[pageIndex] || {
+                status: 'idle' as const,
+                message: '',
+                percent: 0
+            };
+            return {
+                imageProgress: {
+                    ...state.imageProgress,
+                    [pageIndex]: {
+                        ...existing,
+                        ...progress,
+                    },
+                },
+            };
+        }),
+
+    clearImageProgress: (pageIndex) =>
+        set((state) => {
+            const { [pageIndex]: _, ...rest } = state.imageProgress;
+            return { imageProgress: rest };
         }),
 }));
 
@@ -156,5 +159,6 @@ export function initStoryStore(story: SocialStorySchema) {
         history: story.pages.map(page => ({ states: [page], index: 0 })),
         activePage: 0,
         phase: 'editing',
+        imageProgress: {},
     });
 }

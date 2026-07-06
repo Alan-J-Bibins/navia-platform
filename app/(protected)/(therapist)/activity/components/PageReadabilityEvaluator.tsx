@@ -8,7 +8,6 @@ export default function PageReadabilityEvaluator({
 }) {
     const page_text = page.sentences.map((sentence) => sentence.text).join(' ');
     const readabilityResults = analyzePageReadability(page_text);
-    console.log(Object.entries(readabilityResults));
 
     const resultsDisplayRecord: Record<string, string> = {
         'Total Sentences': readabilityResults.totalSentences.toString(),

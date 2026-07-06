@@ -33,6 +33,12 @@ export default async function Page({
         redirect('/activity');
     };
 
+    const autoSaveAction = async (story: SocialStorySchema) => {
+        'use server';
+        await updateActivity(id, story);
+    };
+
+
     return (
         <div className="grid grid-cols-[max-content_1fr_1fr_max-content] grid-rows-[max-content_1fr] gap-3 h-full w-full">
             <Link href={'/activity'} className="w-fit">
@@ -51,6 +57,7 @@ export default async function Page({
                     generateImages={shouldGenerateImages}
                     discardAction={discardAction}
                     publishAction={publishAction}
+                    autoSaveAction={autoSaveAction}
                 />
             )}
         </div>

@@ -5,12 +5,11 @@ export async function POST(request: NextRequest) {
     const apiUrl = process.env.NAVIA_API_URL || 'http://localhost:8000';
 
     try {
-        // Forward the request to the external backend, passing the client's abort signal
         const response = await fetch(`${apiUrl}/generate-image`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt }),
-            signal: request.signal, // Automatically aborts when client disconnects
+            signal: request.signal,
         });
 
         if (!response.ok) {
@@ -21,11 +20,12 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Stream the image bytes back to the client
+        // Stream SSE events back to the client
         return new Response(response.body, {
             headers: {
-                'Content-Type': 'image/png',
+                'Content-Type': 'text/event-stream',
                 'Cache-Control': 'no-store',
+                'Connection': 'keep-alive',
             },
         });
     } catch (error) {

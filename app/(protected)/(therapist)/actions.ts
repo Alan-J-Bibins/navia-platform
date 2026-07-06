@@ -13,7 +13,6 @@ export const fetchLearners = async () => {
         },
     });
 
-    console.log(result);
     return result;
 };
 
@@ -103,4 +102,15 @@ export async function evaluateSocialStory(
     }
 
     return response.json();
+}
+
+export async function updateStoryImages(storyId: string, story: SocialStorySchema) {
+    'use server';
+    try {
+        await updateActivity(storyId, story);
+        return { success: true };
+    } catch (error) {
+        console.error('Failed to auto-save story images:', error);
+        return { success: false, error: 'Failed to save' };
+    }
 }

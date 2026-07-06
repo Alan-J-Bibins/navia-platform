@@ -8,14 +8,16 @@ import { ReactFlipBook } from '@vuvandinh203/react-flipbook';
 import { Button } from '@base-ui/react';
 import StoryPageImage from './StoryPageImage';
 import { useSocialStoryStore } from '../../stores/useSocialStoryStore';
+import { SocialStorySchema } from '@/app/(protected)/types';
 
 // Helper
 function hasPageChanges(
     current: { sentences: { text: string }[] },
-    original: { sentences: { text: string }[] },
+    original?: { sentences: { text: string }[] },
 ): boolean {
+    if (!original) return true;
     if (current.sentences.length !== original.sentences.length) return true;
-    return current.sentences.some((s, i) => s.text !== original[i].text);
+    return current.sentences.some((s, i) => s.text !== original.sentences[i]?.text);
 }
 
 export default function SocialStoryViewer() {
@@ -23,21 +25,45 @@ export default function SocialStoryViewer() {
     const [editText, setEditText] = useState('');
     const flipBookRef = useRef(null);
 
-    // ── Store selectors (replaces 14 props) ────────────────────────
-    const story = useSocialStoryStore(s => s.getCurrentStory());
-    const originalPages = useSocialStoryStore(s => s.getOriginalPages());
+    // ── Select raw state (stable references) ───────────────────────
+    const originalStory = useSocialStoryStore(s => s.originalStory);
+    const history = useSocialStoryStore(s => s.history);
     const activePage = useSocialStoryStore(s => s.activePage);
     const phase = useSocialStoryStore(s => s.phase);
+
+    // ── Select actions (stable function references) ────────────────
     const setActivePage = useSocialStoryStore(s => s.setActivePage);
     const editPage = useSocialStoryStore(s => s.editPage);
     const undo = useSocialStoryStore(s => s.undo);
     const redo = useSocialStoryStore(s => s.redo);
     const clearAll = useSocialStoryStore(s => s.clearAll);
     const setPhase = useSocialStoryStore(s => s.setPhase);
-    const canUndo = useSocialStoryStore(s => s.getCanUndo());
-    const canRedo = useSocialStoryStore(s => s.getCanRedo());
-    const totalChangeCount = useSocialStoryStore(s => s.getTotalChangeCount());
-    const pageChangeCounts = useSocialStoryStore(s => s.getPageChangeCounts());
+
+    // ── Compute derived values with useMemo ────────────────────────
+    const story = useMemo<SocialStorySchema>(() => ({
+        ...originalStory,
+        pages: history.map(ph => ph.states[ph.index]),
+    }), [originalStory, history]);
+
+    const originalPages = useMemo(
+        () => history.map(ph => ph.states[0]),
+        [history],
+    );
+
+    const pageChangeCounts = useMemo(
+        () => history.map(ph => ph.index),
+        [history],
+    );
+
+    const totalChangeCount = useMemo(
+        () => history.reduce((sum, ph) => sum + ph.index, 0),
+        [history],
+    );
+
+    const canUndo = history[activePage]?.index > 0;
+    const canRedo = history[activePage]
+        ? history[activePage].index < history[activePage].states.length - 1
+        : false;
 
     const isConfirmed = phase === 'confirmed';
     const totalPages = story.pages.length;
