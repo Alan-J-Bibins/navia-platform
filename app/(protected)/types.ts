@@ -6,7 +6,7 @@ export type SentenceItem = {
 export type StoryPage = {
     page_number: number;
     sentences: SentenceItem[];
-    visual_prompt?: string;
+    visual_prompt: string;
     image_path?: string;
 }
 
@@ -14,7 +14,7 @@ export type SocialStorySchema = {
     title: string;
     pages: StoryPage[];
     target_age: number;
-    metadata: SocialStoryMetadata
+    metadata?: SocialStoryMetadata
 }
 
 export type SocialStoryMetadata = {
@@ -22,4 +22,5 @@ export type SocialStoryMetadata = {
     functional_word_range?: string;
     verbal_ability?: string;
     triggers?: Record<string, string>
+    nationality?: string;
 }

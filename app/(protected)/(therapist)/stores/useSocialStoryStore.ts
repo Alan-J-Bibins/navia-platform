@@ -31,6 +31,7 @@ interface SocialStoryState {
     redo: (pageIndex: number) => void;
     clearAll: () => void;
     setPageImage: (pageIndex: number, imagePath: string) => void;
+    clearPageImage: (pageIndex: number) => void;
     resetToEditing: () => void;
     setImageProgress: (pageIndex: number, progress: Partial<ImageGenerationProgress>) => void;
     clearImageProgress: (pageIndex: number) => void;
@@ -58,7 +59,7 @@ function reconcileSentences(
 
 // ── Store ──────────────────────────────────────────────────────────
 export const useSocialStoryStore = create<SocialStoryState>((set) => ({
-    originalStory: { title: '', pages: [], target_age: 0 },
+    originalStory: { title: '', pages: [], target_age: 0, metadata: { target_age: 0 } },
     history: [],
     activePage: 0,
     phase: 'editing',
@@ -117,6 +118,24 @@ export const useSocialStoryStore = create<SocialStoryState>((set) => ({
 
             // Update the current page's image_path without creating a new history entry
             const updatedPage: StoryPage = { ...current, image_path: imagePath };
+
+            // Replace the current state in the history (don't push a new one)
+            const newStates = [...pageHistory.states];
+            newStates[pageHistory.index] = updatedPage;
+
+            const newHistory = [...state.history];
+            newHistory[pageIndex] = { ...pageHistory, states: newStates };
+
+            return { history: newHistory };
+        }),
+
+    clearPageImage: (pageIndex) =>
+        set((state) => {
+            const pageHistory = state.history[pageIndex];
+            const current = pageHistory.states[pageHistory.index];
+
+            // Update the current page's image_path without creating a new history entry
+            const updatedPage: StoryPage = { ...current, image_path: "" };
 
             // Replace the current state in the history (don't push a new one)
             const newStates = [...pageHistory.states];

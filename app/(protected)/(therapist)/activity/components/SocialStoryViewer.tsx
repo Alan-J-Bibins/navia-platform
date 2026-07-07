@@ -9,6 +9,7 @@ import { Button } from '@base-ui/react';
 import StoryPageImage from './StoryPageImage';
 import { useSocialStoryStore } from '../../stores/useSocialStoryStore';
 import { SocialStorySchema } from '@/app/(protected)/types';
+import { useSearchParams } from 'next/navigation';
 
 // Helper
 function hasPageChanges(
@@ -20,7 +21,7 @@ function hasPageChanges(
     return current.sentences.some((s, i) => s.text !== original.sentences[i]?.text);
 }
 
-export default function SocialStoryViewer() {
+export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: (story: SocialStorySchema) => Promise<void> }) {
     const [editingPage, setEditingPage] = useState<number | null>(null);
     const [editText, setEditText] = useState('');
     const flipBookRef = useRef(null);
@@ -96,6 +97,9 @@ export default function SocialStoryViewer() {
 
     const goToPage = (pageIndex: number) => flipBookRef.current?.flip(pageIndex);
 
+    const searchParams = useSearchParams();
+    const shouldGenerateImages = searchParams.get('generateImages') === 'true';
+
     // ── Confirmed overview (read-only grid) ────────────────────────
     if (isConfirmed) {
         return (
@@ -104,7 +108,7 @@ export default function SocialStoryViewer() {
                 <div className="grid grid-cols-4 w-full h-full">
                     {story.pages.map((page) => (
                         <div key={page.page_number} className="p-3 text-sm">
-                            <div className="border border-merino-300 rounded-2xl w-full h-30" />
+                            <img src={`http://localhost:8000${page.image_path}`} className="rounded-2xl"/>
                             {page.sentences.map((sentence) => (
                                 <p key={sentence.id}>{sentence.text}</p>
                             ))}
@@ -167,7 +171,7 @@ export default function SocialStoryViewer() {
                         usePortrait={true}
                         flippingTime={850}
                         drawShadow={true}
-                        maxShadowOpacity={0.2}
+                        maxShadowOpacity={0.4}
                         height={450}
                         size="fixed"
                         currentPage={activePage}
@@ -181,10 +185,13 @@ export default function SocialStoryViewer() {
                             return (
                                 <div key={pageIndex} className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex items-center flex-col justify-center">
                                     <StoryPageImage
+                                        autoSaveAction={autoSaveAction}
                                         pageIndex={pageIndex}
                                         imageSrc={page.image_path}
                                         initialPrompt={page.visual_prompt ?? ''}
+                                        autoGenerate={shouldGenerateImages}
                                     />
+
                                     <div className="text-xl w-full">
                                         {isEditing ? (
                                             <PageEditor

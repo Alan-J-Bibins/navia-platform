@@ -3,8 +3,14 @@ import { toast } from 'sonner';
 import { SocialStorySchema } from '@/app/(protected)/types';
 import { useSocialStoryStore } from '../stores/useSocialStoryStore';
 
+interface QueueItem {
+    pageIndex: number;
+    prompt: string;
+}
+
 export function useImageGeneration(story: SocialStorySchema, enabled: boolean) {
     const setPageImage = useSocialStoryStore(s => s.setPageImage);
+    const setImageProgress = useSocialStoryStore(s => s.setImageProgress);
     const hasStarted = useRef(false);
 
     useEffect(() => {
@@ -13,59 +19,107 @@ export function useImageGeneration(story: SocialStorySchema, enabled: boolean) {
 
         const controller = new AbortController();
 
-        const stream = async () => {
-            try {
-                toast.info('Initiating image generation pipeline');
+        const runQueue = async () => {
+            // 1. Build queue from pages missing images
+            const queue: QueueItem[] = story.pages
+                .map((page, index) => ({
+                    pageIndex: index,
+                    prompt: page.visual_prompt,
+                }))
+                .filter((_, index) => !story.pages[index].image_path);
 
-                // Route through a Next.js route handler instead of hitting localhost:8000 directly
-                const response = await fetch('/api/generate-story-images', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ story }),
-                    signal: controller.signal,
+            if (queue.length === 0) return;
+
+            toast.info(`Queuing ${queue.length} image${queue.length > 1 ? 's' : ''} for generation`);
+
+            // 2. Process sequentially
+            for (const item of queue) {
+                if (controller.signal.aborted) break;
+
+                setImageProgress(item.pageIndex, {
+                    status: 'generating',
+                    message: 'Queuing...',
+                    percent: 0,
                 });
 
-                if (!response.body) return;
-                const reader = response.body.getReader();
-                const decoder = new TextDecoder('utf-8');
-                let buffer = '';
+                try {
+                    const response = await fetch('/api/generate-image', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ prompt: item.prompt }),
+                        signal: controller.signal,
+                    });
 
-                while (true) {
-                    const { value, done } = await reader.read();
-                    if (done) break;
+                    if (!response.body) throw new Error('No response body');
 
-                    buffer += decoder.decode(value, { stream: true });
-                    const packets = buffer.split('\n\n');
-                    buffer = packets.pop() || '';
+                    const reader = response.body.getReader();
+                    const decoder = new TextDecoder('utf-8');
+                    let buffer = '';
 
-                    for (const packet of packets) {
-                        const cleanLine = packet.trim();
-                        if (!cleanLine.startsWith('data: ')) continue;
+                    while (true) {
+                        const { value, done } = await reader.read();
+                        if (done) break;
 
-                        try {
-                            const data = JSON.parse(cleanLine.replace(/^data:\s*/, ''));
+                        buffer += decoder.decode(value, { stream: true });
+                        const packets = buffer.split('\n\n');
+                        buffer = packets.pop() || '';
 
-                            if (data.type === 'image') {
-                                setPageImage(data.page, data.url);
-                                toast.success(`Image generated for page ${data.page + 1}`);
-                            } else if (data.type === 'status') {
-                                toast.info(data.message);
-                            } else if (data.type === 'image_error') {
-                                toast.error(`Image error for page ${data.page + 1}: ${data.message}`);
+                        for (const packet of packets) {
+                            const cleanLine = packet.trim();
+                            if (!cleanLine.startsWith('data: ')) continue;
+
+                            try {
+                                const data = JSON.parse(cleanLine.replace(/^data:\s*/, ''));
+
+                                switch (data.type) {
+                                    case 'status':
+                                        setImageProgress(item.pageIndex, {
+                                            status: 'generating',
+                                            message: data.message,
+                                        });
+                                        break;
+                                    case 'progress':
+                                        setImageProgress(item.pageIndex, {
+                                            status: 'generating',
+                                            message: data.message,
+                                            percent: data.percent ?? 0,
+                                        });
+                                        break;
+                                    case 'image':
+                                        setPageImage(item.pageIndex, data.url);
+                                        setImageProgress(item.pageIndex, {
+                                            status: 'complete',
+                                            message: 'Image generated',
+                                            percent: 100,
+                                        });
+                                        toast.success(`Image generated for page ${item.pageIndex + 1}`);
+                                        break;
+                                    case 'error':
+                                        setImageProgress(item.pageIndex, {
+                                            status: 'error',
+                                            message: data.message,
+                                        });
+                                        toast.error(`Image error for page ${item.pageIndex + 1}: ${data.message}`);
+                                        break;
+                                }
+                            } catch (e) {
+                                console.error('Failed to parse SSE event', e);
                             }
-                        } catch (e) {
-                            console.error('Failed to parse image SSE event', e);
                         }
                     }
-                }
-            } catch (err) {
-                if ((err as Error).name !== 'AbortError') {
-                    console.error('Image generation failed:', err);
+                } catch (err) {
+                    if ((err as Error).name !== 'AbortError') {
+                        setImageProgress(item.pageIndex, {
+                            status: 'error',
+                            message: (err as Error).message || 'Generation failed',
+                        });
+                        console.error(`Image generation failed for page ${item.pageIndex + 1}:`, err);
+                    }
                 }
             }
         };
 
-        stream();
+        runQueue();
         return () => controller.abort();
-    }, [enabled]); // intentional: only run once when enabled
+    }, [enabled]); // intentional: only run once
 }

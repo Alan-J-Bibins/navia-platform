@@ -19,7 +19,7 @@ export default function PageReadabilityEvaluator({
     };
 
     return (
-        <div className="flex flex-col gap-3 bg-merino-100 border border-merino-300 rounded-2xl p-3 w-full h-fit">
+        <div className="flex flex-col gap-3 bg-merino-100 border border-merino-300 rounded-2xl p-3 w-96 h-fit">
             <h1 className="title">
                 Readability Analysis of Page {page.page_number}
             </h1>
@@ -32,7 +32,7 @@ export default function PageReadabilityEvaluator({
 function KeyValueTable({ data }: { data: Record<string, string> }) {
     return (
         <div className="overflow-hidden rounded-lg border border-gin-400">
-            <table className="w-full text-sm">
+            <table className="w-full">
                 <tbody className="w-full">
                     {Object.entries(data).map(([key, value], id) => (
                         <tr

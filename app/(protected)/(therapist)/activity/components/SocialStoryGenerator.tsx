@@ -130,7 +130,17 @@ export default function SocialStoryGenerator({
                             if (rawData.type === 'status') {
                                 setStatusMessage(rawData.message);
                             } else if (rawData.type === 'story') {
-                                generatedStory = JSON.parse(rawData.data);
+                                const parsed = JSON.parse(rawData.data);
+                                generatedStory = {
+                                    ...parsed,
+                                    metadata: {
+                                        target_age: learnerData.age,
+                                        functional_word_range: learnerData.functionalWordRange,
+                                        verbal_ability: learnerData.verbalAbility ?? undefined,
+                                        triggers: (learnerData.sensoryTriggers as Record<string, string>) ?? undefined,
+                                        nationality: learnerData.nationality,
+                                    },
+                                };
                             } else if (rawData.type === 'error') {
                                 setError(
                                     rawData.message ||

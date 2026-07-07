@@ -98,7 +98,7 @@ export default function SocialStoryContainer({
 
     return (
         <>
-            <SocialStoryViewer />
+            <SocialStoryViewer autoSaveAction={autoSaveAction} />
             {phase === 'confirmed' ? (
                 <div className="col-span-2 w-full flex gap-3 flex-col">
                     <SocialStoryEvaluator

@@ -1,33 +1,92 @@
 'use client';
 import { Button } from '@base-ui/react';
-import { ImageSquareIcon, XIcon } from '@phosphor-icons/react';
+import { DotsThreeVerticalIcon, ImageSquareIcon, XIcon } from '@phosphor-icons/react';
 import { useSingleImageGeneration } from '../../hooks/useSingleImageGeneration';
 import { useSocialStoryStore } from '../../stores/useSocialStoryStore';
+import { SocialStorySchema } from '@/app/(protected)/types';
+import { useEffect, useRef } from 'react';
+import Menu from '@/components/common/Menu';
+
+// Auto-generate trigger — must be wrapped in Suspense
+function AutoGenerateTrigger({ pageIndex, initialPrompt, shouldGenerate }: {
+    pageIndex: number;
+    initialPrompt: string;
+    shouldGenerate: boolean;
+}) {
+    const { generate } = useSingleImageGeneration(pageIndex);
+    const hasTriggered = useRef(false);
+
+    useEffect(() => {
+        if (shouldGenerate && !hasTriggered.current) {
+            hasTriggered.current = true;
+            generate(initialPrompt);
+        }
+    }, [shouldGenerate, initialPrompt, generate]);
+
+    return null;
+}
 
 export default function StoryPageImage({
     pageIndex,
     imageSrc,
     initialPrompt,
+    autoGenerate = false,
+    autoSaveAction,
 }: {
     pageIndex: number;
     imageSrc?: string;
     initialPrompt: string;
+    autoGenerate?: boolean;
+    autoSaveAction: (story: SocialStorySchema) => Promise<void>;
 }) {
     const { generate, cancel } = useSingleImageGeneration(pageIndex);
     const progress = useSocialStoryStore(s => s.imageProgress[pageIndex]);
+    const clearImageProgress = useSocialStoryStore(s => s.clearImageProgress);
+    const clearPageImage = useSocialStoryStore(s => s.clearPageImage);
+
+    const discardImage = async () => {
+        clearImageProgress(pageIndex);
+        clearPageImage(pageIndex);
+
+        // Save the updated story to database
+        const state = useSocialStoryStore.getState();
+        const storyToSave: SocialStorySchema = {
+            ...state.originalStory,
+            pages: state.history.map(ph => ph.states[ph.index]),
+        };
+        await autoSaveAction(storyToSave);
+    };
 
     const isGenerating = progress?.status === 'generating';
     const isError = progress?.status === 'error';
 
-    // Build full URL for backend images
     const fullImageUrl = imageSrc?.startsWith('/')
         ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}${imageSrc}`
         : imageSrc;
 
     return (
         <div className="min-h-72 rounded-2xl border border-merino-300 w-full flex items-center justify-center relative overflow-hidden">
+            {autoGenerate && (
+                <AutoGenerateTrigger
+                    pageIndex={pageIndex}
+                    initialPrompt={initialPrompt}
+                    shouldGenerate={autoGenerate && !fullImageUrl}
+                />
+            )}
             {fullImageUrl ? (
-                <div className='h-72 w-full'>
+                <div className='h-72 w-full relative'>
+                    <Menu
+                        trigger={
+                            <Button className="absolute right-3 top-3 button-primary p-1">
+                                <DotsThreeVerticalIcon size={20} />
+                            </Button>
+                        }
+                        items={[
+                            { label: "Regenerate", onClick: () => { } },
+                            { label: "Discard Image", onClick: discardImage },
+                        ]}
+                        positionerProps={{ side: 'bottom', align: 'end' }}
+                    />
                     <img
                         src={fullImageUrl}
                         alt={initialPrompt}

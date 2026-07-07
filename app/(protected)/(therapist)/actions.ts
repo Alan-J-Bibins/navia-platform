@@ -3,7 +3,7 @@ import { getSession } from '@/lib/auth/actions';
 import { db } from '@/lib/db';
 import { activity } from '@/lib/db/schema/schema';
 import { eq } from 'drizzle-orm';
-import { SocialStorySchema } from './activity/components/SocialStoryGenerator';
+import { SocialStorySchema } from '../types';
 import { EvaluationMetrics } from './types';
 
 export const fetchLearners = async () => {

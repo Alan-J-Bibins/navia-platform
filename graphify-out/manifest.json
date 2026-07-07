@@ -180,13 +180,13 @@
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/activity/components/SocialStoryGenerator.tsx": {
-    "mtime": 1783280200.28263,
-    "ast_hash": "dce68b1a8d0fcd3ffb2a7ac283475d51",
+    "mtime": 1783407995.2895246,
+    "ast_hash": "6003c516b3193f5bfc30a54b6f1243c8",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/actions.ts": {
-    "mtime": 1783351305.8139412,
-    "ast_hash": "9b203a705f0cd6db7e164cb54345637d",
+    "mtime": 1783406835.8321133,
+    "ast_hash": "7a61c8b07def91b87357cee310c1bae5",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/components/LearnerProfile.tsx": {
@@ -195,8 +195,8 @@
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx": {
-    "mtime": 1783359500.9968705,
-    "ast_hash": "45cd42571b67241d374805bb2d08ef85",
+    "mtime": 1783438488.8421426,
+    "ast_hash": "02401e926b4478ff646e3cbcf77294aa",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/learners/page.tsx": {
@@ -225,13 +225,13 @@
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/activity/page.tsx": {
-    "mtime": 1783405946.6576257,
+    "mtime": 1783419971.9210043,
     "ast_hash": "fe37279c316f425bbb3a37c28565d01e",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/activity/components/SocialStoryCard.tsx": {
-    "mtime": 1783405951.3080094,
-    "ast_hash": "f50bd5f203893dc6f4200f686a408418",
+    "mtime": 1783437180.2731857,
+    "ast_hash": "ffd8aaf8b3f4658dd04de7e73e463226",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/activity/components/EvaluationCriteriaDialog.tsx": {
@@ -250,13 +250,13 @@
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/activity/components/SocialStoryContainer.tsx": {
-    "mtime": 1783351889.237685,
-    "ast_hash": "ae8b710ac7f45531d04d22668f2ea643",
+    "mtime": 1783438473.445777,
+    "ast_hash": "f4a5e3f5986e844730eb401b78c0a498",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx": {
-    "mtime": 1783351331.963198,
-    "ast_hash": "994818e6ffbf3780ba9e6011e5a5d686",
+    "mtime": 1783420774.4621077,
+    "ast_hash": "86bb43239b189594982b5ed67e88f7f9",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/utils.ts": {
@@ -300,8 +300,8 @@
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/activity/components/StoryPageImage.tsx": {
-    "mtime": 1783352534.1798744,
-    "ast_hash": "cc2ae70fbbdc80d68778ab6cd017ec0b",
+    "mtime": 1783438534.8505871,
+    "ast_hash": "eb8b722ce881f4d4a29fa15a67228cef",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/api/generate-image/route.ts": {
@@ -310,13 +310,13 @@
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/types.ts": {
-    "mtime": 1783406144.4035022,
-    "ast_hash": "ea1b0a7069c78f74ae40d8e43108ecb8",
+    "mtime": 1783408377.5853364,
+    "ast_hash": "6d86257cdadc257f318051f8bc27f276",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/stores/useSocialStoryStore.ts": {
-    "mtime": 1783357921.2905555,
-    "ast_hash": "a7d03137ea3fc79298323400d848b258",
+    "mtime": 1783437984.5265396,
+    "ast_hash": "1178495eca3b1dfac215405c1cbfe56b",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/hooks/useStoryEvaluation.ts": {
@@ -325,13 +325,18 @@
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/hooks/useImageGeneration.ts": {
-    "mtime": 1783327403.16224,
-    "ast_hash": "bdcc54f1df01f50613bd0c0395a4052a",
+    "mtime": 1783408404.6501348,
+    "ast_hash": "e7f343cd6fdd171a1e1466ed8ab09141",
     "semantic_hash": ""
   },
   "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/app/(protected)/(therapist)/hooks/useSingleImageGeneration.ts": {
     "mtime": 1783349008.7461293,
     "ast_hash": "8430c6ab1af91c3026255c7ab457f225",
+    "semantic_hash": ""
+  },
+  "/home/alan/AJB/Work/Jobs/QCRI/navia/navia-platform/components/common/Menu.tsx": {
+    "mtime": 1783421942.8931775,
+    "ast_hash": "26850d51a436893dfb3bb5af260bd8ce",
     "semantic_hash": ""
   }
 }
