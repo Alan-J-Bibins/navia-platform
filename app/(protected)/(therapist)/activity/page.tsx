@@ -3,7 +3,7 @@ import { fetchActivities } from '../actions';
 import { PlusIcon } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
 import SocialStoryCard from './components/SocialStoryCard';
-import { SocialStorySchema } from './components/SocialStoryGenerator';
+import { SocialStorySchema } from '../../types';
 
 export default async function Page() {
     const activities = await fetchActivities();

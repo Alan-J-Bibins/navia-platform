@@ -1,17 +1,25 @@
-export interface SentenceItem {
+export type SentenceItem = {
     id: number;
     text: string;
 }
 
-export interface StoryPage {
+export type StoryPage = {
     page_number: number;
     sentences: SentenceItem[];
     visual_prompt?: string;
     image_path?: string;
 }
 
-export interface SocialStorySchema {
+export type SocialStorySchema = {
     title: string;
     pages: StoryPage[];
     target_age: number;
+    metadata: SocialStoryMetadata
+}
+
+export type SocialStoryMetadata = {
+    target_age: number;
+    functional_word_range?: string;
+    verbal_ability?: string;
+    triggers?: Record<string, string>
 }
