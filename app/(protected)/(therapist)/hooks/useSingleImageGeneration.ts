@@ -23,6 +23,11 @@ export function useSingleImageGeneration(pageIndex: number) {
                 signal: controller.signal,
             });
 
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({ error: 'Generation failed' }));
+                throw new Error(errorData.error || `Generation failed: ${response.statusText}`);
+            }
+
             if (!response.body) {
                 throw new Error('No response body');
             }

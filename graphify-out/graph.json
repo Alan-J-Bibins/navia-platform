@@ -270,7 +270,7 @@
       "source_file": "package.json",
       "source_location": "L1",
       "id": "package_json",
-      "community": 2,
+      "community": 1,
       "norm_label": "package.json"
     },
     {
@@ -279,7 +279,7 @@
       "source_file": "package.json",
       "source_location": "L2",
       "id": "navia_platform_package_name",
-      "community": 2,
+      "community": 1,
       "norm_label": "name"
     },
     {
@@ -288,7 +288,7 @@
       "source_file": "package.json",
       "source_location": "L3",
       "id": "navia_platform_package_version",
-      "community": 2,
+      "community": 1,
       "norm_label": "version"
     },
     {
@@ -297,7 +297,7 @@
       "source_file": "package.json",
       "source_location": "L4",
       "id": "navia_platform_package_private",
-      "community": 2,
+      "community": 1,
       "norm_label": "private"
     },
     {
@@ -306,7 +306,7 @@
       "source_file": "package.json",
       "source_location": "L5",
       "id": "navia_platform_package_scripts",
-      "community": 2,
+      "community": 1,
       "norm_label": "scripts"
     },
     {
@@ -315,7 +315,7 @@
       "source_file": "package.json",
       "source_location": "L6",
       "id": "navia_platform_package_scripts_dev",
-      "community": 2,
+      "community": 1,
       "norm_label": "dev"
     },
     {
@@ -324,7 +324,7 @@
       "source_file": "package.json",
       "source_location": "L7",
       "id": "navia_platform_package_scripts_build",
-      "community": 2,
+      "community": 1,
       "norm_label": "build"
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "package.json",
       "source_location": "L8",
       "id": "navia_platform_package_scripts_start",
-      "community": 2,
+      "community": 1,
       "norm_label": "start"
     },
     {
@@ -342,7 +342,7 @@
       "source_file": "package.json",
       "source_location": "L9",
       "id": "navia_platform_package_scripts_lint",
-      "community": 2,
+      "community": 1,
       "norm_label": "lint"
     },
     {
@@ -351,7 +351,7 @@
       "source_file": "package.json",
       "source_location": "L10",
       "id": "navia_platform_package_scripts_format",
-      "community": 2,
+      "community": 1,
       "norm_label": "format"
     },
     {
@@ -360,7 +360,7 @@
       "source_file": "package.json",
       "source_location": "L11",
       "id": "navia_platform_package_scripts_storybook",
-      "community": 2,
+      "community": 1,
       "norm_label": "storybook"
     },
     {
@@ -369,7 +369,7 @@
       "source_file": "package.json",
       "source_location": "L12",
       "id": "navia_platform_package_scripts_build_storybook",
-      "community": 2,
+      "community": 1,
       "norm_label": "build-storybook"
     },
     {
@@ -1215,7 +1215,7 @@
       "source_file": "components/common/Dialog.tsx",
       "source_location": "L1",
       "id": "components_common_dialog_tsx",
-      "community": 19,
+      "community": 3,
       "norm_label": "dialog.tsx"
     },
     {
@@ -1224,7 +1224,7 @@
       "source_file": "components/common/Dialog.tsx",
       "source_location": "L6",
       "id": "common_dialog_dialog",
-      "community": 19,
+      "community": 3,
       "norm_label": "dialog()"
     },
     {
@@ -1233,7 +1233,7 @@
       "source_file": "components/common/ScrollArea.tsx",
       "source_location": "L1",
       "id": "components_common_scrollarea_tsx",
-      "community": 8,
+      "community": 3,
       "norm_label": "scrollarea.tsx"
     },
     {
@@ -1242,7 +1242,7 @@
       "source_file": "components/common/ScrollArea.tsx",
       "source_location": "L4",
       "id": "common_scrollarea_scrollarea",
-      "community": 8,
+      "community": 3,
       "norm_label": "scrollarea()"
     },
     {
@@ -1863,7 +1863,7 @@
       "source_file": "app/(protected)/(therapist)/activity/components/EvaluationCriteriaDialog.tsx",
       "source_location": "L1",
       "id": "app_protected_therapist_activity_components_evaluationcriteriadialog_tsx",
-      "community": 19,
+      "community": 3,
       "norm_label": "evaluationcriteriadialog.tsx"
     },
     {
@@ -1872,7 +1872,7 @@
       "source_file": "app/(protected)/(therapist)/activity/components/EvaluationCriteriaDialog.tsx",
       "source_location": "L7",
       "id": "components_evaluationcriteriadialog_evaluationcriteriadialog",
-      "community": 19,
+      "community": 3,
       "norm_label": "evaluationcriteriadialog()"
     },
     {
@@ -1881,7 +1881,7 @@
       "source_file": "app/(protected)/(therapist)/activity/components/EvaluationCriteriaDialog.tsx",
       "source_location": "L29",
       "id": "components_evaluationcriteriadialog_criteriatext",
-      "community": 19,
+      "community": 3,
       "norm_label": "criteriatext()"
     },
     {
@@ -1978,7 +1978,7 @@
       "label": "PageReadabilityEvaluator()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
-      "source_location": "L4",
+      "source_location": "L9",
       "id": "components_pagereadabilityevaluator_pagereadabilityevaluator",
       "community": 3,
       "norm_label": "pagereadabilityevaluator()"
@@ -1987,7 +1987,7 @@
       "label": "KeyValueTable()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
-      "source_location": "L32",
+      "source_location": "L81",
       "id": "components_pagereadabilityevaluator_keyvaluetable",
       "community": 3,
       "norm_label": "keyvaluetable()"
@@ -2735,7 +2735,7 @@
       "file_type": "code",
       "source_file": "components/common/Dialog.tsx",
       "source_location": "L6",
-      "community": 19,
+      "community": 3,
       "norm_label": "evaluationcriteriadialog()",
       "id": "common_dialog_evaluationcriteriadialog"
     },
@@ -5135,6 +5135,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx",
+      "target": "components_common_dialog_tsx"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryEditSummary.tsx",
       "source_location": "L5",
       "weight": 1.0,
@@ -5161,6 +5172,17 @@
       "confidence_score": 1.0,
       "source": "components_common_dialog_tsx",
       "target": "common_dialog_evaluationcriteriadialog"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/PageReadabilityEvaluator.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_protected_therapist_activity_components_pagereadabilityevaluator_tsx",
+      "target": "components_common_scrollarea_tsx"
     },
     {
       "relation": "contains",
@@ -5389,9 +5411,9 @@
       "source_file": "app/(protected)/(therapist)/activity/components/StoryPageImage.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_protected_therapist_activity_components_storypageimage_tsx",
-      "target": "app_protected_types_ts",
-      "confidence_score": 1.0
+      "target": "app_protected_types_ts"
     },
     {
       "relation": "imports_from",
@@ -5660,9 +5682,9 @@
       "source_file": "app/(protected)/(therapist)/activity/components/StoryPageImage.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_protected_therapist_activity_components_storypageimage_tsx",
-      "target": "protected_types_socialstoryschema",
-      "confidence_score": 1.0
+      "target": "protected_types_socialstoryschema"
     },
     {
       "relation": "imports",
@@ -8041,5 +8063,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "f80dcdaa2e51c02afebd5a81926337bf3dbe9466"
+  "built_at_commit": "d2203ebd6a0d958a77294791c09aa3a40df8d10b"
 }
