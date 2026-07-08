@@ -52,7 +52,7 @@
       "label": "nextConfig",
       "file_type": "code",
       "source_file": "next.config.ts",
-      "source_location": "L3",
+      "source_location": "L7",
       "id": "navia_platform_next_config_nextconfig",
       "community": 14,
       "norm_label": "nextconfig"
@@ -1933,7 +1933,7 @@
       "label": "MetadataBadge()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryCard.tsx",
-      "source_location": "L43",
+      "source_location": "L45",
       "id": "components_socialstorycard_metadatabadge",
       "community": 23,
       "norm_label": "metadatabadge()"
@@ -8162,5 +8162,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ad0c9a6866ece5387bafad1331c3d3098b336116"
+  "built_at_commit": "9356cf4c856eaa4f6ef8d10e25a500a9d8f64c76"
 }

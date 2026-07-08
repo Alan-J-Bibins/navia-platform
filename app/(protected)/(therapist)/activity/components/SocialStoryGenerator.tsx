@@ -22,7 +22,7 @@ export default function SocialStoryGenerator({
         defaultValues: {
             prompt: '',
             generateImages: true,
-            stylePrompt: 'Heartwarming, minimalist illustration.The style is cozy slice-of-life, featuring simple cute character designs with dot eyes and rosy blush cheeks. Soft pastel color palette with muted blues, warm creams, and gentle peachy tones. Delicate, clean line art. Warm, nostalgic atmosphere, smooth gradients, subtle shading and texture, clean digital art.',
+            stylePrompt: 'Heartwarming, minimalist illustration.The style is cozy slice-of-life, featuring simple cute character designs with dot eyes and rosy blush cheeks. Soft pastel color palette with muted blues, warm creams, and gentle peachy tones. Delicate, clean line art. Warm, nostalgic atmosphere, smooth gradients, subtle shading and texture, clean digital art. Images should take up the entire frame and not be cropped',
         },
         onSubmit: async ({ value }) => {
             if (!value.prompt.trim()) return;
@@ -81,7 +81,8 @@ export default function SocialStoryGenerator({
                 };
 
                 abortController.current = new AbortController();
-                const apiUrl = process.env.NEXT_API_URL || 'http://localhost:8000'
+                const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+                console.log(apiUrl);
 
                 const response = await fetch(
                     `${apiUrl}/activity/social_story/`,
@@ -140,6 +141,7 @@ export default function SocialStoryGenerator({
                                         target_age: learnerData.age,
                                         functional_word_range: learnerData.functionalWordRange,
                                         verbal_ability: learnerData.verbalAbility ?? undefined,
+                                        target_gender: learnerData.gender,
                                         triggers: (learnerData.sensoryTriggers as Record<string, string>) ?? undefined,
                                         nationality: learnerData.nationality,
                                         style_prompt: stylePrompt,

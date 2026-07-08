@@ -19,6 +19,7 @@ export type SocialStorySchema = {
 
 export type SocialStoryMetadata = {
     target_age: number;
+    target_gender?: "male" | "female";
     functional_word_range?: string;
     verbal_ability?: string;
     triggers?: Record<string, string>

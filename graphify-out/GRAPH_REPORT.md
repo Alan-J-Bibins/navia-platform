@@ -1,7 +1,7 @@
-# Graph Report - navia-platform  (2026-07-08)
+# Graph Report - navia-platform  (2026-07-09)
 
 ## Corpus Check
-- 69 files · ~14,565 words
+- 69 files · ~14,614 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ad0c9a68`
+- Built from commit: `9356cf4c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

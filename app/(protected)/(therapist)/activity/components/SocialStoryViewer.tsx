@@ -101,7 +101,7 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
 
     const searchParams = useSearchParams();
     const shouldGenerateImages = searchParams.get('generateImages') === 'true';
-    const apiUrl = process.env.NEXT_API_URL || 'http://localhost:8000';
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
 
     // ── Confirmed overview (read-only grid) ────────────────────────

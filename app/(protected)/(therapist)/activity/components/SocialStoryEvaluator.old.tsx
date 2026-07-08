@@ -14,7 +14,7 @@ export default function SocialStoryEvaluator({
     story: SocialStorySchema;
 }) {
     const [toggleSection, setToggleSection] = useState(false);
-    const apiUrl = process.env.NEXT_API_URL || 'http://localhost:8000';
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
 
     const { mutate, data, isPending, error } = useMutation<
