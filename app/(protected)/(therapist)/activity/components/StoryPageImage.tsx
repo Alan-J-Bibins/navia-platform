@@ -1,11 +1,12 @@
 'use client';
 import { Button } from '@base-ui/react';
-import { DotsThreeVerticalIcon, ImageSquareIcon, InfoIcon, XIcon } from '@phosphor-icons/react';
+import { DotsThreeVerticalIcon, ImageSquareIcon, InfoIcon, SparkleIcon, TrashIcon, XIcon } from '@phosphor-icons/react';
 import { useSingleImageGeneration } from '../../hooks/useSingleImageGeneration';
 import { useSocialStoryStore } from '../../stores/useSocialStoryStore';
 import { SocialStorySchema } from '@/app/(protected)/types';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Menu from '@/components/common/Menu';
+import { useAppForm } from '@/lib/form';
 
 // Auto-generate trigger — must be wrapped in Suspense
 function AutoGenerateTrigger({ pageIndex, initialPrompt, shouldGenerate, stylePrompt }: {
@@ -79,39 +80,23 @@ export default function StoryPageImage({
                 />
             )}
             {fullImageUrl && !isGenerating ? (
-                <div className='h-full w-full relative'>
-                    <Menu
-                        trigger={
-                            <Button className="absolute right-3 top-3 button-primary p-1">
-                                <DotsThreeVerticalIcon size={20} />
-                            </Button>
-                        }
-                        items={[
-                            { label: "Regenerate", onClick: () => generate(initialPrompt + "\n" + stylePrompt + "\nRegenerate this image") },
-                            { label: "Discard Image", onClick: discardImage },
-                        ]}
-                        positionerProps={{ side: 'bottom', align: 'end', sideOffset: 6 }}
-                    />
-                    <div className="absolute left-3 top-3 group/prompt">
-                        <button className="p-1 bg-white/80 hover:bg-white rounded-full shadow-sm transition-all">
-                            <InfoIcon size={16} className="text-mineshaft-600" />
-                        </button>
-                        <div className="absolute left-0 top-full mt-2 w-64 p-3 bg-white rounded-2xl shadow-lg border border-merino-200 text-xs text-mineshaft-700
-                        opacity-0 invisible group-hover/prompt:opacity-100 group-hover/prompt:visible transition-all z-10">
-                            <p className="font-medium mb-1 text-mineshaft-900">Prompt:</p>
-                            <p className="line-clamp-6">{initialPrompt}</p>
-                            <p className="font-medium mt-2 mb-1 text-mineshaft-900">Style Prompt:</p>
-                            <p className="line-clamp-6">{stylePrompt}</p>
-                        </div>
-                    </div>
-
-
+                <div className="h-full w-full relative group/drawer overflow-hidden">
                     <img
                         src={fullImageUrl}
                         alt={initialPrompt}
                         className="w-full max-h-72 object-cover"
                     />
+                    <ImageOptionsDrawer
+                        pageIndex={pageIndex}
+                        initialPrompt={initialPrompt}
+                        stylePrompt={stylePrompt}
+                        isGenerating={isGenerating}
+                        autoSaveAction={autoSaveAction}
+                        onGenerate={(combinedPrompt) => generate(combinedPrompt)}
+                        onDiscard={discardImage}
+                    />
                 </div>
+
             ) : isGenerating ? (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-4 p-6">
                     <div className="w-full max-w-xs">
@@ -223,5 +208,124 @@ function ImageUploader({ pageIndex, onUploadSuccess, onUploadError }: {
                 Upload Image
             </Button>
         </>
+    );
+}
+
+function ImageOptionsDrawer({
+    pageIndex,
+    initialPrompt,
+    stylePrompt,
+    onGenerate,
+    onDiscard,
+    isGenerating,
+    autoSaveAction,
+
+}: {
+    pageIndex: number;
+    initialPrompt: string;
+    stylePrompt?: string;
+    onGenerate: (combinedPrompt: string) => void;
+    onDiscard: () => void;
+    isGenerating: boolean;
+    autoSaveAction: (story: SocialStorySchema) => Promise<void>;
+
+}) {
+
+    const setPageVisualPrompt = useSocialStoryStore(s => s.setPageVisualPrompt);
+    const setStylePrompt = useSocialStoryStore(s => s.setStylePrompt);
+    const form = useAppForm({
+        defaultValues: {
+            initialPrompt: initialPrompt,
+            stylePrompt: stylePrompt ?? '',
+        },
+        onSubmit: async ({ value }) => {
+            // Update prompts in store
+            setPageVisualPrompt(pageIndex, value.initialPrompt);
+            setStylePrompt(value.stylePrompt);
+
+            // Build combined prompt for generation
+            const combined = [value.initialPrompt, value.stylePrompt, 'Regenerate this image']
+                .filter(Boolean)
+                .join('\n');
+
+            // Save to DB
+            const state = useSocialStoryStore.getState();
+            const storyToSave: SocialStorySchema = {
+                ...state.originalStory,
+                pages: state.history.map(ph => ph.states[ph.index]),
+            };
+            await autoSaveAction(storyToSave);
+
+            // Generate with new prompts
+            onGenerate(combined);
+        },
+
+    });
+
+    // Sync form values when props change (e.g., page switch)
+    useEffect(() => {
+        form.setFieldValue('initialPrompt', initialPrompt);
+    }, [initialPrompt]);
+
+    useEffect(() => {
+        form.setFieldValue('stylePrompt', stylePrompt ?? '');
+    }, [stylePrompt]);
+
+    return (
+        <div
+            className="absolute inset-x-0 bottom-0 z-20
+                       bg-white/80 backdrop-blur-sm border-t border-merino-300
+                       rounded-b-2xl shadow-lg
+                       translate-y-full group-hover/drawer:translate-y-0
+                       transition-transform duration-800 ease-out-quint
+                       flex flex-col gap-2 p-3"
+        >
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    form.handleSubmit();
+                }}
+                className="flex flex-col gap-2 text-xs"
+            >
+                <form.AppField name="initialPrompt">
+                    {(field) => (
+                        <field.AppTextarea
+                            label="Prompt"
+                            rows={2}
+                            disabled={isGenerating}
+                        />
+                    )}
+                </form.AppField>
+
+                <form.AppField name="stylePrompt">
+                    {(field) => (
+                        <field.AppTextarea
+                            label="Style Prompt"
+                            rows={4}
+                            disabled={isGenerating}
+                        />
+                    )}
+                </form.AppField>
+
+                <div className="flex items-center gap-2 mt-1">
+                    <Button
+                        type="submit"
+                        disabled={isGenerating}
+                        className="button-primary flex-1 text-xs py-1.5 flex items-center justify-center gap-1.5"
+                    >
+                        <SparkleIcon size={14} weight="fill" />
+                        {isGenerating ? 'Generating…' : 'Regenerate'}
+                    </Button>
+                    <Button
+                        onClick={onDiscard}
+                        disabled={isGenerating}
+                        className="button-destructive text-xs px-3 py-1.5 flex items-center gap-1"
+                    >
+                        <TrashIcon size={14} />
+                        Discard
+                    </Button>
+                </div>
+            </form>
+        </div>
     );
 }

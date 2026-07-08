@@ -35,6 +35,8 @@ interface SocialStoryState {
     resetToEditing: () => void;
     setImageProgress: (pageIndex: number, progress: Partial<ImageGenerationProgress>) => void;
     clearImageProgress: (pageIndex: number) => void;
+    setPageVisualPrompt: (pageIndex: number, prompt: string) => void;
+    setStylePrompt: (prompt: string) => void;
 }
 
 // ── Helpers ────────────────────────────────────────────────────────
@@ -169,6 +171,35 @@ export const useSocialStoryStore = create<SocialStoryState>((set) => ({
         set((state) => {
             const { [pageIndex]: _, ...rest } = state.imageProgress;
             return { imageProgress: rest };
+        }),
+
+    setPageVisualPrompt: (pageIndex, prompt) =>
+        set((state) => {
+            const pageHistory = state.history[pageIndex];
+            const current = pageHistory.states[pageHistory.index];
+            const updatedPage: StoryPage = { ...current, visual_prompt: prompt };
+
+            const newStates = [...pageHistory.states];
+            newStates[pageHistory.index] = updatedPage;
+
+            const newHistory = [...state.history];
+            newHistory[pageIndex] = { ...pageHistory, states: newStates };
+
+            return { history: newHistory };
+        }),
+
+    setStylePrompt: (prompt) =>
+        set((state) => {
+            const currentMetadata = state.originalStory.metadata ?? { target_age: 0 };
+            return {
+                originalStory: {
+                    ...state.originalStory,
+                    metadata: {
+                        ...currentMetadata,
+                        style_prompt: prompt,
+                    },
+                },
+            };
         }),
 }));
 
