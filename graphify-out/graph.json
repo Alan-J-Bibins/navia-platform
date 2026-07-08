@@ -2122,7 +2122,7 @@
       "label": "hasPageChanges()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "id": "components_socialstoryviewer_haspagechanges",
       "community": 23,
       "norm_label": "haspagechanges()"
@@ -2131,7 +2131,7 @@
       "label": "SocialStoryViewer()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "id": "components_socialstoryviewer_socialstoryviewer",
       "community": 23,
       "norm_label": "socialstoryviewer()"
@@ -2140,7 +2140,7 @@
       "label": "PageEditor()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
-      "source_location": "L258",
+      "source_location": "L269",
       "id": "components_socialstoryviewer_pageeditor",
       "community": 23,
       "norm_label": "pageeditor()"
@@ -8063,5 +8063,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "d2203ebd6a0d958a77294791c09aa3a40df8d10b"
+  "built_at_commit": "a74d89ed528ced7e637331f36fc43afb6db7c3cd"
 }

@@ -19,19 +19,19 @@ export default function SocialStoryEvaluator({
 }) {
 
     const metricData: Array<{ criterion: string, test: string, result: string }> = [
-        { test: "Goal Alignment", criterion: "1", result: metrics?.goal_alignment ? `${metrics.goal_alignment}/5` : "N/A" },
-        { test: "Structural Cohesion", criterion: "3", result: metrics?.structural_cohesion ? `${metrics.structural_cohesion}/5` : "N/A" },
-        { test: "Readability Guardrails", criterion: "4", result: metrics?.passed_all_guardrails ? 'PASS' : 'FAIL' },
-        { test: "Absolute Constraints", criterion: "5", result: metrics?.absolute_constraints ? 'FAIL' : 'PASS' },
-        { test: "Second Person Pronouns", criterion: "5", result: metrics?.second_person_pronouns ? 'FAIL' : 'PASS' },
-        { test: "Contextual Rationale", criterion: "6", result: metrics?.contextual_rationale ? `${metrics.contextual_rationale}/5` : "N/A" },
-        { test: "Celebratory Framing", criterion: "7", result: metrics?.celebratory_framing ? `${metrics.celebratory_framing}/5` : "N/A" },
-        { test: "Sentence Ratio", criterion: "8", result: metrics?.sentence_ratio_criteria ? 'PASS' : 'FAIL' },
+        { test: "Goal Alignment", criterion: "One Philosophy, Definition, and Goal (Criterion 1)", result: metrics?.goal_alignment ? `${metrics.goal_alignment}/5` : "N/A" },
+        { test: "Structural Cohesion", criterion: "Structure (Criterion 3)", result: metrics?.structural_cohesion ? `${metrics.structural_cohesion}/5` : "N/A" },
+        { test: "Readability Guardrails", criterion: "Format (Criterion 4)", result: metrics?.passed_all_guardrails ? 'PASS' : 'FAIL' },
+        { test: "Absolute Constraints", criterion: "Tone (Criterion 5)", result: metrics?.absolute_constraints ? 'FAIL' : 'PASS' },
+        { test: "Second Person Pronouns", criterion: "Tone (Criterion 5)", result: metrics?.second_person_pronouns ? 'FAIL' : 'PASS' },
+        { test: "Contextual Rationale", criterion: "Questions (Criterion 6)", result: metrics?.contextual_rationale ? `${metrics.contextual_rationale}/5` : "N/A" },
+        { test: "Celebratory Framing", criterion: "Celebrate (Criterion 7)", result: metrics?.celebratory_framing ? `${metrics.celebratory_framing}/5` : "N/A" },
+        { test: "Sentence Ratio", criterion: "Formula (Criterion 8)", result: metrics?.sentence_ratio_criteria ? 'PASS' : 'FAIL' },
     ]
     return (
         <div className="box flex flex-col gap-3">
             <h4 className="title">Social Story Evaluator</h4>
-            {isLoading && <div><div className="skeleton w-full h-20"></div><Button className="button-destructive" onClick={onCancel}> Cancel </Button></div>}
+            {isLoading && <div><div className="skeleton w-full h-20"></div><Button className="button-destructive w-full mt-2" onClick={onCancel}> Cancel </Button></div>}
             {isError && error && (<div className="p-3 w-full border rounded-2xl text-sm font-medium button-destructive block shadow-none">Error: {error.message}</div>)}
             {metrics && (
                 <KeyValueTable data={metricData} />

@@ -3,9 +3,10 @@ import { useRef, useState, useMemo } from 'react';
 import {
     BookIcon, PencilIcon, ArrowUUpLeftIcon, ArrowUUpRightIcon,
     TrashIcon, ChecksIcon, ArrowLeftIcon, ArrowRightIcon,
+    ImageBrokenIcon,
 } from '@phosphor-icons/react';
 import { ReactFlipBook } from '@vuvandinh203/react-flipbook';
-import { Button } from '@base-ui/react';
+import { Avatar, Button } from '@base-ui/react';
 import StoryPageImage from './StoryPageImage';
 import { useSocialStoryStore } from '../../stores/useSocialStoryStore';
 import { SocialStorySchema } from '@/app/(protected)/types';
@@ -108,7 +109,17 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                 <div className="grid grid-cols-4 w-full h-full">
                     {story.pages.map((page) => (
                         <div key={page.page_number} className="p-3 text-sm">
-                            <img src={`http://localhost:8000${page.image_path}`} className="rounded-2xl"/>
+                            <Avatar.Root>
+                                <Avatar.Image
+                                    src={`http://localhost:8000${page.image_path}`}
+                                    className='object-contain w-full rounded-2xl'
+                                />
+                                <Avatar.Fallback >
+                                    <div className='size-40 rounded-2xl bg-merino-200 border border-merino-300 flex items-center justify-center'>
+                                        <ImageBrokenIcon size={48} className="text-merino-400" />
+                                    </div>
+                                </Avatar.Fallback>
+                            </Avatar.Root>
                             {page.sentences.map((sentence) => (
                                 <p key={sentence.id}>{sentence.text}</p>
                             ))}
@@ -173,7 +184,7 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                         drawShadow={true}
                         maxShadowOpacity={0.4}
                         height={450}
-                        size="fixed"
+                        size="stretch"
                         currentPage={activePage}
                         onPageChange={(page) => setActivePage(page)}
                         useMouseEvents={false}

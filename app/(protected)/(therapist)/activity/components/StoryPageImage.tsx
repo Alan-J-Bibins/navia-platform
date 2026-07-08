@@ -73,8 +73,8 @@ export default function StoryPageImage({
                     shouldGenerate={autoGenerate && !fullImageUrl}
                 />
             )}
-            {fullImageUrl ? (
-                <div className='h-72 w-full relative'>
+            {fullImageUrl && !isGenerating ? (
+                <div className='h-full w-full relative'>
                     <Menu
                         trigger={
                             <Button className="absolute right-3 top-3 button-primary p-1">
@@ -82,7 +82,7 @@ export default function StoryPageImage({
                             </Button>
                         }
                         items={[
-                            { label: "Regenerate", onClick: () => { } },
+                            { label: "Regenerate", onClick: () => generate(initialPrompt+"\nRegenerate this image") },
                             { label: "Discard Image", onClick: discardImage },
                         ]}
                         positionerProps={{ side: 'bottom', align: 'end' }}
