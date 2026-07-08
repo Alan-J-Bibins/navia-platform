@@ -11,6 +11,7 @@ import StoryPageImage from './StoryPageImage';
 import { useSocialStoryStore } from '../../stores/useSocialStoryStore';
 import { SocialStorySchema } from '@/app/(protected)/types';
 import { useSearchParams } from 'next/navigation';
+import ScrollArea from '@/components/common/ScrollArea';
 
 // Helper
 function hasPageChanges(
@@ -183,8 +184,8 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                         flippingTime={850}
                         drawShadow={true}
                         maxShadowOpacity={0.4}
-                        height={450}
-                        size="stretch"
+                        height={500}
+                        size="fixed"
                         currentPage={activePage}
                         onPageChange={(page) => setActivePage(page)}
                         useMouseEvents={false}
@@ -194,7 +195,8 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                         {story.pages.map((page, pageIndex) => {
                             const isEditing = editingPage === pageIndex;
                             return (
-                                <div key={pageIndex} className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex items-center flex-col justify-center">
+                                <div key={pageIndex} className="border border-merino-300 min-w-96 h-60 rounded-2xl bg-pampas-100 p-6 flex
+                                items-center flex-col justify-center">
                                     <StoryPageImage
                                         autoSaveAction={autoSaveAction}
                                         pageIndex={pageIndex}
@@ -203,7 +205,7 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                                         autoGenerate={shouldGenerateImages}
                                     />
 
-                                    <div className="text-xl w-full">
+                                    <div className="text-lg leading-snug w-full mt-3 flex-1">
                                         {isEditing ? (
                                             <PageEditor
                                                 initialText={editText}
@@ -211,17 +213,19 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                                                 onCancel={handleCancelEdit}
                                             />
                                         ) : (
-                                            <div className="relative group/page">
-                                                {page.sentences.map((sentence) => (
-                                                    <p key={sentence.id} className="flex-1">{sentence.text}</p>
-                                                ))}
-                                                <button
-                                                    onClick={() => handleStartEdit(pageIndex)}
-                                                    className="absolute top-0 right-0 opacity-0 group-hover/page:opacity-100 transition-all p-1 hover:bg-merino-200 rounded-full"
-                                                >
-                                                    <PencilIcon size={16} />
-                                                </button>
-                                            </div>
+                                            <ScrollArea>
+                                                <div className="relative group/page max-h-36 flex-1">
+                                                    {page.sentences.map((sentence) => (
+                                                        <p key={sentence.id} className="flex-1">{sentence.text}</p>
+                                                    ))}
+                                                    <button
+                                                        onClick={() => handleStartEdit(pageIndex)}
+                                                        className="absolute top-0 right-0 opacity-0 group-hover/page:opacity-100 transition-all p-1 hover:bg-merino-200 rounded-full"
+                                                    >
+                                                        <PencilIcon size={16} />
+                                                    </button>
+                                                </div>
+                                            </ScrollArea>
                                         )}
                                     </div>
                                 </div>

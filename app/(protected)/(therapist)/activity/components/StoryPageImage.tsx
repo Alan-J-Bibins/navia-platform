@@ -85,7 +85,7 @@ export default function StoryPageImage({
                             { label: "Regenerate", onClick: () => generate(initialPrompt+"\nRegenerate this image") },
                             { label: "Discard Image", onClick: discardImage },
                         ]}
-                        positionerProps={{ side: 'bottom', align: 'end' }}
+                        positionerProps={{ side: 'bottom', align: 'end', sideOffset: 6}}
                     />
                     <img
                         src={fullImageUrl}

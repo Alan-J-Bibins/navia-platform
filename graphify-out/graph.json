@@ -2122,7 +2122,7 @@
       "label": "hasPageChanges()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "id": "components_socialstoryviewer_haspagechanges",
       "community": 23,
       "norm_label": "haspagechanges()"
@@ -2131,7 +2131,7 @@
       "label": "SocialStoryViewer()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "id": "components_socialstoryviewer_socialstoryviewer",
       "community": 23,
       "norm_label": "socialstoryviewer()"
@@ -2140,7 +2140,7 @@
       "label": "PageEditor()",
       "file_type": "code",
       "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
-      "source_location": "L269",
+      "source_location": "L273",
       "id": "components_socialstoryviewer_pageeditor",
       "community": 23,
       "norm_label": "pageeditor()"
@@ -5185,6 +5185,17 @@
       "target": "components_common_scrollarea_tsx"
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(protected)/(therapist)/activity/components/SocialStoryViewer.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "app_protected_therapist_activity_components_socialstoryviewer_tsx",
+      "target": "components_common_scrollarea_tsx",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/common/ScrollArea.tsx",
@@ -8063,5 +8074,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a74d89ed528ced7e637331f36fc43afb6db7c3cd"
+  "built_at_commit": "8db1ed25d8558b72984054edfc0e8d2a81503328"
 }

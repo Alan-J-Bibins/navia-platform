@@ -1,16 +1,16 @@
 # Graph Report - navia-platform  (2026-07-08)
 
 ## Corpus Check
-- 68 files · ~13,926 words
+- 68 files · ~13,958 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 322 nodes · 492 edges · 26 communities (17 shown, 9 thin omitted)
+- 322 nodes · 493 edges · 26 communities (17 shown, 9 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a74d89ed`
+- Built from commit: `8db1ed25`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -127,7 +127,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `dependencies` connect `Community 2` to `Community 1`?**
   _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Why does `SocialStorySchema` connect `Community 23` to `Community 19`, `Community 21`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **What connects `config`, `config`, `nextConfig` to the rest of the system?**
   _134 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**

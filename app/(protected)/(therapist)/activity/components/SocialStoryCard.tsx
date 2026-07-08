@@ -26,7 +26,7 @@ export default function SocialStoryCard({
                 <Avatar.Root>
                     <Avatar.Image
                         src={`http://localhost:8000${story.pages[0].image_path}`}
-                        className='object-cover size-40 rounded-2xl'
+                        className='object-cover size-50 rounded-2xl'
                     />
                     <Avatar.Fallback >
                         <div className='size-40 rounded-2xl bg-merino-200 border border-merino-300 flex items-center justify-center'>

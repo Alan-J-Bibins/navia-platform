@@ -58,34 +58,30 @@ export default function SocialStoryContainer({
     useImageGeneration(story, generateImages);
 
     // ── Auto-save when image generation completes ──────────────────
-    const lastSavedProgress = useRef<Record<number, string>>({});
+    const lastSavedImagePaths = useRef<Record<number, string>>({});
 
     useEffect(() => {
-        // Check if any image just completed
-        const completedPages = Object.entries(imageProgress)
-            .filter(([pageIndexStr, progress]) => {
-                const pageIndex = parseInt(pageIndexStr);
-                const key = `${pageIndex}-${progress.status}`;
-                const isNew = progress.status === 'complete' && lastSavedProgress.current[pageIndex] !== key;
-                if (isNew) {
-                    lastSavedProgress.current[pageIndex] = key;
-                }
-                return isNew;
-            })
-            .map(([pageIndexStr]) => parseInt(pageIndexStr));
+        const state = useSocialStoryStore.getState();
+        const currentStory: SocialStorySchema = {
+            ...state.originalStory,
+            pages: state.history.map(ph => ph.states[ph.index]),
+        };
 
-        if (completedPages.length > 0) {
-            // Get the latest story state and save
-            const state = useSocialStoryStore.getState();
-            const storyToSave: SocialStorySchema = {
-                ...state.originalStory,
-                pages: state.history.map(ph => ph.states[ph.index]),
-            };
-            autoSaveAction(storyToSave).catch(err => {
+        const changedPages = currentStory.pages
+            .map((page, index) => ({ index, imagePath: page.image_path }))
+            .filter(({ index, imagePath }) =>
+                imagePath && lastSavedImagePaths.current[index] !== imagePath
+            );
+
+        if (changedPages.length > 0) {
+            changedPages.forEach(({ index, imagePath }) => {
+                lastSavedImagePaths.current[index] = imagePath ?? "";
+            });
+            autoSaveAction(currentStory).catch(err => {
                 console.error('Auto-save failed:', err);
             });
         }
-    }, [imageProgress, autoSaveAction]);
+    }, [history, autoSaveAction]);
 
     // Auto-evaluate when entering confirmed phase
     useEffect(() => {
