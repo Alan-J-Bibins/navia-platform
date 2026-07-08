@@ -43,6 +43,7 @@ export default function StoryPageImage({
     const progress = useSocialStoryStore(s => s.imageProgress[pageIndex]);
     const clearImageProgress = useSocialStoryStore(s => s.clearImageProgress);
     const clearPageImage = useSocialStoryStore(s => s.clearPageImage);
+    const setPageImage = useSocialStoryStore(s => s.setPageImage)
 
     const discardImage = async () => {
         clearImageProgress(pageIndex);
@@ -82,15 +83,15 @@ export default function StoryPageImage({
                             </Button>
                         }
                         items={[
-                            { label: "Regenerate", onClick: () => generate(initialPrompt+"\nRegenerate this image") },
+                            { label: "Regenerate", onClick: () => generate(initialPrompt + "\nRegenerate this image") },
                             { label: "Discard Image", onClick: discardImage },
                         ]}
-                        positionerProps={{ side: 'bottom', align: 'end', sideOffset: 6}}
+                        positionerProps={{ side: 'bottom', align: 'end', sideOffset: 6 }}
                     />
                     <img
                         src={fullImageUrl}
                         alt={initialPrompt}
-                        className="w-full h-full object-contain"
+                        className="w-full max-h-72 object-cover"
                     />
                 </div>
             ) : isGenerating ? (
@@ -116,19 +117,93 @@ export default function StoryPageImage({
                     </Button>
                 </div>
             ) : (
+                // In the empty state section:
                 <div className="w-full h-full flex flex-col items-center justify-center gap-3">
                     <ImageSquareIcon size={64} weight="fill" className="text-merino-400" />
                     {isError && (
                         <p className="text-xs text-red-600 text-center px-4">{progress?.message}</p>
                     )}
-                    <Button
-                        className="button-primary"
-                        onClick={() => generate(initialPrompt)}
-                    >
+                    <Button className="button-primary" onClick={() => generate(initialPrompt)}>
                         {isError ? 'Retry' : 'Generate Image'}
                     </Button>
+                    <ImageUploader
+                        pageIndex={pageIndex}
+                        onUploadSuccess={async (imageUrl) => {
+                            setPageImage(pageIndex, imageUrl);
+                            const state = useSocialStoryStore.getState();
+                            const storyToSave: SocialStorySchema = {
+                                ...state.originalStory,
+                                pages: state.history.map(ph => ph.states[ph.index]),
+                            };
+                            await autoSaveAction(storyToSave);
+                        }}
+                    />
                 </div>
             )}
         </div>
+    );
+}
+
+function ImageUploader({ pageIndex, onUploadSuccess, onUploadError }: {
+    pageIndex: number;
+    onUploadSuccess: (imageUrl: string) => void;
+    onUploadError?: (error: string) => void;
+}) {
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const setImageProgress = useSocialStoryStore(s => s.setImageProgress);
+
+    const handleClick = () => fileInputRef.current?.click();
+
+    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        e.target.value = ''; // Reset so same file can be re-selected
+
+        if (!file.type.startsWith('image/')) {
+            const msg = 'Please select an image file';
+            onUploadError?.(msg);
+            return;
+        }
+
+        try {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const response = await fetch('/api/upload-image', {
+                method: 'POST',
+                body: formData,
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({ error: 'Upload failed' }));
+                throw new Error(errorData.error || 'Upload failed');
+            }
+
+            const data = await response.json();
+            onUploadSuccess(data.url);
+        } catch (err) {
+            const msg = (err as Error).message || 'Upload failed';
+            onUploadError?.(msg);
+            setImageProgress(pageIndex, {
+                status: 'error',
+                message: msg,
+                percent: 0,
+            });
+        }
+    };
+
+    return (
+        <>
+            <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleFileChange}
+            />
+            <Button className="button-secondary" onClick={handleClick}>
+                Upload Image
+            </Button>
+        </>
     );
 }
