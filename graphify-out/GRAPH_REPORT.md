@@ -1,16 +1,16 @@
 # Graph Report - navia-platform  (2026-07-09)
 
 ## Corpus Check
-- 69 files · ~14,880 words
+- 69 files · ~15,445 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 327 nodes · 501 edges · 26 communities (17 shown, 9 thin omitted)
+- 335 nodes · 512 edges · 25 communities (18 shown, 7 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8d451b67`
+- Built from commit: `0ca79552`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -18,7 +18,6 @@
 - [[_COMMUNITY_Community 0|Community 0]]
 - [[_COMMUNITY_Community 1|Community 1]]
 - [[_COMMUNITY_Community 2|Community 2]]
-- [[_COMMUNITY_Community 3|Community 3]]
 - [[_COMMUNITY_Community 5|Community 5]]
 - [[_COMMUNITY_Community 6|Community 6]]
 - [[_COMMUNITY_Community 7|Community 7]]
@@ -63,7 +62,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (26 total, 9 thin omitted)
+## Communities (25 total, 7 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.10
@@ -78,8 +77,12 @@ Cohesion: 0.08
 Nodes (25): dependencies, @base-ui/react, better-auth, compromise, compromise-sentences, dotenv, drizzle-cuid2, drizzle-orm (+17 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.10
-Nodes (15): { POST, GET }, getUser(), signIn(), signOut(), userType, authClient, ac, roles (+7 more)
+Cohesion: 0.09
+Nodes (12): { POST, GET }, manrope, metadata, signOut(), authClient, ac, roles, statement (+4 more)
+
+### Community 7 - "Community 7"
+Cohesion: 0.33
+Nodes (5): Default, Disabled, meta, Secondary, Story
 
 ### Community 9 - "Community 9"
 Cohesion: 0.33
@@ -90,41 +93,41 @@ Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
 ### Community 12 - "Community 12"
-Cohesion: 0.12
-Nodes (13): loginFormSchema, CheckboxProps, AppCheckbox(), AppInput(), AppSelect(), AppTextarea(), TextField(), { fieldContext, formContext, useFieldContext } (+5 more)
+Cohesion: 0.07
+Nodes (22): loginFormSchema, getUser(), signIn(), userType, UserRole, CheckboxProps, AppCheckbox(), AppInput() (+14 more)
 
 ### Community 19 - "Community 19"
-Cohesion: 0.10
-Nodes (16): Page(), StoryHistoryState, Change, Props, EvaluationMetrics, SentenceItem, SocialStorySchema, Props (+8 more)
+Cohesion: 0.07
+Nodes (15): PageReadabilityEvaluator(), EvaluationMetrics, AnnotatedSentence, ComprehensiveReport, EvaluationMetrics, EvaluationReportResponse, FactorResult, QualitativeMatrix (+7 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.07
-Nodes (27): register(), registerLearner(), VerbalAbilityEnum, createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, db, registerFormSchema (+19 more)
+Cohesion: 0.09
+Nodes (23): register(), registerLearner(), VerbalAbilityEnum, createLearnerSchema, FUNCTIONAL_WORD_RANGES, VERBAL_ABILITIES, db, account (+15 more)
 
 ### Community 21 - "Community 21"
 Cohesion: 0.14
 Nodes (16): Page(), getSession(), LearnerProfile(), Page(), Page(), formatDateTime(), createActivity(), deleteActivity() (+8 more)
 
 ### Community 23 - "Community 23"
-Cohesion: 0.09
-Nodes (27): PageHistory, SocialStoryContainer(), StoryHistoryAction, StoryPage, SocialStoryViewer(), AutoGenerateTrigger(), ImageOptionsDrawer(), ImageUploader() (+19 more)
+Cohesion: 0.08
+Nodes (31): Page(), PageHistory, SocialStoryContainer(), StoryHistoryAction, StoryHistoryState, Change, Props, SentenceItem (+23 more)
 
 ## Knowledge Gaps
-- **134 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+129 more)
+- **139 isolated node(s):** `config`, `config`, `nextConfig`, `eslintConfig`, `target` (+134 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `SocialStorySchema` connect `Community 19` to `Community 21`, `Community 23`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Why does `SocialStorySchema` connect `Community 23` to `Community 19`, `Community 21`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Why does `dependencies` connect `Community 2` to `Community 1`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **Why does `SocialStorySchema` connect `Community 19` to `Community 21`, `Community 23`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `SocialStorySchema` connect `Community 23` to `Community 19`, `Community 21`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **What connects `config`, `config`, `nextConfig` to the rest of the system?**
-  _134 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _139 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
