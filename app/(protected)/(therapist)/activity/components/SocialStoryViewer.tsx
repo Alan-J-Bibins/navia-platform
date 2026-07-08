@@ -101,6 +101,8 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
 
     const searchParams = useSearchParams();
     const shouldGenerateImages = searchParams.get('generateImages') === 'true';
+    const apiUrl = process.env.NEXT_API_URL || 'http://localhost:8000';
+
 
     // ── Confirmed overview (read-only grid) ────────────────────────
     if (isConfirmed) {
@@ -112,7 +114,7 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                         <div key={page.page_number} className="p-3 text-sm">
                             <Avatar.Root>
                                 <Avatar.Image
-                                    src={`http://localhost:8000${page.image_path}`}
+                                    src={`${apiUrl}${page.image_path}`}
                                     className='object-contain w-full rounded-2xl'
                                 />
                                 <Avatar.Fallback >
@@ -202,6 +204,7 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                                         pageIndex={pageIndex}
                                         imageSrc={page.image_path}
                                         initialPrompt={page.visual_prompt ?? ''}
+                                        stylePrompt={story.metadata?.style_prompt}
                                         autoGenerate={shouldGenerateImages}
                                     />
 

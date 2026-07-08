@@ -23,4 +23,5 @@ export type SocialStoryMetadata = {
     verbal_ability?: string;
     triggers?: Record<string, string>
     nationality?: string;
+    style_prompt?: string;
 }

@@ -168,3 +168,46 @@ export function AppCheckbox({
         </div>
     );
 }
+
+export function AppTextarea({
+    label,
+    ...textareaProps
+}: ComponentPropsWithoutRef<'textarea'> & { label: string }) {
+    const field = useFieldContext<string>();
+
+    return (
+        <div className="flex flex-col gap-1 w-full">
+            <label
+                htmlFor={field.name}
+                className="uppercase tracking-wide font-medium text-sm text-everglade-700"
+            >
+                {label}
+            </label>
+            <textarea
+                name={field.name}
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+                className="input-alphanumeric-field resize-y"
+                rows={4}
+                {...textareaProps}
+            />
+            {field.state.meta.errors.length > 0 && (
+                <span className="text-xs text-red-500 w-full">
+                    {field.state.meta.errors
+                        .map((error) => {
+                            if (
+                                typeof error === 'object' &&
+                                error !== null &&
+                                'message' in error
+                            ) {
+                                return (error as { message: string }).message;
+                            }
+                            return String(error);
+                        })
+                        .join(', ')}
+                </span>
+            )}
+        </div>
+    );
+}

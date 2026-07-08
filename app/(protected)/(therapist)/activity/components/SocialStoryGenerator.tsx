@@ -22,9 +22,11 @@ export default function SocialStoryGenerator({
         defaultValues: {
             prompt: '',
             generateImages: true,
+            stylePrompt: 'Heartwarming, minimalist illustration.The style is cozy slice-of-life, featuring simple cute character designs with dot eyes and rosy blush cheeks. Soft pastel color palette with muted blues, warm creams, and gentle peachy tones. Delicate, clean line art. Warm, nostalgic atmosphere, smooth gradients, subtle shading and texture, clean digital art.',
         },
         onSubmit: async ({ value }) => {
             if (!value.prompt.trim()) return;
+            const stylePrompt = value.stylePrompt;
 
             setIsLoading(true);
             setStatusMessage('Connecting to generation engine...');
@@ -79,9 +81,10 @@ export default function SocialStoryGenerator({
                 };
 
                 abortController.current = new AbortController();
+                const apiUrl = process.env.NEXT_API_URL || 'http://localhost:8000'
 
                 const response = await fetch(
-                    'http://localhost:8000/activity/social_story/',
+                    `${apiUrl}/activity/social_story/`,
                     {
                         method: 'POST',
                         headers: {
@@ -139,6 +142,7 @@ export default function SocialStoryGenerator({
                                         verbal_ability: learnerData.verbalAbility ?? undefined,
                                         triggers: (learnerData.sensoryTriggers as Record<string, string>) ?? undefined,
                                         nationality: learnerData.nationality,
+                                        style_prompt: stylePrompt,
                                     },
                                 };
                             } else if (rawData.type === 'error') {
@@ -185,8 +189,8 @@ export default function SocialStoryGenerator({
     }, []);
 
     return (
-        <div className="flex flex-col gap-4 w-full">
-            <div className="bg-merino-100 p-3 flex flex-col gap-3 rounded-2xl border border-merino-300">
+        <div className="flex flex-col gap-4 w-full h-full">
+            <div className="bg-merino-100 p-3 flex flex-col gap-3 rounded-2xl border border-merino-300 h-full">
                 <h1 className="text-everglade-600 text-sm font-medium tracking-wide uppercase">
                     Story Generator
                 </h1>
@@ -195,7 +199,7 @@ export default function SocialStoryGenerator({
                         e.preventDefault();
                         form.handleSubmit();
                     }}
-                    className="flex flex-col items-start gap-2"
+                    className="flex flex-col items-start gap-2 h-full justify-between"
                 >
                     <form.AppField name="prompt">
                         {(field) => (
@@ -207,11 +211,24 @@ export default function SocialStoryGenerator({
                         )}
                     </form.AppField>
 
-                    <form.AppField name='generateImages'>
-                        {(field) => (
-                            <field.AppCheckbox label='Generate Images?' />
-                        )}
-                    </form.AppField>
+                    <div className="p-3 w-full h-fit flex flex-col gap-3 border border-merino-300 rounded-2xl">
+                        <h4 className='title'>Image Options</h4>
+                        <form.AppField name="stylePrompt">
+                            {(field) => (
+                                <field.AppTextarea
+                                    label="Image Style"
+                                    placeholder="e.g., Minimalist, crayon illustration."
+                                    disabled={isLoading}
+                                />
+                            )}
+                        </form.AppField>
+                        <form.AppField name='generateImages'>
+                            {(field) => (
+                                <field.AppCheckbox label='Generate Images?' />
+                            )}
+                        </form.AppField>
+                    </div>
+                    <div className="flex-1" />
                     <Button
                         className="button-primary flex items-center justify-center gap-1 disabled:opacity-60 w-full"
                         type="submit"

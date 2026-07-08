@@ -8,6 +8,7 @@ export default function SocialStoryCard({
 }: {
     story: SocialStorySchema;
 }) {
+    const apiUrl = process.env.NEXT_API_URL || 'http://localhost:8000';
     return (
         <div className="flex flex-col gap-3 bg-merino-100 border border-merino-300 p-3 rounded-2xl">
             <span className="text-sm text-everglade-600 uppercase tracking-wide font-medium">
@@ -25,7 +26,7 @@ export default function SocialStoryCard({
 
                 <Avatar.Root>
                     <Avatar.Image
-                        src={`http://localhost:8000${story.pages[0].image_path}`}
+                        src={`${apiUrl}${story.pages[0].image_path}`}
                         className='object-cover size-50 rounded-2xl'
                     />
                     <Avatar.Fallback >

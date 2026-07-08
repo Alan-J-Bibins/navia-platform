@@ -88,7 +88,7 @@ export async function evaluateSocialStory(
     story: SocialStorySchema,
     signal?: AbortSignal
 ): Promise<EvaluationMetrics> {
-    const apiUrl = process.env.NAVIA_API_URL || 'http://localhost:8000';
+    const apiUrl = process.env.NEXT_API_URL || 'http://localhost:8000';
 
     const response = await fetch(`${apiUrl}/activity/social_story/evaluate`, {
         method: 'POST',

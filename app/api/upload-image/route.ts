@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 
 export async function POST(request: NextRequest) {
-    const apiUrl = process.env.NAVIA_API_URL || 'http://localhost:8000';
+    const apiUrl = process.env.NEXT_API_URL || 'http://localhost:8000';
 
     try {
         const response = await fetch(`${apiUrl}/upload-image`, {

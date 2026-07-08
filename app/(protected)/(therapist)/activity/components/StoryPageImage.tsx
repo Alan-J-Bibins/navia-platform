@@ -1,6 +1,6 @@
 'use client';
 import { Button } from '@base-ui/react';
-import { DotsThreeVerticalIcon, ImageSquareIcon, XIcon } from '@phosphor-icons/react';
+import { DotsThreeVerticalIcon, ImageSquareIcon, InfoIcon, XIcon } from '@phosphor-icons/react';
 import { useSingleImageGeneration } from '../../hooks/useSingleImageGeneration';
 import { useSocialStoryStore } from '../../stores/useSocialStoryStore';
 import { SocialStorySchema } from '@/app/(protected)/types';
@@ -8,10 +8,11 @@ import { useEffect, useRef } from 'react';
 import Menu from '@/components/common/Menu';
 
 // Auto-generate trigger — must be wrapped in Suspense
-function AutoGenerateTrigger({ pageIndex, initialPrompt, shouldGenerate }: {
+function AutoGenerateTrigger({ pageIndex, initialPrompt, shouldGenerate, stylePrompt }: {
     pageIndex: number;
     initialPrompt: string;
     shouldGenerate: boolean;
+    stylePrompt?: string;
 }) {
     const { generate } = useSingleImageGeneration(pageIndex);
     const hasTriggered = useRef(false);
@@ -19,9 +20,9 @@ function AutoGenerateTrigger({ pageIndex, initialPrompt, shouldGenerate }: {
     useEffect(() => {
         if (shouldGenerate && !hasTriggered.current) {
             hasTriggered.current = true;
-            generate(initialPrompt);
+            generate(initialPrompt + "\n" + stylePrompt);
         }
-    }, [shouldGenerate, initialPrompt, generate]);
+    }, [shouldGenerate, initialPrompt, generate, stylePrompt]);
 
     return null;
 }
@@ -32,12 +33,14 @@ export default function StoryPageImage({
     initialPrompt,
     autoGenerate = false,
     autoSaveAction,
+    stylePrompt
 }: {
     pageIndex: number;
     imageSrc?: string;
     initialPrompt: string;
     autoGenerate?: boolean;
     autoSaveAction: (story: SocialStorySchema) => Promise<void>;
+    stylePrompt?: string;
 }) {
     const { generate, cancel } = useSingleImageGeneration(pageIndex);
     const progress = useSocialStoryStore(s => s.imageProgress[pageIndex]);
@@ -62,7 +65,7 @@ export default function StoryPageImage({
     const isError = progress?.status === 'error';
 
     const fullImageUrl = imageSrc?.startsWith('/')
-        ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}${imageSrc}`
+        ? `${process.env.NEXT_API_URL || 'http://localhost:8000'}${imageSrc}`
         : imageSrc;
 
     return (
@@ -72,6 +75,7 @@ export default function StoryPageImage({
                     pageIndex={pageIndex}
                     initialPrompt={initialPrompt}
                     shouldGenerate={autoGenerate && !fullImageUrl}
+                    stylePrompt={stylePrompt}
                 />
             )}
             {fullImageUrl && !isGenerating ? (
@@ -83,11 +87,25 @@ export default function StoryPageImage({
                             </Button>
                         }
                         items={[
-                            { label: "Regenerate", onClick: () => generate(initialPrompt + "\nRegenerate this image") },
+                            { label: "Regenerate", onClick: () => generate(initialPrompt + "\n" + stylePrompt + "\nRegenerate this image") },
                             { label: "Discard Image", onClick: discardImage },
                         ]}
                         positionerProps={{ side: 'bottom', align: 'end', sideOffset: 6 }}
                     />
+                    <div className="absolute left-3 top-3 group/prompt">
+                        <button className="p-1 bg-white/80 hover:bg-white rounded-full shadow-sm transition-all">
+                            <InfoIcon size={16} className="text-mineshaft-600" />
+                        </button>
+                        <div className="absolute left-0 top-full mt-2 w-64 p-3 bg-white rounded-2xl shadow-lg border border-merino-200 text-xs text-mineshaft-700
+                        opacity-0 invisible group-hover/prompt:opacity-100 group-hover/prompt:visible transition-all z-10">
+                            <p className="font-medium mb-1 text-mineshaft-900">Prompt:</p>
+                            <p className="line-clamp-6">{initialPrompt}</p>
+                            <p className="font-medium mt-2 mb-1 text-mineshaft-900">Style Prompt:</p>
+                            <p className="line-clamp-6">{stylePrompt}</p>
+                        </div>
+                    </div>
+
+
                     <img
                         src={fullImageUrl}
                         alt={initialPrompt}
@@ -123,7 +141,7 @@ export default function StoryPageImage({
                     {isError && (
                         <p className="text-xs text-red-600 text-center px-4">{progress?.message}</p>
                     )}
-                    <Button className="button-primary" onClick={() => generate(initialPrompt)}>
+                    <Button className="button-primary" onClick={() => generate(initialPrompt + "\n" + stylePrompt + "\nRegenerate this image")}>
                         {isError ? 'Retry' : 'Generate Image'}
                     </Button>
                     <ImageUploader

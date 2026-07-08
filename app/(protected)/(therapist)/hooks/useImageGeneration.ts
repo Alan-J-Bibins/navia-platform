@@ -12,6 +12,7 @@ export function useImageGeneration(story: SocialStorySchema, enabled: boolean) {
     const setPageImage = useSocialStoryStore(s => s.setPageImage);
     const setImageProgress = useSocialStoryStore(s => s.setImageProgress);
     const hasStarted = useRef(false);
+    const stylePrompt = story.metadata?.style_prompt;
 
     useEffect(() => {
         if (!enabled || hasStarted.current) return;
@@ -46,7 +47,7 @@ export function useImageGeneration(story: SocialStorySchema, enabled: boolean) {
                     const response = await fetch('/api/generate-image', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ prompt: item.prompt }),
+                        body: JSON.stringify({ prompt: item.prompt + '\n\n' + stylePrompt }),
                         signal: controller.signal,
                     });
 
@@ -115,6 +116,10 @@ export function useImageGeneration(story: SocialStorySchema, enabled: boolean) {
                         });
                         console.error(`Image generation failed for page ${item.pageIndex + 1}:`, err);
                     }
+                } finally {
+                    const url = new URL(window.location.href);
+                    url.searchParams.delete('generateImages');
+                    window.history.replaceState({}, '', url.toString());
                 }
             }
         };

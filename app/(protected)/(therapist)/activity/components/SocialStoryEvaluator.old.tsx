@@ -14,6 +14,8 @@ export default function SocialStoryEvaluator({
     story: SocialStorySchema;
 }) {
     const [toggleSection, setToggleSection] = useState(false);
+    const apiUrl = process.env.NEXT_API_URL || 'http://localhost:8000';
+
 
     const { mutate, data, isPending, error } = useMutation<
         EvaluationReportResponse,
@@ -25,7 +27,7 @@ export default function SocialStoryEvaluator({
                 tier3_enabled: 'false',
             });
             const res = await fetch(
-                `http://localhost:8000/activity/social_story/evaluate?${params}`,
+                `${apiUrl}/activity/social_story/evaluate?${params}`,
                 {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
