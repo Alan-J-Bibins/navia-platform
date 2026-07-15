@@ -29,15 +29,21 @@ export default function SocialStoryEditSummary({
         for (let i = 0; i < originalStory.pages.length; i++) {
             const origPage = originalStory.pages[i];
             const currPage = currentStory.pages[i];
-            for (let j = 0; j < origPage.sentences.length; j++) {
+            if (!currPage) continue;
+
+            const maxLen = Math.max(origPage.sentences.length, currPage.sentences.length);
+            for (let j = 0; j < maxLen; j++) {
                 const origSentence = origPage.sentences[j];
                 const currSentence = currPage.sentences[j];
-                if (origSentence.text !== currSentence.text) {
+                const origText = origSentence?.text ?? '';
+                const currText = currSentence?.text ?? '';
+
+                if (origText !== currText) {
                     result.push({
                         pageIndex: i,
-                        sentenceId: origSentence.id,
-                        originalText: origSentence.text,
-                        editedText: currSentence.text,
+                        sentenceId: origSentence?.id ?? currSentence?.id ?? j,
+                        originalText: origText,
+                        editedText: currText,
                     });
                 }
             }

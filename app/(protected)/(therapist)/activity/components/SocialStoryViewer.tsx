@@ -181,12 +181,12 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                 <div className="flex flex-col items-center justify-start gap-3 w-fit px-12">
                     <ReactFlipBook
                         ref={flipBookRef}
-                        width={600}
+                        width={650}
                         usePortrait={true}
                         flippingTime={850}
                         drawShadow={true}
                         maxShadowOpacity={0.4}
-                        height={500}
+                        height={550}
                         size="fixed"
                         currentPage={activePage}
                         onPageChange={(page) => setActivePage(page)}

@@ -34,7 +34,7 @@ export default function Dialog({
                 data-ending-style:opacity-0 data-starting-style:opacity-0"
                 />
                 <DialogPrimitive.Popup
-                    className="fixed top-1/2 left-1/2 -mt-8 flex max-w-1/2
+                    className="fixed top-1/2 left-1/2 -mt-8 flex w-full max-w-2/3
                 -translate-x-1/2 -translate-y-1/2 flex-col gap-4 bg-pampas-50  p-3 border border-merino-300 rounded-2xl 
                 shadow-md shadow-black/10 transition-all duration-450
                 ease-base-ui data-ending-style:scale-75 data-ending-style:opacity-0 data-ending-style:blur-2xl

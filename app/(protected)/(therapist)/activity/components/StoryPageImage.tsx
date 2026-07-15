@@ -84,7 +84,7 @@ export default function StoryPageImage({
                     <img
                         src={fullImageUrl}
                         alt={initialPrompt}
-                        className="w-full max-h-72 object-cover"
+                        className="w-full h-full object-cover"
                     />
                     <ImageOptionsDrawer
                         pageIndex={pageIndex}
@@ -301,7 +301,7 @@ function ImageOptionsDrawer({
                     {(field) => (
                         <field.AppTextarea
                             label="Style Prompt"
-                            rows={4}
+                            rows={5}
                             disabled={isGenerating}
                         />
                     )}

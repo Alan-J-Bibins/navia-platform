@@ -1,8 +1,10 @@
 import { Button } from "@base-ui/react"
 import { ComprehensiveReport, EvaluationMetrics } from "../../types"
-import { GavelIcon } from "@phosphor-icons/react"
+import { GavelIcon, InfoIcon } from "@phosphor-icons/react"
 import Dialog from "@/components/common/Dialog"
 import ScrollArea from "@/components/common/ScrollArea"
+import Markdown from "react-markdown"
+import remarkGfm from 'remark-gfm';
 
 export default function SocialStoryEvaluator({
     metrics,
@@ -32,7 +34,10 @@ export default function SocialStoryEvaluator({
     ]
     return (
         <div className="box flex flex-col gap-3">
-            <h4 className="title">Social Story Evaluator</h4>
+            <div className="w-full flex justify-between items-center">
+                <h4 className="title">Social Story Evaluator</h4>
+                <EvaluationCriteriaDialog />
+            </div>
             {isLoading && <div><div className="skeleton w-full h-20"></div><Button className="button-destructive w-full mt-2" onClick={onCancel}> Cancel </Button></div>}
             {isError && error && (<div className="p-3 w-full border rounded-2xl text-sm font-medium button-destructive block shadow-none">Error: {error.message}</div>)}
             {metrics && (
@@ -227,8 +232,8 @@ function ComprehensiveEvaluationReportDialog({ report }: { report: Comprehensive
                                                 </td>
                                                 <td className="px-3 py-2">
                                                     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${factor.passed
-                                                            ? 'bg-green-100 text-green-800'
-                                                            : 'bg-red-100 text-red-800'
+                                                        ? 'bg-green-100 text-green-800'
+                                                        : 'bg-red-100 text-red-800'
                                                         }`}>
                                                         {factor.passed ? 'PASS' : 'FAIL'}
                                                     </span>
@@ -275,8 +280,8 @@ function ComprehensiveEvaluationReportDialog({ report }: { report: Comprehensive
                                             </td>
                                             <td className="px-3 py-2">
                                                 <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${sentence.type === 'Descriptive' ? 'bg-blue-100 text-blue-800' :
-                                                        sentence.type === 'Coaching' ? 'bg-amber-100 text-amber-800' :
-                                                            'bg-red-100 text-red-800'
+                                                    sentence.type === 'Coaching' ? 'bg-amber-100 text-amber-800' :
+                                                        'bg-red-100 text-red-800'
                                                     }`}>
                                                     {sentence.type}
                                                 </span>
@@ -291,4 +296,75 @@ function ComprehensiveEvaluationReportDialog({ report }: { report: Comprehensive
             </ScrollArea>
         </Dialog>
     )
+}
+
+function EvaluationCriteriaDialog() {
+    const text = `
+# Carol Gray's 10.4 Social Story Framework: Evaluation & Compliance Specification
+
+---
+
+## 1. Carol Gray 10.4 Criteria
+
+The 10.4 framework outlines ten rigorous criteria that govern the entire lifecycle of a Social Story—from initial research to final real-world sharing. 
+
+1. **One Philosophy, Definition, and Goal (Criterion 1):** Grounded in *Social Humility*. The objective is to share accurate, meaningful social information patiently and supportively rather than demanding or forcing behavioral compliance.
+2. **Discovery (Criterion 2):** Pre-writing contextual research to understand the unique perspective, experiences, and specific learning needs of the individual audience member.
+3. **Structure (Criterion 3):** The story must feature a clear, descriptive title, a distinct three-part narrative arc (Introduction, Body, and Conclusion), and utilize a streamlined vocabulary consisting of a maximum of two sentence types: Descriptive and Coaching.
+4. **Format (Criterion 4):** Tailoring the delivery, formatting, sentence length, and reading complexity to the concrete age, attention span, and traits of the learner.
+5. **Tone (Criterion 5):** Ensuring an exclusively objective, safe, and positive voice. Written entirely in the first or third person. It strictly forbids second-person pronouns ("you", "your") and authoritarian demands ("must", "should").
+6. **Questions (Criterion 6):** Explicitly answering relevant contextual WH-questions (Who, What, Where, When, Why, How) to unveil the underlying social rationale behind environments.
+7. **Celebrate (Criterion 7):** Making celebration a standard habit by ensuring that at least 50% of stories created for an individual praise established talents, skills, and positive baseline attributes rather than addressing challenges.
+8. **Formula (Criterion 8):** Adhering to the strict 10.4 mathematical sentence ratio where Descriptive sentences must outnumber Coaching sentences by at least a 4:1 margin, with a strict maximum allowance of exactly one audience-coaching sentence per story.
+9. **Revise (Criterion 9):** A quality assurance review phase where the text is systematically checked against all framework parameters before being finalized.
+10. **Share (Criterion 10):** A highly planned, positive, human-centered introduction and monitoring phase designed to gauge comprehension and naturally fade the story out over time.
+
+---
+
+## 2. Scope of Automated Evaluation & Execution Methodology
+
+Our automated validation pipeline evaluates the generated text artifact across three distinct execution layers. The table below outlines exactly which criteria are evaluated and how they map to our metrics.
+
+### The Core Metric Matrix
+
+| Metric Name | 10.4 Criterion | Programmatic Evaluation Mechanics |
+| :--- | :--- | :--- |
+| \`goal_alignment\` | Criterion 1 (Philosophy) | LLM semantic evaluation (0-5 score) checking if the text models objective environmental predictability using Social Humility, heavily penalizing hidden behavioral compliance lists. |
+| \`structural_cohesion\` | Criterion 3 (Structure) | LLM macro-evaluation (0-5 score) confirming the complete narrative arc: objective title, descriptive setting setup, chronological body steps, and a reassuring conclusion. |
+| \`readability_guardrails\` | Criterion 4 (Format) | Text layer validation checking hard upper limits for max sentence word count, passive voice syntax density, and pronoun tracing clarity. Readability metrics like Flesch-Kincaid Grade and FIRST Readability Index is calculated and analyzed. |
+| \`second_person_pronouns\` | Criterion 5 (Tone) | RegEx filter scanning for accusatory \`\byou\b\`, \`\byour\b\`, or \`\byours\b\` tokens. |
+| \`absolute_constraints\` | Criterion 5 (Tone) | RegEx filter scanning for authoritarian triggers (\`must\`, \`should\`, \`always\`, \`never\`). |
+| \`contextual_rationale\` | Criterion 6 (Questions) | LLM thematic check (0-5 score) ensuring the text explicitly explains the underlying social "Why" behind situational behaviors instead of assuming the reader implicitly knows it. |
+| \`celebratory_framing\` | Criterion 7 (Celebrate) | LLM semantic evaluation (0-5 score) verifying that the text actively frames the context around the child's positive traits, strengths, or established baseline skills. |
+| \`sentence_ratio_criteria\` | Criterion 8 (Formula) | LLM sentence tokenization and classification. Asserts that the ratio of Descriptive to Coaching sentences is >= 4:1, and total Coaching sentences <= 1. |
+
+---
+
+## 3. Omitted Criteria from the Gray Framework
+
+Because an automated validation system only acts upon the completed text string, it cannot verify the extended human-to-human operations of the 10.4 lifecycle. The following parameters are intentionally avoided by the evaluation pipeline:
+
+*   **Criterion 2 (Discovery):** Omitted because code cannot statically verify whether the initial investigative research into the child's behavioral profile actually took place prior to text generation.
+*   **Criterion 7 (Portfolio-Wide Ratio):** While the pipeline checks individual text blocks for positive *Celebratory Framing*, it cannot track the portfolio-wide metric requiring a 50% historical ratio of purely celebratory stories across an entire user account timeline from a single text instance.
+*   **Criterion 9 (Revise):** The automated pipeline itself *acts* as the revision tool or gatekeeper. However, the internal human iterative editing loops that happen before software input are outside the scope of text validation.
+*   **Criterion 10 (Share):** Omitted entirely because sharing is a physical, real-world intervention process. Programmatic validation cannot measure how an educator or parent introduces the text, checks comprehension, or systematically fades out the story over time.
+`
+    return (
+        <Dialog
+            title="Evaluation Criteria"
+            trigger={
+                <Button className="hover:bg-merino-300 rounded-full p-1 w-fit transition-all text-pampas-600">
+                    <InfoIcon size={16} />
+                </Button>
+            }
+        >
+            <ScrollArea>
+                <div className="markdown max-h-[512]">
+                    <Markdown remarkPlugins={[remarkGfm]}>
+                        {text}
+                    </Markdown>
+                </div>
+            </ScrollArea>
+        </Dialog>
+    );
 }
