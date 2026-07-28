@@ -92,7 +92,7 @@ Since Flesch-Kincaid Grade and FIRST Readability Index relies on Type-Token Rati
 `
 
     return (
-        <div className="flex flex-col gap-3 bg-merino-100 border border-merino-300 rounded-2xl p-3 lg:min-w-lg h-fit">
+        <div className="flex flex-col gap-3 lg:min-w-lg h-fit box">
             <div className="flex justify-between items-center">
                 <h1 className="title">
                     Readability Analysis of Page {page.page_number}

@@ -1,9 +1,9 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { useAppForm } from '@/lib/form';
 import { LearnerWithUser, createActivity } from '../../actions';
-import { Button } from '@base-ui/react';
-import { SparkleIcon, CircleNotchIcon } from '@phosphor-icons/react';
+import { Accordion, Button } from '@base-ui/react';
+import { SparkleIcon, CircleNotchIcon, Icon, CaretDownIcon } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 import { SocialStorySchema } from '@/app/(protected)/types';
 
@@ -192,8 +192,8 @@ export default function SocialStoryGenerator({
 
     return (
         <div className="flex flex-col gap-4 w-full h-full">
-            <div className="bg-merino-100 p-3 flex flex-col gap-3 rounded-2xl border border-merino-300 h-full">
-                <h1 className="text-everglade-600 text-sm font-medium tracking-wide uppercase">
+            <div className="flex flex-col gap-3 rounded-2xl h-full box">
+                <h1 className="title">
                     Story Generator
                 </h1>
                 <form
@@ -213,23 +213,32 @@ export default function SocialStoryGenerator({
                         )}
                     </form.AppField>
 
-                    <div className="p-3 w-full h-fit flex flex-col gap-3 border border-merino-300 rounded-2xl">
-                        <h4 className='title'>Image Options</h4>
-                        <form.AppField name="stylePrompt">
-                            {(field) => (
-                                <field.AppTextarea
-                                    label="Image Style"
-                                    placeholder="e.g., Minimalist, crayon illustration."
-                                    disabled={isLoading}
-                                />
-                            )}
-                        </form.AppField>
-                        <form.AppField name='generateImages'>
-                            {(field) => (
-                                <field.AppCheckbox label='Generate Images?' />
-                            )}
-                        </form.AppField>
-                    </div>
+                    <Accordion.Root
+                        className={
+                            'flex flex-col gap-3 [&_span]:text-gin-500 [&_span]:text-sm [&_span]:font-medium w-full'
+                        }
+                    >
+                        <AttributeAccordionItem label='Image Options'>
+                            <div className="flex flex-col gap-3">
+                                <form.AppField name="stylePrompt">
+                                    {(field) => (
+                                        <field.AppTextarea
+                                            label="Image Style"
+                                            placeholder="e.g., Minimalist, crayon illustration."
+                                            disabled={isLoading}
+                                        />
+                                    )}
+                                </form.AppField>
+                                <form.AppField name='generateImages'>
+                                    {(field) => (
+                                        <field.AppCheckbox label='Generate Images?'/>
+                                    )}
+                                </form.AppField>
+                            </div>
+
+                        </AttributeAccordionItem>
+                    </Accordion.Root>
+
                     <div className="flex-1" />
                     <Button
                         className="button-primary flex items-center justify-center gap-1 disabled:opacity-60 w-full"
@@ -274,5 +283,46 @@ export default function SocialStoryGenerator({
                 )}
             </div>
         </div>
+    );
+}
+
+function AttributeAccordionItem({
+    Icon,
+    label,
+    children,
+}: {
+    Icon?: Icon;
+    label: string;
+    children: ReactNode;
+}) {
+    return (
+        <Accordion.Item
+            value={label}
+            className="border-gin-500 hover:border-everglade-700 border rounded-2xl transition-all"
+        >
+            <Accordion.Header>
+                <Accordion.Trigger className="group text-left size-full p-3 text-everglade-700 text-sm font-medium tracking-wide uppercase">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1">
+                            {Icon && <Icon size={20} />}
+                            {label}
+                        </div>
+                        <CaretDownIcon
+                            size={16}
+                            className="group-data-panel-open:rotate-0 -rotate-90 transition-all"
+                        />
+                    </div>
+                </Accordion.Trigger>
+            </Accordion.Header>
+            <Accordion.Panel
+                className="
+                    overflow-hidden transition-all duration-300 ease-out h-[var(--accordion-panel-height)] 
+                    data-starting-style:h-0 
+                    data-ending-style:h-0
+                "
+            >
+                <div className="p-4 pt-0 normal-case">{children}</div>
+            </Accordion.Panel>
+        </Accordion.Item>
     );
 }

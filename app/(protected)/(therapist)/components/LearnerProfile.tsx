@@ -15,7 +15,7 @@ import {
 export default function LearnerProfile({ data }: { data: LearnerWithUser }) {
     const joinedDate = formatDateTime(data.user?.createdAt.toString() ?? '');
     return (
-        <div className="bg-merino-100 p-3 flex flex-col gap-3 rounded-2xl border border-merino-300 h-full">
+        <div className="flex flex-col gap-3 rounded-2xl h-full box">
             <h1 className="text-everglade-600 text-sm font-medium tracking-wide uppercase">
                 Learner Profile
             </h1>

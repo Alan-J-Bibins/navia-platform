@@ -12,7 +12,7 @@ export default function SocialStoryActions({
     onSaveStory: () => Promise<void>;
 }) {
     return (
-        <div className="p-3 bg-merino-100 border border-merino-300 rounded-2xl flex flex-col gap-3">
+        <div className="flex flex-col gap-3 box">
             <h4 className="title">Social Story Actions</h4>
             <div className="flex justify-between gap-2">
                 <AlertDialog

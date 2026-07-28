@@ -52,7 +52,7 @@ export default function SocialStoryEditSummary({
     }, [originalStory, currentStory]);
 
     return (
-        <div className="flex flex-col gap-3 p-4 border border-merino-300 bg-merino-100 rounded-2xl">
+        <div className="flex flex-col box">
             {/* Header with total changes */}
             <div className="flex items-center justify-between">
                 <h4 className="title">Edit Summary</h4>

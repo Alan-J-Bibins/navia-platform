@@ -126,11 +126,15 @@ body {
     }
 
     .box {
-        @apply border border-merino-300 bg-merino-100 rounded-2xl p-3;
+        @apply border border-merino-300 bg-merino-50 rounded-2xl p-3;
     }
 
     .title {
         @apply text-everglade-600 text-sm font-medium tracking-wide uppercase;
+    }
+
+    .form-label {
+        @apply text-everglade-700 text-base font-medium;
     }
     
     .skeleton {

@@ -14,7 +14,7 @@ export function AppInput({
         <div className="flex flex-col gap-1 w-full">
             <label
                 htmlFor={field.name}
-                className="uppercase tracking-wide font-medium text-sm text-everglade-700"
+                className="form-label"
             >
                 {label}
             </label>
@@ -58,7 +58,7 @@ export function AppSelect({
 
     return (
         <div className="flex flex-col gap-1 w-full">
-            <label className="uppercase tracking-wide font-medium text-sm text-everglade-700">
+            <label className="form-label">
                 {label}
             </label>
 
@@ -145,7 +145,7 @@ export function AppCheckbox({
             />
             <label
                 htmlFor={field.name}
-                className="uppercase tracking-wide font-medium text-sm text-everglade-700 cursor-pointer"
+                className="form-label"
             >
                 {label}
             </label>
@@ -179,7 +179,7 @@ export function AppTextarea({
         <div className="flex flex-col gap-1 w-full">
             <label
                 htmlFor={field.name}
-                className="uppercase tracking-wide font-medium text-sm text-everglade-700"
+                className="form-label"
             >
                 {label}
             </label>

@@ -107,7 +107,7 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
     // ── Confirmed overview (read-only grid) ────────────────────────
     if (isConfirmed) {
         return (
-            <div className="p-3 rounded-2xl border border-merino-300 bg-merino-100 w-full h-full col-span-2">
+            <div className="box w-full h-full col-span-2">
                 <h1 className="title">Social Story Overview</h1>
                 <div className="grid grid-cols-4 w-full h-full">
                     {story.pages.map((page) => (
@@ -137,18 +137,18 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
     return (
         <>
             {/* Page nav */}
-            <div className="flex flex-col gap-3 p-3 border h-fit border-merino-300 bg-merino-100 rounded-2xl w-fit">
+            <div className="flex flex-col gap-3 h-fit w-fit box">
                 <div className="text-everglade-600 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1">
                         <BookIcon size={20} />
-                        <h4 className="text-sm uppercase font-medium tracking-wide">Pages</h4>
+                        <h4 className="title">Pages</h4>
                     </div>
                     {totalChangeCount > 0 && (
                         <div className="flex items-center gap-2">
                             <span className="w-5 h-5 rounded-full bg-gin-300 flex items-center justify-center text-xs font-medium text-gin-800">
                                 {totalChangeCount}
                             </span>
-                            <button onClick={clearAll} className="p-1 hover:bg-merino-200 rounded-full transition-all" title="Clear all changes">
+                            <button onClick={clearAll} className="p-1 hover:bg-merino-100 rounded-full transition-all" title="Clear all changes">
                                 <TrashIcon size={16} className="text-gin-600" />
                             </button>
                         </div>
@@ -223,7 +223,7 @@ export default function SocialStoryViewer({ autoSaveAction }: { autoSaveAction: 
                                                     ))}
                                                     <button
                                                         onClick={() => handleStartEdit(pageIndex)}
-                                                        className="absolute top-0 right-0 opacity-0 group-hover/page:opacity-100 transition-all p-1 hover:bg-merino-200 rounded-full"
+                                                        className="absolute top-0 right-0 transition-all p-1 hover:bg-merino-200 rounded-full"
                                                     >
                                                         <PencilIcon size={16} />
                                                     </button>
